@@ -1,0 +1,65 @@
+{
+  "version": "v1",
+  "mode": "state_machine",
+  "key": "clb_strategy",
+  "name": "CLB Strategy",
+  "description": "Complex state-based betting with loss tracking",
+  "compatible_strategy": "notcounting",
+  "rules": {
+    "initial_state": "W1",
+    "states": {
+      "W1": {
+        "bet_multiplier": 1,
+        "on_win": "W2",
+        "on_loss": "L2"
+      },
+      "W2": {
+        "bet_multiplier": 1,
+        "on_win": "W3",
+        "on_loss": "L2"
+      },
+      "W3": {
+        "bet_multiplier": 1.6,
+        "on_win": "W4",
+        "on_loss": "L2"
+      },
+      "W4": {
+        "bet_multiplier": 1,
+        "on_win": "W5",
+        "on_loss": "L2"
+      },
+      "W5": {
+        "bet_multiplier": "clb40",
+        "on_win": "W1",
+        "on_loss": "L2"
+      },
+      "L2": {
+        "bet_multiplier": 2,
+        "on_win": "W1",
+        "on_loss": "L3"
+      },
+      "L3": {
+        "bet_multiplier": 3,
+        "on_win": "W1",
+        "on_loss": "L4"
+      },
+      "L4": {
+        "bet_multiplier": 5,
+        "on_win": "W1",
+        "on_loss": "L5"
+      },
+      "L5": {
+        "bet_multiplier": 1,
+        "on_win": "W1",
+        "on_loss": "L2"
+      }
+    },
+    "special_calculations": {
+      "clb40": {
+        "formula": "total_loss * 0.40 / betting_unit_size"
+      }
+    },
+    "track_total_loss": true,
+    "reset_loss_on_win": true
+  }
+}

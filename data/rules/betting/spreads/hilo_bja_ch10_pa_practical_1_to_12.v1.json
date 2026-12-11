@@ -1,0 +1,36 @@
+{
+  "version": "v1",
+  "name": "Hi-Lo BJA Ch 10 Table 10.67 PA Practical 1-12 (6D H17 DAS LS)",
+  "key": "hilo_bja_ch10_pa_practical_1_to_12",
+  "tiers": [
+    {
+      "else": true,
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 24
+    }
+  ],
+  "table_limits": {
+    "min_units": 2,
+    "max_units": 24
+  },
+  "notes": "Transcribed from Don Schlesinger's Blackjack Attack v3, Chapter 10, Table 10.67 (4.5/6 H17 DAS LS), Play-All Practical column, middle value (= 1-12 spread) per page 212 item 5. DS uses a $10 betting unit and reports bets in dollars: TC<0,0 = $10, TC=1 = $25, TC=2 = $50, TC=3+ = $120. To express these in integer BJW-units we redefine the unit as $5 so the 2.5:1 jump at TC=1 encodes cleanly. The economic game is identical; the spread ratio is 12:1 (2 to 24 BJW-units = 10 to 120 DS-dollars). SCORE and DI are unit-invariant; Avg Bet / W/100 / SD/100 targets must be divided by 2 to compare BJW BJW-unit outputs against DS dollar outputs (or equivalently, multiplied by the $5 unit size to compare as dollars).",
+  "provenance_class": "book-published",
+  "provenance_ref": "Schlesinger, Blackjack Attack 3rd ed., Table 10.67 Play-All Practical"
+}

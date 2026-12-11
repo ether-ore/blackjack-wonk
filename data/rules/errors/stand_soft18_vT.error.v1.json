@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "key": "stand_soft18_vT",
+  "name": "Stand soft 18 (A,7) vs 10 (should hit)",
+  "pair_scope": "exclude_pairs",
+  "hand_origin": "original_only",
+  "card_count": "any",
+  "wrong_action": "S",
+  "coverage_axes": ["s17h17"],
+  "rules": [
+    { "when": { "player_kind": "S", "total": 18, "dealer_up": "T" }, "do": "S" }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B4 bundle member (soft hit/stand); basic_strategy_error_pricing_SPEC.md §10"
+}

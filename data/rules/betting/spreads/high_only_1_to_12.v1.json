@@ -1,0 +1,35 @@
+{
+  "version": "v1",
+  "name": "High-Only 1-12 Spread",
+  "key": "high_only_1_to_12",
+  "tiers": [
+    {
+      "if": { "tc": 0 },
+      "units": 1
+    },
+    {
+      "if": { "tc": 1 },
+      "units": 2
+    },
+    {
+      "if": { "tc": 2 },
+      "units": 4
+    },
+    {
+      "if": { "tc": 3 },
+      "units": 6
+    },
+    {
+      "if": { "tc": 4 },
+      "units": 8
+    },
+    {
+      "if": { "tc": 5 },
+      "units": 12
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

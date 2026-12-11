@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "key": "split_fives_v6",
+  "name": "Split 5,5 vs 6 (should double the hard 10; an over-split)",
+  "pair_scope": "pairs_only",
+  "hand_origin": "any",
+  "card_count": "2",
+  "wrong_action": "P",
+  "coverage_axes": [
+    "s17h17"
+  ],
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "6"
+      },
+      "do": "P"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B2 pair-split family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

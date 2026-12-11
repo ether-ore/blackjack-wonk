@@ -1,0 +1,13 @@
+{
+  "key": "deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_High-Only_flat_spread_seed12345_discovered",
+  "description": "Auto-discovered deviations from deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_High-Only_flat_spread_seed12345.json",
+  "metadata": {
+    "migrated_from": "discovered_format",
+    "rules_emitted": 36,
+    "skipped": [],
+    "total_deviations": 50,
+    "min_sample_size": 30,
+    "significance_threshold": 0.01,
+    "p_value_threshold": 0.05
+  }
+}

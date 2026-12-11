@@ -1,0 +1,358 @@
+{
+  "$id": "https://example.com/schemas/bet_spread.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blackjack Bet Spread (v1)",
+  "type": "object",
+  "required": [
+    "version",
+    "name",
+    "key",
+    "tiers",
+    "table_limits"
+  ],
+  "$defs": {
+    "single_predicate": {
+      "description": "One axis-and-bound predicate. Lower-bound forms (suffix-free, *_ge) match >=; upper-bound forms (*_le, *_lt) match <=/<. Count axes: tc, rc, rc_from_key. Depth axes: cards_dealt_ge/lt and decks_dealt_ge/lt. Use these in a tier's `if` directly for a single-axis predicate, or list them under `all_of` to AND multiple axes together.",
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "rc_from_key"
+          ],
+          "properties": {
+            "rc_from_key": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "const": "infinity"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "rc_from_key_le"
+          ],
+          "properties": {
+            "rc_from_key_le": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "const": "-infinity"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "rc"
+          ],
+          "properties": {
+            "rc": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "rc_le"
+          ],
+          "properties": {
+            "rc_le": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "tc"
+          ],
+          "properties": {
+            "tc": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "tc_le"
+          ],
+          "properties": {
+            "tc_le": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "True when at least N cards have been dealt this shoe.",
+          "required": [
+            "cards_dealt_ge"
+          ],
+          "properties": {
+            "cards_dealt_ge": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "True before N cards have been dealt this shoe (cards_dealt < N).",
+          "required": [
+            "cards_dealt_lt"
+          ],
+          "properties": {
+            "cards_dealt_lt": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "True when at least D decks have been dealt this shoe (52*D cards).",
+          "required": [
+            "decks_dealt_ge"
+          ],
+          "properties": {
+            "decks_dealt_ge": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "True before D decks have been dealt this shoe (decks_played < D).",
+          "required": [
+            "decks_dealt_lt"
+          ],
+          "properties": {
+            "decks_dealt_lt": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "Checkpoint predicates. Snapshot RC at the moment the Nth card is dealt (cards_dealt = N), then COMPARE the snapshot — not the live RC — to the threshold for the rest of the shoe. Returns FALSE before the snapshot has been taken (cards_dealt < N), so a checkpoint tier never fires pre-checkpoint. Lets users author book-form rules that say 'check the count once at card N and lock the decision' — e.g. BBII H17 ace-ten: at card 104, if RC <= 36 bet 6u rest of shoe; the per-round live RC after 104 doesn't change the decision. Available checkpoints: 78, 104, 156, 208 (= 1.5, 2, 3, 4 decks).",
+          "required": [
+            "checkpoint_rc_78_le"
+          ],
+          "properties": {
+            "checkpoint_rc_78_le": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "checkpoint_rc_78_ge"
+          ],
+          "properties": {
+            "checkpoint_rc_78_ge": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "checkpoint_rc_104_le"
+          ],
+          "properties": {
+            "checkpoint_rc_104_le": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "checkpoint_rc_104_ge"
+          ],
+          "properties": {
+            "checkpoint_rc_104_ge": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "checkpoint_rc_156_le"
+          ],
+          "properties": {
+            "checkpoint_rc_156_le": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "checkpoint_rc_156_ge"
+          ],
+          "properties": {
+            "checkpoint_rc_156_ge": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "checkpoint_rc_208_le"
+          ],
+          "properties": {
+            "checkpoint_rc_208_le": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "checkpoint_rc_208_ge"
+          ],
+          "properties": {
+            "checkpoint_rc_208_ge": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "properties": {
+    "version": {
+      "const": "v1"
+    },
+    "name": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\-]+$"
+    },
+    "tiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "if",
+          "units"
+        ],
+        "properties": {
+          "units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "if": {
+            "description": "Tier predicate. Either (a) a single-axis predicate (one of tc, tc_le, rc, rc_le, rc_from_key, rc_from_key_le, cards_dealt_ge, cards_dealt_lt, decks_dealt_ge, decks_dealt_lt, or one of the checkpoint_rc_{78,104,156,208}_{le,ge} forms) or (b) an `all_of` shape that ANDs multiple sub-predicates together. Last-tier-wins on overlap.",
+            "oneOf": [
+              {
+                "$ref": "#/$defs/single_predicate"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "all_of"
+                ],
+                "properties": {
+                  "all_of": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/single_predicate"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "table_limits": {
+      "type": "object",
+      "required": [
+        "min_units",
+        "max_units"
+      ],
+      "properties": {
+        "min_units": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_units": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string"
+    },
+    "depth_adjustment": {
+      "type": "object",
+      "description": "Optional TKO warm line depth adjustment (raises RC thresholds as shoe depletes)",
+      "required": [
+        "base",
+        "multiplier"
+      ],
+      "properties": {
+        "base": {
+          "type": "number"
+        },
+        "multiplier": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance_class": {
+      "type": "string",
+      "enum": [
+        "book-published",
+        "cvcx-derived",
+        "web-published",
+        "dual-validated"
+      ],
+      "description": "The source category of this artifact's content."
+    },
+    "provenance_ref": {
+      "type": "string",
+      "description": "Short source pointer (book+page / CVCX version+sim / URL)."
+    },
+    "requires_tc_bucket_rounding_mode": {
+      "type": "string",
+      "enum": [
+        "away_from_zero",
+        "nearest",
+        "floor"
+      ],
+      "description": "If present, manifests pairing this spread MUST be built with this tc_bucket_rounding_mode. Enforced at build time in configurator.py. Use when a ramp's tiers were calibrated against a specific TC binning (e.g. CVCX bins floored true counts)."
+    }
+  },
+  "additionalProperties": false
+}

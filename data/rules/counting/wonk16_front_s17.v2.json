@@ -1,0 +1,58 @@
+{
+  "$schema": "https://example.com/schemas/counting.v2.json",
+  "version": "v2",
+  "name": "Wonk 16 Front Count (8D S17 experimental)",
+  "key": "wonk16_front_s17",
+  "balanced": false,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": -1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "T": 1,
+    "J": 1,
+    "Q": 1,
+    "K": 1,
+    "A": 1
+  },
+  "key_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 0
+  },
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -160,
+      "max": 160
+    }
+  },
+  "insurance": {
+    "rule": "never",
+    "threshold": null
+  },
+  "validation": {
+    "ev_monotonicity": {
+      "mode": "depth_stratified",
+      "note": "Experimental frozen checkpoint surplus; the TC field is a surplus label, not a remaining-deck true count. Pooling different checkpoint depths does not imply aggregate monotonicity."
+    }
+  },
+  "tc_formula": {
+    "type": "expression",
+    "expression": "(cards_dealt >= 104) * (cards_dealt < 156) * (32 - checkpoint_rc_104) + (cards_dealt >= 156) * (cards_dealt < 208) * (48 - checkpoint_rc_156) + (cards_dealt >= 208) * (64 - checkpoint_rc_208)"
+  }
+}

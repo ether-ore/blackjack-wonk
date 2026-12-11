@@ -1,0 +1,47 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Revere Point Count",
+  "key": "revere_point_count",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 1,
+    "8": 0,
+    "9": 0,
+    "T": -2,
+    "J": -2,
+    "Q": -2,
+    "K": -2,
+    "A": -2
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -20,
+      "max": 20
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 6
+  },
+  "source": {
+    "insurance_threshold_reference": "Modern Blackjack Page 258 says FELT-F indexes can be halved for Revere Point Count and lists insurance index 6 for 4/6/8 decks; RPC-Lite page separately states insurance is +6 for multi-deck.",
+    "insurance_threshold_url": "https://www.qfit.com/book/ModernBlackjackPage258.htm",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: SOURCE-LOCKED. Card tags are directly sourced from QFIT. BJW retains insurance TC>=6 because the repo default TC divisor is half-deck, matching the original RPC convention noted by QFIT."
+  }
+}

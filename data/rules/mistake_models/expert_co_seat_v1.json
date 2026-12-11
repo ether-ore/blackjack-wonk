@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "key": "expert_co_seat_v1",
+  "name": "Expert co-seat (zero mistakes)",
+  "mode": "error_rates_by_class",
+  "error_rates": {
+    "hard_hit_stand": 0.0,
+    "soft_hit_stand": 0.0,
+    "hard_double": 0.0,
+    "soft_double": 0.0,
+    "pair_split": 0.0,
+    "surrender": 0.0,
+    "insurance": 0.0
+  },
+  "fallback_policy": "basic_strategy",
+  "description": "Sanity / baseline model. All error rates are 0, so a co-seat carrying this model behaves identically to a co-seat without any mistake model attached. Used as a regression check that the mistake-RNG decision wrapper does not perturb behavior when rates are zero, and as the 'no perturbation' arm of convergence campaigns."
+}

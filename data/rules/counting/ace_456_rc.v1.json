@@ -1,0 +1,40 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Ace-{4,5,6} Low-Card Count (fixed running count, IRC=0)",
+  "key": "ace_456_rc",
+  "balanced": false,
+  "uses_true_count": false,
+  "card_values": {
+    "A": -1,
+    "K": 0,
+    "Q": 0,
+    "J": 0,
+    "T": 0,
+    "9": 0,
+    "8": 0,
+    "7": 0,
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 0,
+    "2": 0
+  },
+  "key_count_by_decks": {
+    "6": 0
+  },
+  "starting_count_by_decks": {
+    "6": 0
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -24,
+      "max": 60
+    }
+  },
+  "insurance": {
+    "rule": "never",
+    "threshold": 0
+  }
+}

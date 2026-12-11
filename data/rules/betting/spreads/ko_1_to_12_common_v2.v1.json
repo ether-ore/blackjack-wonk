@@ -1,0 +1,21 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "KO 1-12 Common Spread v2 (Corrected RC cuts)",
+  "key": "ko_1_to_12_common_v2",
+  "description": "Corrected KO spread with tighter RC thresholds to match Hi-Lo TC frequency distribution. Previous version used RC 2/4/6/8/10/12/14 which was too wide.",
+  "tiers": [
+    { "if": { "rc": 1 }, "units": 1 },
+    { "if": { "rc": 2 }, "units": 2 },
+    { "if": { "rc": 3 }, "units": 4 },
+    { "if": { "rc": 4 }, "units": 6 },
+    { "if": { "rc": 5 }, "units": 8 },
+    { "if": { "rc": 6 }, "units": 10 },
+    { "if": { "rc": 7 }, "units": 12 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Corrected 7-tier spread. RC thresholds now spaced by 1 (not 2) to approximate TC 1-7 frequency distribution for 6-deck. Should produce similar avg bet and SD as balanced systems."
+}

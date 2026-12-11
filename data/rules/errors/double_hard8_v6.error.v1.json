@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "key": "double_hard8_v6",
+  "name": "Double hard 8 vs 6 (should hit; an over-double)",
+  "pair_scope": "exclude_pairs",
+  "hand_origin": "original_only",
+  "card_count": "2",
+  "wrong_action": "D",
+  "coverage_axes": [
+    "s17h17",
+    "doa"
+  ],
+  "rules": [
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "6"
+      },
+      "do": "D"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B3 double family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

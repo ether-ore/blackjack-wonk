@@ -1,0 +1,45 @@
+{
+  "$schema": "../../src/python/configurator/schemas/counting.v2.json",
+  "version": "v2",
+  "name": "High-Only",
+  "key": "high_only",
+  "balanced": false,
+  "uses_true_count": true,
+
+  "card_values": {
+    "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0,
+    "T": 1, "J": 1, "Q": 1, "K": 1, "A": 1
+  },
+
+  "key_count_by_decks": {
+    "1": 0, "2": 0, "4": 0, "6": 0, "8": 0
+  },
+
+  "starting_count_by_decks": {
+    "1": 0, "2": 0, "4": 0, "6": 0, "8": 0
+  },
+
+  "bucketing": {
+    "name": "TC",
+    "range": { "min": -20, "max": 20 }
+  },
+
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 3
+  },
+
+  "card_trackers": {
+    "high_cards": {
+      "ranks": ["T", "J", "Q", "K", "A"]
+    },
+    "low_cards": {
+      "ranks": ["2", "3", "4", "5", "6", "7", "8", "9"]
+    }
+  },
+
+  "tc_formula": {
+    "type": "expression",
+    "expression": "(20 * decks_played - high_cards) / (total_decks - decks_played)"
+  }
+}

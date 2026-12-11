@@ -1,0 +1,48 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Uston SS",
+  "key": "uston_ss",
+  "balanced": false,
+  "uses_true_count": false,
+  "card_values": {
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 3,
+    "6": 2,
+    "7": 1,
+    "8": 0,
+    "9": -1,
+    "T": -2,
+    "J": -2,
+    "Q": -2,
+    "K": -2,
+    "A": -2
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": -4,
+    "2": -8,
+    "4": -16,
+    "6": -24,
+    "8": -32
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -80,
+      "max": 80
+    }
+  },
+  "insurance": {
+    "rule": "rc>=",
+    "threshold": 2
+  },
+  "source": {
+    "insurance_threshold_reference": "QFIT Uston SS page plus secondary Uston SS guides; the fixed threshold here locks to the commonly cited shoe-game value.",
+    "insurance_threshold_url": "https://www.bonusinsider.com/blackjack/the-uston-ss-card-counting-system/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: MIXED. Card tags are directly sourced from QFIT. Starting counts use the secondary-documented Uston SS IRC ladder 1D=-4, 2D=-8, 4D=-16, 6D=-24, 8D=-32. Insurance RC>=2 should be treated as a secondary shoe-game convention; some pitch-game sources cite lower thresholds."
+  }
+}

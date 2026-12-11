@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "key": "wonging_ko_6d",
+  "name": "Wonging (KO, 6D)",
+  "enter": {
+    "rc_ge": 4
+  },
+  "exit": {
+    "rc_le": 0
+  },
+  "shadow": {
+    "player_count": 1,
+    "strategy": "basic_strategy"
+  },
+  "when_out": "sit_out",
+  "recheck_each_round": true
+}

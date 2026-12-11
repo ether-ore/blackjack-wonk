@@ -1,0 +1,78 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "REKO 8-Deck Spread",
+  "key": "reko_8_deck",
+  "tiers": [
+    {
+      "if": {
+        "rc": -4
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": -3
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": -2
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "rc": -1
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "rc": 0
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "rc": 1
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "rc": 2
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "rc": 3
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "rc": 4
+      },
+      "units": 15
+    },
+    {
+      "if": {
+        "rc": 5
+      },
+      "units": 15
+    },
+    {
+      "if": {
+        "rc": 999
+      },
+      "units": 20
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

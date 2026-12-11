@@ -1,0 +1,36 @@
+{
+  "version": "v2",
+  "key": "notcounting_always_insure",
+  "name": "Not counting (always insure variant)",
+  "uses_true_count": false,
+  "balanced": false,
+  "card_values": {
+    "A": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "T": 0
+  },
+  "starting_count_by_decks": {
+    "6": 0
+  },
+  "key_count_by_decks": {
+    "6": 0
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -50,
+      "max": 50
+    }
+  },
+  "insurance": {
+    "rule": "always",
+    "threshold": null
+  }
+}

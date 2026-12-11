@@ -1,0 +1,72 @@
+{
+  "version": "v1",
+  "name": "Revere Point Count 1-12 Spread",
+  "key": "revere_point_count_sweet16_fab4_1_to_12",
+  "tiers": [
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "tc": 4
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "tc": 5
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "tc": 6
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 7
+      },
+      "units": 9
+    },
+    {
+      "if": {
+        "tc": 8
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "tc": 9
+      },
+      "units": 11
+    },
+    {
+      "if": {
+        "tc": 10
+      },
+      "units": 12
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Written by bjw-qfit-screenshot-spread-import. Source screenshot tool: cvcx."
+}

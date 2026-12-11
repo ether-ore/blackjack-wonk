@@ -1,0 +1,101 @@
+{
+  "version": "v1",
+  "key": "ace_ten_bbii_4deck_fullbore_h17_book",
+  "name": "Ace/10 Front Count — BB II 'full bore' H17 (3-deck + 4-deck checkpoints)",
+  "description": "Book-exact H17 betting with the optional third checkpoint: the 2017 UPDATE 3-deck tiers, then the 4-deck override.",
+  "kind": "count_tiered",
+  "counting_key_hint": null,
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_lt": 156
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_ge": 58
+          }
+        ]
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 57
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 56
+          }
+        ]
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_ge": 78
+          }
+        ]
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_le": 77
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_le": 76
+          }
+        ]
+      },
+      "units": 6
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 6
+  },
+  "provenance_class": "book-published",
+  "provenance_ref": "Fred Renzey, Blackjack Bluebook II, 11th printing 2021 (ISBN 978-0-692-83948-5), Ch.7 'the Ace/10 Front Count', 2017 UPDATE p.128",
+  "notes": "BOOK-PUBLISHED BETTING. Combines the 2017 UPDATE 3-deck H17 tiers (56/57/58) with the p.128 4-deck override (76/77/78), both transcribed 2026-08-04 from the published p.128. Same perfect-checkpoint caveat as the S17 full-bore file. Book's own yield estimate for this configuration: about 1/3%."
+}

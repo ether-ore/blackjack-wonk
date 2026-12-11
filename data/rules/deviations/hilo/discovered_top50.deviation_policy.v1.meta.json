@@ -1,0 +1,13 @@
+{
+  "key": "discovered_top50",
+  "description": "Top 50 deviations discovered from 100M shadow hands simulation",
+  "metadata": {
+    "migrated_from": "discovered_format",
+    "rules_emitted": 32,
+    "skipped": [],
+    "total_deviations": 50,
+    "min_sample_size": 1000,
+    "significance_threshold": 0.005,
+    "p_value_threshold": 0.05
+  }
+}

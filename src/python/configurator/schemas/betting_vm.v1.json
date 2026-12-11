@@ -1,0 +1,290 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blackjack-wonk/schemas/betting_vm.v1.json",
+  "title": "Betting VM (BVM) v1",
+  "type": "object",
+  "required": ["bvm_version", "kind", "table_limits"],
+  "properties": {
+    "bvm_version": { "const": "1.0" },
+    "kind": { "type": "string", "enum": ["flat", "bucket_spread", "progression", "state_machine"] },
+    "table_limits": {
+      "type": "object",
+      "required": ["min_units", "max_units"],
+      "properties": {
+        "min_units": { "type": "integer", "minimum": 1 },
+        "max_units": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "rounding": {
+      "type": "object",
+      "required": ["mode", "step_units"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["floor", "ceil", "nearest"] },
+        "step_units": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "on_push": {
+      "type": "string",
+      "enum": ["repeat_last", "no_change", "treat_as_loss", "treat_as_win"],
+      "default": "repeat_last"
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "base_units": { "type": "integer", "minimum": 1 },
+        "unit_floor": { "type": "integer", "minimum": 1 },
+        "unit_cap":   { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+
+    "flat": {
+      "type": "object",
+      "required": ["units"],
+      "properties": { "units": { "type": "integer", "minimum": 1 } },
+      "additionalProperties": false
+    },
+
+    "bucket_spread": {
+      "type": "object",
+      "required": ["input_var"],
+      "description": "Either `buckets` (single-axis on input_var) or `predicate_buckets` (multi-axis, AND-checked predicates per tier) must be present, not both.",
+      "properties": {
+        "input_var": { "type": "string", "enum": ["true_count", "running_count"] },
+        "buckets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["min", "max", "units"],
+            "properties": {
+              "min": { "type": ["integer", "null"] },
+              "max": { "type": ["integer", "null"] },
+              "units": { "type": "integer", "minimum": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "predicate_buckets": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Multi-axis bet-spread tiers. Each entry's `predicates` list is AND-checked against the BVMContext at bet time. Last-matching entry wins. Used for depth-gated (cards_dealt_*, decks_dealt_*) and combined (rc + depth) tier predicates that the single-axis `buckets` form can't represent.",
+          "items": {
+            "type": "object",
+            "required": ["predicates", "units"],
+            "properties": {
+              "units": { "type": "integer", "minimum": 1 },
+              "predicates": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["kind", "value"],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "tc_ge", "tc_le",
+                        "rc_ge", "rc_le",
+                        "cards_dealt_ge", "cards_dealt_lt",
+                        "decks_dealt_ge", "decks_dealt_lt",
+                        "checkpoint_rc_78_ge",  "checkpoint_rc_78_le",
+                        "checkpoint_rc_104_ge", "checkpoint_rc_104_le",
+                        "checkpoint_rc_156_ge", "checkpoint_rc_156_le",
+                        "checkpoint_rc_208_ge", "checkpoint_rc_208_le"
+                      ]
+                    },
+                    "value": { "type": "number" }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "out_of_range": {
+          "type": "object",
+          "properties": {
+            "below": { "type": "integer", "minimum": 1 },
+            "above": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "depth_adjustment": {
+          "type": "object",
+          "description": "Optional TKO warm line depth adjustment (raises RC thresholds as shoe depletes)",
+          "required": ["base", "multiplier"],
+          "properties": {
+            "base": { "type": "number" },
+            "multiplier": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "kelly_mode": { "type": "boolean" },
+        "kelly_params": { "type": "object", "additionalProperties": true }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        { "required": ["buckets"] },
+        { "required": ["predicate_buckets"] }
+      ]
+    },
+
+    "progression": {
+      "type": "object",
+      "required": ["state", "pre_round", "transitions"],
+      "properties": {
+        "state": {
+          "type": "object",
+          "properties": {
+            "base_units": { "type": "integer", "minimum": 1 },
+            "prev_bet": { "type": "integer", "minimum": 0 },
+            "current_step": { "type": "integer", "minimum": 0 },
+            "sequence": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+            "max_sequence_length": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": true
+        },
+        "pre_round": { "type": "array", "items": { "$ref": "#/definitions/action" } },
+        "transitions": {
+          "type": "object",
+          "required": ["on_win", "on_loss"],
+          "properties": {
+            "on_win": { "type": "array", "items": { "$ref": "#/definitions/action" } },
+            "on_loss": { "type": "array", "items": { "$ref": "#/definitions/action" } },
+            "on_push": { "type": "array", "items": { "$ref": "#/definitions/action" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "state_machine": {
+      "type": "object",
+      "required": ["initial", "states"],
+      "properties": {
+        "initial": { "type": "string", "minLength": 1 },
+        "states": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["bet_units", "transitions"],
+            "properties": {
+              "bet_units": { "$ref": "#/definitions/expression" },
+              "on_entry": { "type": "array", "items": { "$ref": "#/definitions/action" } },
+              "on_exit":  { "type": "array", "items": { "$ref": "#/definitions/action" } },
+              "transitions": {
+                "type": "object",
+                "properties": {
+                  "win":  { "type": "string" },
+                  "loss": { "type": "string" },
+                  "push": { "type": "string" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "flat" } } },           "then": { "required": ["flat"] } },
+    { "if": { "properties": { "kind": { "const": "bucket_spread" } } },  "then": { "required": ["bucket_spread"] } },
+    { "if": { "properties": { "kind": { "const": "progression" } } },    "then": { "required": ["progression"] } },
+    { "if": { "properties": { "kind": { "const": "state_machine" } } },  "then": { "required": ["state_machine"] } }
+  ],
+
+  "definitions": {
+    "varRef": {
+      "type": "object",
+      "required": ["var"],
+      "properties": { "var": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "sequenceOp": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": ["first_plus_last"],
+          "properties": {
+            "first_plus_last": {
+              "type": "object",
+              "properties": { "seq": { "type": "string", "default": "sequence" } },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "numericLiteral": { "type": "number" },
+    "expression": {
+      "type": "object",
+      "oneOf": [
+        { "$ref": "#/definitions/varRef" },
+        { "$ref": "#/definitions/sequenceOp" },
+        {
+          "required": ["sum"],
+          "properties": { "sum": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/expression" } } },
+          "additionalProperties": false
+        },
+        {
+          "required": ["mul"],
+          "properties": { "mul": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/expression" } } },
+          "additionalProperties": false
+        },
+        {
+          "required": ["percent"],
+          "properties": {
+            "percent": {
+              "type": "object",
+              "required": ["of", "pct"],
+              "properties": { "of": { "$ref": "#/definitions/expression" }, "pct": { "type": "number" } },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": ["formula"],
+          "properties": {
+            "formula": {
+              "type": "object",
+              "required": ["expression"],
+              "properties": {
+                "expression": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        { "required": ["literal"], "properties": { "literal": { "$ref": "#/definitions/numericLiteral" } }, "additionalProperties": false }
+      ]
+    },
+    "action": {
+      "type": "object",
+      "oneOf": [
+        { "required": ["assign"], "properties": { "assign": { "type": "object", "required": ["var","expr"], "properties": { "var": { "type": "string" }, "expr": { "$ref": "#/definitions/expression" } }, "additionalProperties": false } }, "additionalProperties": false },
+        { "required": ["append"], "properties": { "append": { "type": "object", "required": ["seq","expr"], "properties": { "seq": { "type": "string" }, "expr": { "$ref": "#/definitions/expression" } }, "additionalProperties": false } }, "additionalProperties": false },
+        { "required": ["remove_ends"], "properties": { "remove_ends": { "type": "object", "properties": { "seq": { "type": "string", "default": "sequence" }, "count": { "type": "integer", "minimum": 1, "default": 1 } }, "additionalProperties": false } }, "additionalProperties": false },
+        { "required": ["remove_first"], "properties": { "remove_first": { "type": "object", "properties": { "seq": { "type": "string", "default": "sequence" }, "count": { "type": "integer", "minimum": 1, "default": 1 } }, "additionalProperties": false } }, "additionalProperties": false },
+        { "required": ["remove_last"], "properties": { "remove_last": { "type": "object", "properties": { "seq": { "type": "string", "default": "sequence" }, "count": { "type": "integer", "minimum": 1, "default": 1 } }, "additionalProperties": false } }, "additionalProperties": false },
+        { "required": ["clamp_units"], "properties": { "clamp_units": { "type": "object", "required": ["var"], "properties": { "var": { "type": "string" }, "min_units": { "type": "integer", "minimum": 1 }, "max_units": { "type": "integer", "minimum": 1 } }, "additionalProperties": false } }, "additionalProperties": false },
+        { "required": ["round_units"], "properties": { "round_units": { "type": "object", "required": ["var","mode","step_units"], "properties": { "var": { "type": "string" }, "mode": { "type": "string", "enum": ["floor","ceil","nearest"] }, "step_units": { "type": "integer", "minimum": 1 } }, "additionalProperties": false } }, "additionalProperties": false },
+        { "required": ["reset"], "properties": { "reset": { "type": "object", "required": ["vars"], "properties": { "vars": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false } }, "additionalProperties": false },
+        { "required": ["advance_step"], "properties": { "advance_step": { "type": "object", "properties": { "by": { "type": "integer", "default": 1 } }, "additionalProperties": false } }, "additionalProperties": false }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

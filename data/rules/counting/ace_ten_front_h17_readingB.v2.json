@@ -1,0 +1,59 @@
+{
+  "$schema": "../../src/python/configurator/schemas/counting.v2.json",
+  "version": "v2",
+  "name": "Ace-Ten Front Count (H17, reading B: plays on 2-deck checkpoint)",
+  "key": "ace_ten_front_h17_readingB",
+  "balanced": false,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "T": 1,
+    "J": 1,
+    "Q": 1,
+    "K": 1,
+    "A": 1
+  },
+  "key_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 0
+  },
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -80,
+      "max": 80
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 8
+  },
+  "validation": {
+    "ev_monotonicity": {
+      "mode": "depth_stratified",
+      "note": "Ace-Ten Front buckets are absolute high-card-surplus measures, so aggregate 1D EV monotonicity requires penetration stratification."
+    }
+  },
+  "tc_formula": {
+    "type": "expression",
+    "expression": "(cards_dealt >= 104) * (40 - checkpoint_rc_104)"
+  },
+  "notes": "READING B TEST FILE (2026-10-31). The 2017 H17 update moves only the BETTING checkpoint to three decks (handled by the ace_ten_bbii_3deck_checkpoint_h17_book spread, which keys on checkpoint_rc_156 directly). This file encodes the ALTERNATIVE reading of the book's silence: the play deviations and insurance keep firing off the ORIGINAL two-deck checkpoint, exactly as on the S17 arm. So tc_formula here is the S17 two-deck deficit form (40 - checkpoint_rc_104) and insurance uses tc>=8 on that same two-deck tc (no separate insurance_tc_formula), identical play/insurance timing to ace_ten_front_s17. Betting is unchanged (the spread keys on checkpoint_rc_156). Reading A (ace_ten_front_h17.v2.json) instead freezes plays and insurance at the three-deck checkpoint (60 - checkpoint_rc_156). This file exists to measure whether the ambiguity moves the H17 results."
+}

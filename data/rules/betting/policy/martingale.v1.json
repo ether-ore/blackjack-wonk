@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "mode": "progression",
+  "name": "Martingale",
+  "key": "martingale",
+  "base_units": 1,
+  "multiplier_on_loss": 2.0,
+  "max_steps": 12,
+  "reset_on_win": true,
+  "on_push": "repeat_last",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

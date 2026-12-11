@@ -1,0 +1,18 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{3,4,5,6} TC 1-12 Common Spread",
+  "key": "ace_3456_tc_1_to_12_common",
+  "description": "FB1 same-spread basis. 7-tier 1-12 shape matching hilo_1_to_12_common family. TC thresholds 1..7.",
+  "tiers": [
+    { "if": { "tc": 1 }, "units": 1 },
+    { "if": { "tc": 2 }, "units": 2 },
+    { "if": { "tc": 3 }, "units": 4 },
+    { "if": { "tc": 4 }, "units": 6 },
+    { "if": { "tc": 5 }, "units": 8 },
+    { "if": { "tc": 6 }, "units": 10 },
+    { "if": { "tc": 7 }, "units": 12 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 },
+  "notes": "7-tier spread. Ace-{3,4,5,6} is true-counted with bucketing.name=TC."
+}

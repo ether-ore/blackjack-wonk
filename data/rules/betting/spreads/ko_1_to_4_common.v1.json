@@ -1,0 +1,18 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "KO 1-4 Common Spread (Corrected RC cuts)",
+  "key": "ko_1_to_4_common",
+  "description": "Conservative KO 1:4 spread using the same RC threshold spacing as ko_1_to_8_common_v2. Suitable for low-heat environments or shoe games where camouflage is a priority. RC thresholds spaced by 1 unit starting at RC 1. This is based on 1-4 spread from CVCX",
+  "tiers": [
+    { "if": { "rc": -5 }, "units": 1 },
+    { "if": { "rc": -4 }, "units": 2 },
+    { "if": { "rc": -3 }, "units": 3 },
+    { "if": { "rc": -1 }, "units": 4 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "4-tier 1:4 spread. Mirrors the RC threshold spacing of ko_1_to_8_common_v2 but caps at 4 units. Useful for comparing spread size effect within KO system alongside the 1:8 and 1:12 variants."
+}

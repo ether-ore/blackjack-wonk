@@ -1,0 +1,56 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-Five 1-12 Common Spread (RC cuts) (FB2 RoR-matched scale=0.074)",
+  "key": "ace_five_1_to_12_common_fb2",
+  "description": "FB2 RoR-matched basis. Derived from FB1 measurements. Target RoR=5.0%, BR=1000 units. Original arm avg EV/hand=0.00085, SD/hand=2.7631. Cur RoR (FB1)=0.8004 \u2192 scale factor 0.074.",
+  "tiers": [
+    {
+      "if": {
+        "rc": 2
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": 3
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": 4
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": 5
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": 6
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": 7
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": 8
+      },
+      "units": 1
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "7-tier spread. RC thresholds spaced by 1 for Ace-Five's simpler count progression."
+}

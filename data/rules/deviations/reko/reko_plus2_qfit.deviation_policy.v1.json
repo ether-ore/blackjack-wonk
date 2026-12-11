@@ -1,0 +1,229 @@
+{
+  "version": "v1",
+  "key": "reko_plus2_qfit",
+  "name": "REKO: universal +2 index plays (qfit.com rekostrategy.htm, author's page, transcribed 2026-08-02)",
+  "kind": "index",
+  "applies_to": {
+    "counting_keys": [
+      "reko"
+    ]
+  },
+  "bucket_kind": "RC",
+  "priority": 10,
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "rc_ge": 2
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "4",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "A",
+        "rc_le": 1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "9",
+        "rc_ge": 2
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "A",
+        "rc_ge": 2
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "T",
+        "rc_ge": 2
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "rc_ge": -99
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "rc_ge": -99
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "rc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "rc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2",
+        "rc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3",
+        "rc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "4",
+        "rc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "rc_ge": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "7",
+        "rc_ge": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "5",
+        "rc_ge": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "6",
+        "rc_ge": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "rc_ge": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "A",
+        "rc_ge": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "T",
+        "rc_ge": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "5",
+        "rc_ge": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "6",
+        "rc_ge": 2
+      },
+      "do": "D"
+    }
+  ],
+  "provenance_class": "web-published",
+  "provenance_ref": "qfit.com/rekostrategy.htm (author page, accessed 2026-08-02). Remediated 2026-09-07: rule layers reordered to pair-surrender, pairs, always-split pins, hit-gates, surrender, stands/doubles per the DS-corrected semantics; ungated SU added ahead of stands for universally-chart-surrendered states (skipped as illegal on NS games and 3+-card hands); pair pins protect chart-unanimous splits from hard-total expansion. Index values unchanged."
+}

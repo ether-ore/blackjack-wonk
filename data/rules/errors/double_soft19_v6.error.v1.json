@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "key": "double_soft19_v6",
+  "name": "Double soft 19 (A,8) vs 6 (should stand under S17; an over-double)",
+  "pair_scope": "exclude_pairs",
+  "hand_origin": "original_only",
+  "card_count": "2",
+  "wrong_action": "D",
+  "coverage_axes": [
+    "s17h17",
+    "doa"
+  ],
+  "rules": [
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "6"
+      },
+      "do": "D"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B3 double family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

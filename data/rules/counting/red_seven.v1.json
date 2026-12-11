@@ -1,0 +1,49 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Red Seven (rank-only approximation)",
+  "key": "red_seven",
+  "balanced": false,
+  "uses_true_count": false,
+  "card_values": {
+    "A": -1,
+    "K": -1,
+    "Q": -1,
+    "J": -1,
+    "T": -1,
+    "9": 0,
+    "8": 0,
+    "7": 0,
+    "7_red": 1,
+    "6": 1,
+    "5": 1,
+    "4": 1,
+    "3": 1,
+    "2": 1
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": -2,
+    "2": -4,
+    "4": -8,
+    "6": -12,
+    "8": -16
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -40,
+      "max": 40
+    }
+  },
+  "insurance": {
+    "rule": "rc>=",
+    "threshold": 4
+  },
+  "source": {
+    "insurance_threshold_reference": "Arnold Snyder, Blackbelt in Blackjack (Kindle ed.), Advanced Red Seven ALL SHOE GAMES chart: INSURANCE: 4",
+    "insurance_threshold_url": "Snyder, Blackbelt in Blackjack (Kindle edition, near loc 1061; no public URL)",
+    "insurance_threshold_checked_utc": "2026-09-08T13:30:00Z",
+    "notes": "Prior unsourced threshold was 2, matching no printed chart. Shoe index per the book is 4; the book's 1-and-2-deck insurance index is 0, so a pitch-game Red Seven would need its own counting variant. Indices are absolute running counts in the book's frame: IRC -2 per deck (starting_count_by_decks matches), red sevens +1, pivot 0."
+  }
+}

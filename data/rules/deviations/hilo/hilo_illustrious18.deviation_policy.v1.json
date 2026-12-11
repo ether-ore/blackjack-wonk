@@ -1,0 +1,266 @@
+{
+  "version": "v1",
+  "key": "hilo_illustrious18",
+  "name": "Hi-Lo: Illustrious-18, DS-corrected semantics (pair layer pins pair strategy; ungated basic-chart surrender ahead of I18 stands on LS games)",
+  "applies_to": {
+    "counting_keys": [
+      "hilo"
+    ]
+  },
+  "bucket_kind": "TC",
+  "priority": 10,
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "A",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "2",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "4",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "5",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "6",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "9",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "tc_ge": -10
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "tc_ge": -10
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": -10
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "tc_ge": 5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "2",
+        "tc_le": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "3",
+        "tc_le": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3",
+        "tc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2",
+        "tc_ge": 3
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "4",
+        "tc_le": -1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "5",
+        "tc_le": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "6",
+        "tc_le": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "A",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "tc_ge": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "tc_ge": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "7",
+        "tc_ge": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "5",
+        "tc_ge": 5
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "6",
+        "tc_ge": 4
+      },
+      "do": "P"
+    }
+  ],
+  "provenance_class": "book-published",
+  "provenance_ref": "Schlesinger, Blackjack Attack 3rd ed., Ch.5 'The Illustrious 18' (orig. 'Attacking the Shoe', Blackjack Forum, Sept 1986); classic single-set values as originally entered in this pack, game-agnostic (for game-exact 6-&-8-deck Table 10.1 values use the hilo_bja_ch10_*_v2 packs). Remediated 2026-09-06: (1) removed two Fab 4 surrender indices that had been encoded as STAND rules (14vT S>=+3, 15v9 S>=+2 - not part of the published 18, and standing those hands is wrong at any count); (2) added the two published I18 pair splits TTv5 P>=+5 and TTv6 P>=+4 that were missing (classic Ch.5 values; Table 10.1's 6-8-deck column prints 5/5 - spot-check against the book invited); (3) pair layer pins pair strategy ahead of the engine's hard-total-to-pair expansion (every repo chart splits 6,6 v2-6 and 8,8 v9/T, verified 2026-09-06); (4) ungated SU rules ahead of the 15vT/16v9/16vT stands encode the uniform surrender semantics (no listed surrender index means the basic-chart surrender is ungated; stand indices decide only non-surrenderable hands) - on NS games and 3+-card hands the SU rules are skipped as illegal and the stands govern, so one pack serves LS and NS. Index semantics per the index-semantics convention: act at TC >= index; hit-below rules encode index-1 (this pack's encodings were already correct).."
+}

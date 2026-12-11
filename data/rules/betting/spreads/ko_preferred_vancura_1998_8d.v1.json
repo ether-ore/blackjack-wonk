@@ -1,0 +1,86 @@
+{
+  "version": "v1",
+  "name": "KO Preferred 8-Deck Betting Progression VIII (Vancura & Fuchs, book-published)",
+  "key": "ko_preferred_vancura_1998_8d",
+  "tiers": [
+    {
+      "if": {
+        "rc_le": -7
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": -6
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": -5
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": -4
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": -3
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "rc": -2
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "rc": -1
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "rc": 0
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "rc": 1
+      },
+      "units": 7
+    },
+    {
+      "if": {
+        "rc": 2
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "rc": 3
+      },
+      "units": 9
+    },
+    {
+      "if": {
+        "rc": 4
+      },
+      "units": 10
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "BOOK-PUBLISHED. Transcribed 2026-09-07 from the published Knock-Out Blackjack, Olaf Vancura & Ken Fuchs (Huntington Press, 1998; Kindle edition), Preferred Betting section, Kindle p.110 footnote-page tables — the same page the 6-deck sibling (ko_preferred_vancura_1998_6d) was transcribed from on 2026-08-02; that file's notes recorded this table's row at transcription time and tonight's photographs match it exactly (double-sourced). Printed row: RC -7(and below)/-6/-5/-4/-3/-2/-1/0/+1/+2/+3/+4(and above) -> bet 1/2/2/2/3/4/5/6/7/8/9/10. Max bet lands at the pivot (+4), the book's deck-independent convention. Authored during the exp21 KO-ramp re-derivation: the prior house 1D/2D ramps were 6-deck approximations whose top tiers were unreachable at these deck counts (receipt in the exp21 restatement report, 2026-09-07).",
+  "provenance_class": "book-published",
+  "provenance_ref": "Vancura & Fuchs, Knock-Out Blackjack, Preferred Betting (Kindle p.110)"
+}

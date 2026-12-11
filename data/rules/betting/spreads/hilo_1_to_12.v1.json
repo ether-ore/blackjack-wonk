@@ -1,0 +1,46 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Hi-Lo 1-12 Spread",
+  "key": "hilo_1_to_12",
+  "tiers": [
+    {
+      "else": true,
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "tc": 4
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 5
+      },
+      "units": 12
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

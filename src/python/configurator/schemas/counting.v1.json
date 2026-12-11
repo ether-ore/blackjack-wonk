@@ -1,0 +1,90 @@
+{
+  "$id": "https://example.com/schemas/counting.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blackjack Counting System (v1)",
+  "type": "object",
+  "required": [
+    "version",
+    "name",
+    "key",
+    "balanced",
+    "uses_true_count",
+    "card_values",
+    "key_count_by_decks",
+    "starting_count_by_decks",
+    "bucketing",
+    "insurance"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": "v1" },
+    "name": { "type": "string", "minLength": 1 },
+    "key": { "type": "string", "pattern": "^[A-Za-z0-9_\\-]+$" },
+    "balanced": { "type": "boolean" },
+    "uses_true_count": { "type": "boolean" },
+
+    "card_values": {
+      "type": "object",
+      "description": "Card tag values for running count calculation.",
+      "patternProperties": {
+        "^(?:[A2-9TJQK]|[A2-9TJQK]_(?:red|black))$": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+
+    "key_count_by_decks": {
+      "type": "object",
+      "description": "Deck-specific initial running count / key count, keyed by deck count as string (e.g., \"6\": -4).",
+      "patternProperties": { "^[1-9][0-9]*$": { "type": "integer" } },
+      "additionalProperties": false
+    },
+
+    "starting_count_by_decks": {
+      "type": "object",
+      "description": "Deck-specific starting count / Initial Running Count (IRC), keyed by deck count as string (e.g., \"6\": -20).",
+      "patternProperties": { "^[1-9][0-9]*$": { "type": "integer" } },
+      "additionalProperties": false
+    },
+
+    "bucketing": {
+      "type": "object",
+      "required": ["name","range"],
+      "properties": {
+        "name": { "type":"string" },
+        "range": {
+          "type":"object",
+          "required": ["min","max"],
+          "properties": {
+            "min":{"type":"integer"},
+            "max":{"type":"integer"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "insurance": {
+      "type": "object",
+      "required": ["rule","threshold"],
+      "properties": {
+        "rule": { "enum": ["rc>=","tc>=","never","always"] },
+        "threshold": { "type": ["integer","null"] }
+      },
+      "additionalProperties": false
+    },
+
+    "source": {
+      "type": "object",
+      "required": ["insurance_threshold_reference", "insurance_threshold_url", "insurance_threshold_checked_utc"],
+      "properties": {
+        "insurance_threshold_reference": { "type": "string", "minLength": 1 },
+        "insurance_threshold_url": { "type": "string", "minLength": 1 },
+        "insurance_threshold_checked_utc": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

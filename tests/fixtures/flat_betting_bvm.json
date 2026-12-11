@@ -1,0 +1,19 @@
+{
+  "bvm_version": "1.0",
+  "defaults": {
+    "base_units": 1
+  },
+  "flat": {
+    "units": 1
+  },
+  "kind": "flat",
+  "on_push": "no_change",
+  "rounding": {
+    "mode": "floor",
+    "step_units": 1
+  },
+  "table_limits": {
+    "max_units": 100,
+    "min_units": 1
+  }
+}

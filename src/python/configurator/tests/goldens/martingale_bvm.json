@@ -1,0 +1,82 @@
+{
+  "bvm_version": "1.0",
+  "defaults": {
+    "base_units": 1
+  },
+  "kind": "progression",
+  "on_push": "repeat_last",
+  "progression": {
+    "pre_round": [
+      {
+        "assign": {
+          "expr": {
+            "var": "base_units"
+          },
+          "var": "next_units"
+        }
+      },
+      {
+        "round_units": {
+          "mode": "floor",
+          "step_units": 1,
+          "var": "next_units"
+        }
+      },
+      {
+        "clamp_units": {
+          "min_units": 1,
+          "var": "next_units"
+        }
+      }
+    ],
+    "state": {
+      "base_units": 1,
+      "current_step": 0,
+      "prev_bet": 0
+    },
+    "transitions": {
+      "on_loss": [
+        {
+          "assign": {
+            "expr": {
+              "var": "next_units"
+            },
+            "var": "prev_bet"
+          }
+        },
+        {
+          "advance_step": {
+            "by": 1
+          }
+        }
+      ],
+      "on_push": [],
+      "on_win": [
+        {
+          "assign": {
+            "expr": {
+              "literal": 0
+            },
+            "var": "prev_bet"
+          }
+        },
+        {
+          "assign": {
+            "expr": {
+              "literal": 0
+            },
+            "var": "current_step"
+          }
+        }
+      ]
+    }
+  },
+  "rounding": {
+    "mode": "floor",
+    "step_units": 1
+  },
+  "table_limits": {
+    "max_units": 100,
+    "min_units": 1
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$id": "https://example.com/schemas/play_policy_author.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blackjack Play Policy Authoring (v1)",
+  "type":"object",
+  "required":["version","rules_code","rules"],
+  "properties":{
+    "version":{"const":"v1"},
+    "rules_code":{"type":"string","pattern":"^[A-Z0-9]+$"},
+    "apply_default_composition_overrides":{"type":"boolean"},
+    "defaults":{
+      "type":"object",
+      "properties":{"action":{"enum":["H","S","D","DH","DS","P","SU"]}},
+      "additionalProperties":false
+    },
+    "rules":{
+      "type":"array","minItems":1,
+      "items":{"$ref":"#/definitions/rule"}
+    },
+    "overrides":{
+      "type":"array",
+      "items":{"$ref":"#/definitions/rule"}
+    }
+  },
+  "definitions":{
+    "rule":{
+      "type":"object",
+      "required":["when","do"],
+      "properties":{
+        "when":{"$ref":"#/definitions/conditions"},
+        "do":{"enum":["H","S","D","DH","DS","P","SU"]}
+      },
+      "additionalProperties":false
+    },
+    "conditions":{
+      "type":"object",
+      "properties":{
+        "bucket":{"$ref":"#/definitions/bucketCond"},
+        "player_kind":{"enum":["H","S"]},
+        "total":{"$ref":"#/definitions/numSet"},
+        "dealer_up":{"$ref":"#/definitions/upcardSet"},
+        "pair_rank":{"$ref":"#/definitions/rank"},
+        "hand_len":{"type":"integer","minimum":1},
+        "post_split":{"type":"boolean"},
+        "aces_split":{"type":"boolean"}
+      },
+      "additionalProperties":false
+    },
+    "bucketCond":{
+      "type":"object",
+      "properties":{
+        "ge":{"type":"integer"},
+        "le":{"type":"integer"},
+        "in":{"type":"array","items":{"type":"integer"}}
+      },
+      "minProperties":1,
+      "additionalProperties":false
+    },
+    "numSet":{
+      "oneOf":[
+        {"type":"integer"},
+        {"type":"object","properties":{"in":{"type":"array","items":{"type":"integer"}}},"required":["in"],"additionalProperties":false},
+        {"type":"object","properties":{"range":{"type":"array","items":{"type":"integer"},"minItems":2,"maxItems":2}},"required":["range"],"additionalProperties":false}
+      ]
+    },
+    "upcardSet":{
+      "oneOf":[
+        {"type":"string","enum":["2","3","4","5","6","7","8","9","T","A"]},
+        {"type":"object","properties":{"in":{"type":"array","items":{"type":"string","enum":["2","3","4","5","6","7","8","9","T","A"]}}},"required":["in"],"additionalProperties":false}
+      ]
+    },
+    "rank": { "type":"string", "enum":["A","2","3","4","5","6","7","8","9","T","J","Q","K"] }
+  },
+  "additionalProperties": false
+}

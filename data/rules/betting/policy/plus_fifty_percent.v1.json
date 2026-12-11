@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "mode": "progression",
+  "name": "Plus Fifty Percent",
+  "key": "plus_fifty_percent",
+  "base_units": 1,
+  "increase_pct_on_win": 50,
+  "cap_units": 100,
+  "reset_on_loss": true,
+  "on_push": "no_change",
+  "rounding": "ceil_to_units",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

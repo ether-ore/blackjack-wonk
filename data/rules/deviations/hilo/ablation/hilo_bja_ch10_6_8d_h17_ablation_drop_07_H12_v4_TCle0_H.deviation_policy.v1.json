@@ -1,0 +1,157 @@
+{
+  "version": "v1",
+  "key": "hilo_bja_ch10_6_8d_h17_ablation_drop_07_H12_v4_TCle0_H",
+  "name": "RETIRED (2026-09-13, ablation set concluded): Hi-Lo BJA Ch 10 6-8D H17 I18-only — ablation drop rule [7] = H12_v4_TCle0_H",
+  "applies_to": {
+    "counting_keys": [
+      "hilo"
+    ]
+  },
+  "bucket_kind": "TC",
+  "priority": 10,
+  "rules": [
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "tc_ge": 5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "2",
+        "tc_le": -1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "3",
+        "tc_le": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2",
+        "tc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3",
+        "tc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "5",
+        "tc_le": -1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "6",
+        "tc_le": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "tc_ge": -1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "A",
+        "tc_ge": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "tc_ge": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "7",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "5",
+        "tc_ge": 5
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "6",
+        "tc_ge": 5
+      },
+      "do": "P"
+    }
+  ],
+  "provenance_ref": "RETIRED IN PLACE 2026-09-13 under an in-place-retirement policy; unregistered from compat the same day. Kept for the ablation campaign's reproducibility."
+}

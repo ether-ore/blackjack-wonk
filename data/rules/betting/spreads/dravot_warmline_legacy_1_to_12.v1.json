@@ -1,0 +1,25 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Dravot Warmline Legacy 1-12",
+  "key": "dravot_warmline_legacy_1_to_12",
+  "description": "Depth-adjusted KO warmline using the legacy KO 1-12 rc_from_key tiers, suitable for apples-to-apples LS comparison.",
+  "tiers": [
+    { "if": { "rc_from_key": 1 }, "units": 1 },
+    { "if": { "rc_from_key": 3 }, "units": 2 },
+    { "if": { "rc_from_key": 5 }, "units": 4 },
+    { "if": { "rc_from_key": 6 }, "units": 6 },
+    { "if": { "rc_from_key": 8 }, "units": 8 },
+    { "if": { "rc_from_key": 10 }, "units": 10 },
+    { "if": { "rc_from_key": 16 }, "units": 12 },
+    { "if": { "rc_from_key": "infinity" }, "units": 12 }
+  ],
+  "depth_adjustment": {
+    "base": 6,
+    "multiplier": 3
+  },
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "version": "v1",
+  "mode": "state_machine",
+  "key": "clb_model1",
+  "name": "CLB Model 1 (Semi-Aggressive CLB-ZONE, faithful)",
+  "description": "Faithful Current Loss Balance Model 1 from Frits Dunki-Jacobs, Betting on Blackjack, Chapter 9 (Figure 9-2, Semi-Aggressive CLB-ZONE Stage Betting). Zone ladder 1/2/4.4/9.2u (the $5/$10/$22/$46 ladder at a $5 base), a base-unit-until-win protection stage, and a 40%-of-current-loss-balance recovery bet. Doubles and splits are suppressed on the highest-exposure bets (L3, L4, and the W5/W6/W7 recovery bets) per the book's 'Double or Split OK' column. The running loss balance is maintained by a net_adjust on every state's outcome (wins reduce the deficit, losses increase it, clamped at >= 0). Recovery requires two wins in a row (a base-unit trigger win, then the 40-CLB bet); a won recovery returns to W2. Stage 3 (W8/W9/W10) is the book's optional escalation and is declined in this faithful base model: W6/W7 always return to W2 on a win, so W8-W10 are present-but-unreachable. The 40-CLB bet is rounded to the nearest whole unit (the engine runs in units; the book rounds to the nearest dollar at a $5 table). provenance_class: external_published. provenance_ref: Dunki-Jacobs, Betting on Blackjack (Adams Media, 2004, ISBN 9781580629515), Chapter 9, Figure 9-2.",
+  "provenance_class": "external_published",
+  "provenance_ref": "Dunki-Jacobs, Betting on Blackjack (Adams Media, 2004, ISBN 9781580629515), Chapter 9, Figure 9-2",
+  "compatible_strategy": "notcounting",
+  "rules": {
+    "initial_state": "W1",
+    "states": {
+      "W1": { "bet_multiplier": 1,   "on_win": "W2", "on_loss": "L2",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "W2": { "bet_multiplier": 1,   "on_win": "W3", "on_loss": "L2",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "W3": { "bet_multiplier": 1.6, "on_win": "W4", "on_loss": "L2",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "W4": { "bet_multiplier": 1,   "on_win": "W3", "on_loss": "L2",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+
+      "W5": { "bet_multiplier": "clb40", "on_win": "W2", "on_loss": "L6",
+              "play": { "allow_double": false, "allow_split": false },
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "W6": { "bet_multiplier": "clb40", "on_win": "W2", "on_loss": "L7",
+              "play": { "allow_double": false, "allow_split": false },
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "W7": { "bet_multiplier": "clb40", "on_win": "W2", "on_loss": "L7",
+              "play": { "allow_double": false, "allow_split": false },
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+
+      "W8":  { "bet_multiplier": 2,   "on_win": "W9",  "on_loss": "L2",
+               "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "W9":  { "bet_multiplier": 1.6, "on_win": "W10", "on_loss": "L2",
+               "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "W10": { "bet_multiplier": 1,   "on_win": "W1",  "on_loss": "L1",
+               "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+
+      "L1": { "bet_multiplier": 1,   "on_win": "W1", "on_loss": "L2",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "L2": { "bet_multiplier": 2,   "on_win": "W1", "on_loss": "L3",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "L3": { "bet_multiplier": 4.4, "on_win": "W1", "on_loss": "L4",
+              "play": { "allow_double": false, "allow_split": false },
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "L4": { "bet_multiplier": 9.2, "on_win": "W1", "on_loss": "L5",
+              "play": { "allow_double": false, "allow_split": false },
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+
+      "L5": { "bet_multiplier": 1,   "on_win": "W5", "on_loss": "L5",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "L6": { "bet_multiplier": 1,   "on_win": "W6", "on_loss": "L6",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] },
+      "L7": { "bet_multiplier": 1,   "on_win": "W7", "on_loss": "L7",
+              "on_outcome": [ { "net_adjust": { "var": "total_loss_units" } } ] }
+    },
+    "special_calculations": {
+      "clb40": {
+        "formula": "round(total_loss * 0.40 / betting_unit_size)"
+      }
+    }
+  }
+}

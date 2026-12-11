@@ -1,0 +1,14 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "TensOnly 1–8 (TC cuts)",
+  "key": "tens_only_1_to_8",
+  "tiers": [
+    { "if": { "tc": 94 }, "units": 1 },
+    { "if": { "tc": 98 }, "units": 2 },
+    { "if": { "tc": 102 }, "units": 4 },
+    { "if": { "tc": 106 }, "units": 6 },
+    { "if": { "tc": 110 }, "units": 8 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 }
+}

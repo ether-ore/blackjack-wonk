@@ -1,0 +1,219 @@
+{
+  "$id": "https://example.com/schemas/counting.v2.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blackjack Counting System (v2)",
+  "description": "Extended counting system schema supporting custom TC formulas and card trackers",
+  "type": "object",
+  "required": [
+    "version",
+    "name",
+    "key",
+    "balanced",
+    "uses_true_count",
+    "card_values",
+    "key_count_by_decks",
+    "starting_count_by_decks",
+    "bucketing",
+    "insurance"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": "v2" },
+    "name": { "type": "string", "minLength": 1 },
+    "key": { "type": "string", "pattern": "^[A-Za-z0-9_\\-]+$" },
+    "balanced": { "type": "boolean" },
+    "uses_true_count": { "type": "boolean" },
+
+    "card_values": {
+      "type": "object",
+      "description": "Card tag values for running count calculation",
+      "patternProperties": {
+        "^(?:[A2-9TJQK]|[A2-9TJQK]_(?:red|black))$": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+
+    "key_count_by_decks": {
+      "type": "object",
+      "description": "Deck-specific initial running count / key count, keyed by deck count as string (e.g., \"6\": -4).",
+      "patternProperties": { "^[1-9][0-9]*$": { "type": "integer" } },
+      "additionalProperties": false
+    },
+
+    "starting_count_by_decks": {
+      "type": "object",
+      "description": "Deck-specific starting count / Initial Running Count (IRC), keyed by deck count as string (e.g., \"6\": -20).",
+      "patternProperties": { "^[1-9][0-9]*$": { "type": "integer" } },
+      "additionalProperties": false
+    },
+
+    "bucketing": {
+      "type": "object",
+      "required": ["name","range"],
+      "properties": {
+        "name": { "type":"string" },
+        "range": {
+          "type":"object",
+          "required": ["min","max"],
+          "properties": {
+            "min":{"type":"integer"},
+            "max":{"type":"integer"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "insurance": {
+      "type": "object",
+      "required": ["rule","threshold"],
+      "properties": {
+        "rule": { "enum": ["rc>=","tc>=","never","always"] },
+        "threshold": { "type": ["integer","null"] }
+      },
+      "additionalProperties": false
+    },
+
+    "source": {
+      "type": "object",
+      "required": ["insurance_threshold_reference", "insurance_threshold_url", "insurance_threshold_checked_utc"],
+      "properties": {
+        "insurance_threshold_reference": { "type": "string", "minLength": 1 },
+        "insurance_threshold_url": { "type": "string", "minLength": 1 },
+        "insurance_threshold_checked_utc": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "validation": {
+      "type": "object",
+      "description": "Optional validation guidance for counting systems whose bucket variable is not suitable for generic aggregate checks.",
+      "properties": {
+        "ev_monotonicity": {
+          "type": "object",
+          "required": ["mode"],
+          "properties": {
+            "mode": {
+              "enum": ["strict", "depth_stratified"],
+              "description": "Validation mode for EV-by-bucket monotonicity. Use depth_stratified when aggregate 1D bucket ordering is not mathematically expected."
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional operator-facing note explaining why the non-default mode is correct."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "card_trackers": {
+      "type": "object",
+      "description": "Optional: Define additional card categories to track (e.g., high_cards, aces). Used for custom TC formulas.",
+      "patternProperties": {
+        "^[a-z_][a-z0-9_]*$": {
+          "type": "object",
+          "required": ["ranks"],
+          "properties": {
+            "ranks": {
+              "type": "array",
+              "items": {
+                "enum": ["2", "3", "4", "5", "6", "7", "8", "9", "T", "J", "Q", "K", "A"]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "tc_formula": {
+      "type": "object",
+      "description": "Optional: Custom true count formula. If omitted, uses standard formula (RC / decks_remaining).",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["predefined", "expression"],
+          "description": "Formula type: 'predefined' for built-in formulas, 'expression' for custom expressions"
+        },
+        "predefined": {
+          "enum": ["standard", "floored", "irc_adjusted", "high_surplus"],
+          "description": "Predefined formula type (required if type='predefined')"
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Custom expression string (required if type='expression'). Available variables: running_count, decks_played, decks_remaining, total_decks, cards_dealt, checkpoint_rc_78, checkpoint_rc_104, checkpoint_rc_156, checkpoint_rc_208, and any card_tracker names."
+        },
+        "irc_mode": {
+          "enum": ["subtract", "ratio"],
+          "description": "For irc_adjusted formula: 'subtract' uses (RC-IRC)/DR, 'ratio' uses RC/(DR+IRC_factor)"
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": { "type": { "const": "predefined" } },
+          "required": ["predefined"]
+        },
+        {
+          "properties": { "type": { "const": "expression" } },
+          "required": ["expression"]
+        }
+      ]
+    },
+    "insurance_tc_formula": {
+      "type": "object",
+      "description": "Optional: Custom true count formula used only for insurance decisions.",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["predefined", "expression"],
+          "description": "Formula type: 'predefined' for built-in formulas, 'expression' for custom expressions"
+        },
+        "predefined": {
+          "enum": ["standard", "floored", "irc_adjusted", "high_surplus"],
+          "description": "Predefined formula type (required if type='predefined')"
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Custom expression string (required if type='expression'). Available variables: running_count, decks_played, decks_remaining, total_decks, cards_dealt, checkpoint_rc_78, checkpoint_rc_104, checkpoint_rc_156, checkpoint_rc_208, and any card_tracker names."
+        },
+        "irc_mode": {
+          "enum": ["subtract", "ratio"],
+          "description": "For irc_adjusted formula: 'subtract' uses (RC-IRC)/DR, 'ratio' uses RC/(DR+IRC_factor)"
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": { "type": { "const": "predefined" } },
+          "required": ["predefined"]
+        },
+        {
+          "properties": { "type": { "const": "expression" } },
+          "required": ["expression"]
+        }
+      ]
+    },
+
+    "uses_custom_tc_formula": {
+      "type": "boolean",
+      "description": "Performance flag: set by configurator. If true, simulator uses computeCustomTrueCount(); if false, uses fast trueCount() path."
+    },
+
+    "has_card_trackers": {
+      "type": "boolean",
+      "description": "Performance flag: set by configurator. If true, simulator updates card_trackers on each card dealt."
+    }
+  },
+  "additionalProperties": false
+}

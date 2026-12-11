@@ -1,0 +1,18 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{3,4,5,6} RC 1-12 Common Spread (IRC=0)",
+  "key": "ace_3456_rc_1_to_12_common",
+  "description": "FB1 same-spread basis. 7-tier 1-12 shape matching hilo_1_to_12_common family. RC thresholds spaced 12 (= per-deck tag rate of Ace-{3,4,5,6}) so each tier approximates one TC step at midpoint penetration.",
+  "tiers": [
+    { "if": { "rc": 12 }, "units": 1 },
+    { "if": { "rc": 24 }, "units": 2 },
+    { "if": { "rc": 36 }, "units": 4 },
+    { "if": { "rc": 48 }, "units": 6 },
+    { "if": { "rc": 60 }, "units": 8 },
+    { "if": { "rc": 72 }, "units": 10 },
+    { "if": { "rc": 80 }, "units": 12 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 },
+  "notes": "7-tier spread. Ace-{3,4,5,6} fixed-RC IRC=0; RC drifts upward with depth at +12/deck average rate. Top tier 80 chosen to stay within bucketing range."
+}

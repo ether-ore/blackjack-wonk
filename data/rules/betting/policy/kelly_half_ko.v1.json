@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "mode": "kelly",
+  "name": "Half Kelly Betting (KO)",
+  "key": "kelly_half_ko",
+  "description": "Half-Kelly sizing for KO's running-count edge table. KO edges inflate bets sooner than true-count models, so this 0.5 fraction also relies on a 600 bankroll_scale (vs. 1200 for Hi-Lo) to yield a comparable Kelly fraction after scaling.",
+  "fraction": 0.5,
+  "kelly_input_var": "running_count",
+  "bankroll_scale": 600,
+  "edge_table": {
+    "-4": -0.010,
+    "-3": -0.006,
+    "-2": -0.003,
+    "-1": -0.001,
+    "0": 0.000,
+    "1": 0.005,
+    "2": 0.010,
+    "3": 0.015,
+    "4": 0.020,
+    "5": 0.025,
+    "6": 0.030,
+    "7": 0.030
+  },
+  "edge_slope": 0.005,
+  "edge_cap": 0.030,
+  "variance_base": 1.3,
+  "variance_tc_multiplier": 0.02,
+  "rounding": "floor_to_units",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

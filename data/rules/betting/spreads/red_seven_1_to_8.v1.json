@@ -1,0 +1,66 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Red Seven 1-8 Spread",
+  "key": "red_seven_1_to_8",
+  "tiers": [
+    {
+      "if": {
+        "rc": 1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": 2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": 3
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "rc": 4
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "rc": 5
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "rc": 6
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "rc": 7
+      },
+      "units": 12
+    },
+    {
+      "if": {
+        "rc": 8
+      },
+      "units": 15
+    },
+    {
+      "if": {
+        "rc": 999
+      },
+      "units": 20
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

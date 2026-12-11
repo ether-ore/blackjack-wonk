@@ -1,0 +1,1683 @@
+{
+ "all_systems_deviations": [
+  "rule_of_45",
+  "dr_pepper"
+ ],
+ "allowed": {
+  "wonk16_front_s17": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "wonk16_front_8d_1to4_pilot",
+    "wonk16_front_8d_tuned_low_exposure",
+    "wonk16_front_8d_tuned_10pct",
+    "wonk16_front_8d_reprice_probe",
+    "wonk16_front_8d_universal_1to4",
+    "wonk16_front_8d_universal_1to6",
+    "wonk16_front_8d_risk_lower_exposure",
+    "wonk16_front_8d_risk_return_preserving",
+    "wonk16_front_8d_risk_balanced"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_3456_rc": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_3456_rc_1_to_12_common"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_3456_tc": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_3456_tc_1_to_12_common"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_456_rc": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_456_rc_1_to_12_common",
+    "ace_456_rc_fb3",
+    "ace_456_rc_fb4a",
+    "ace_456_rc_fb4b",
+    "ace_456_rc_fb5a",
+    "ace_456_rc_fb5b"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_456_reko_tuned": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_456_reko_tuned_1_to_12_common",
+    "ace_456_reko_tuned_fb3"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_456_tc": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_456_tc_1_to_12_common",
+    "ace_456_tc_fb3"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_five": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_five_1_to_8",
+    "ace_five_1_to_8_common",
+    "ace_five_1_to_12_common",
+    "ace_five_1_to_10"
+   ],
+   "deviations": [
+    "ace_five_illustrious18"
+   ],
+   "entry_policies": [],
+   "strategies": [
+    "ace_five_wizofodds",
+    "ace_five_wizofodds_1to2",
+    "ace_five_wizofodds_1to4",
+    "ace_five_wizofodds_1to6",
+    "ace_five_wizofodds_1to8",
+    "ace_five_wizofodds_1to16",
+    "ace_five_wizofodds_1to32"
+   ]
+  },
+  "ace_five_plus": {
+   "betting_modes": [],
+   "count_tiered_spreads": [],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_five_trigger_cp2_t1": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_five_trigger_1_to_3",
+    "ace_five_trigger_1_to_4",
+    "ace_five_trigger_1_to_5",
+    "ace_five_trigger_1_to_6"
+   ],
+   "deviations": [
+    "ace_five_trigger_16vT"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_five_trigger_cp2_t2": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_five_trigger_1_to_3",
+    "ace_five_trigger_1_to_4",
+    "ace_five_trigger_1_to_5",
+    "ace_five_trigger_1_to_6"
+   ],
+   "deviations": [
+    "ace_five_trigger_16vT"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_five_trigger_cp2_t3": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_five_trigger_1_to_3",
+    "ace_five_trigger_1_to_4",
+    "ace_five_trigger_1_to_5",
+    "ace_five_trigger_1_to_6"
+   ],
+   "deviations": [
+    "ace_five_trigger_16vT"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_five_trigger_cp2_t4": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_five_trigger_1_to_3",
+    "ace_five_trigger_1_to_4",
+    "ace_five_trigger_1_to_5",
+    "ace_five_trigger_1_to_6"
+   ],
+   "deviations": [
+    "ace_five_trigger_16vT"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_five_trigger_cp2_t5": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_five_trigger_1_to_3",
+    "ace_five_trigger_1_to_4",
+    "ace_five_trigger_1_to_5",
+    "ace_five_trigger_1_to_6"
+   ],
+   "deviations": [
+    "ace_five_trigger_16vT"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ace_ten_front_count_Blackjack_Bluebook_II": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "ace_ten_spread_Blackjack_Bluebook_II",
+    "ace_ten_BBII_literal",
+    "ace_ten_bbii_2deck_checkpoint_book"
+   ],
+   "deviations": [],
+   "entry_policies": [
+    "wonging_ace_ten_Blackjack_Bluebook_II",
+    "ace_ten_BBII_literal_wong"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_count_always_insure": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "ace_ten_BBII_literal"
+   ],
+   "deviations": [],
+   "entry_policies": [
+    "ace_ten_BBII_literal_wong",
+    "ace_ten_wong_104_40"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_count_no_insurance": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "ace_ten_BBII_literal"
+   ],
+   "deviations": [
+    "ace_ten_discovered_h17",
+    "ace_ten_discovered_s17"
+   ],
+   "entry_policies": [
+    "ace_ten_BBII_literal_wong",
+    "ace_ten_wong_104_38",
+    "ace_ten_wong_104_40",
+    "ace_ten_wong_104_40_shadow3",
+    "ace_ten_wong_104_40_shadow5"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_count_smart_insurance": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "ace_ten_BBII_literal"
+   ],
+   "deviations": [],
+   "entry_policies": [
+    "ace_ten_BBII_literal_wong",
+    "ace_ten_wong_104_40"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_count_smart_insurance_S17": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "ace_ten_BBII_literal"
+   ],
+   "deviations": [],
+   "entry_policies": [
+    "ace_ten_BBII_literal_wong",
+    "ace_ten_wong_104_40"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_h17": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_ten_front",
+    "ace_ten_bbii_3deck_checkpoint_h17_book",
+    "ace_ten_bbii_4deck_fullbore_h17_book"
+   ],
+   "deviations": [
+    "ace_ten_front_h17_deviations"
+   ],
+   "entry_policies": [
+    "ace_ten_front_exit",
+    "ace_ten_BBII_literal_wong_h17"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_h17_readingB": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_ten_front",
+    "ace_ten_bbii_3deck_checkpoint_h17_book",
+    "ace_ten_bbii_4deck_fullbore_h17_book"
+   ],
+   "deviations": [
+    "ace_ten_front_h17_deviations"
+   ],
+   "entry_policies": [
+    "ace_ten_front_exit",
+    "ace_ten_BBII_literal_wong_h17"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_h17_2deck": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_ten_front_h17_2deck_book"
+   ],
+   "deviations": [
+    "ace_ten_front_h17_deviations"
+   ],
+   "entry_policies": [
+    "ace_ten_front_h17_2deck_wong"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_h17_two_checkpoint": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_ten_front"
+   ],
+   "deviations": [
+    "ace_ten_front_h17_deviations"
+   ],
+   "entry_policies": [
+    "ace_ten_front_exit"
+   ],
+   "strategies": []
+  },
+  "ace_ten_front_s17": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ace_ten_front",
+    "ace_ten_bbii_2deck_checkpoint_book",
+    "ace_ten_bbii_4deck_fullbore_s17_book"
+   ],
+   "deviations": [
+    "ace_ten_front_s17_deviations"
+   ],
+   "entry_policies": [
+    "ace_ten_front_exit",
+    "ace_ten_BBII_literal_wong"
+   ],
+   "strategies": []
+  },
+  "canfield_expert": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "canfield_expert_1_to_12",
+    "hilo_1_to_12_common",
+    "canfield_expert_cvcx442_6d"
+   ],
+   "deviations": [
+    "canfield_expert_cvcx442"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "canfield_master": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "canfield_expert_1_to_12",
+    "hilo_1_to_12_common"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "halves": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "halves_1_to_8",
+    "halves_1_to_12",
+    "halves_cvcx442_6d"
+   ],
+   "deviations": [
+    "halves_cvcx442"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "hi_opt_i": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common",
+    "hi_opt_i_1_to_12",
+    "hi_opt_i_cvcx442_6d"
+   ],
+   "deviations": [
+    "hi_opt_i_cvcx442"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "hi_opt_ii": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common",
+    "hi_opt_ii_full_indices_1_to_12",
+    "hi_opt_ii_ace_sc_1_to_12",
+    "hi_opt_ii_cvcx442_6d"
+   ],
+   "deviations": [
+    "hi_opt_ii_cvcx442"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "high_only": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "high_only_1_to_12",
+    "high_only_1_to_10"
+   ],
+   "deviations": [
+    "deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_High-Only_flat_spread_seed12345_discovered"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "hilo": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_4",
+    "hilo_1_to_8",
+    "hilo_1_to_10",
+    "hilo_1_to_12",
+    "hilo_1_to_16",
+    "hilo_1_to_16_6d_minbet",
+    "hilo_1_to_12_common",
+    "hilo_bja_ch10_pa_practical_1_to_12",
+    "hilo_bja_ch10_pa_practical_1_to_12_ns",
+    "hilo_bja_ch10_s17_pa_practical_1_to_12",
+    "hilo_bja_ch10_s17_pa_practical_1_to_12_ns",
+    "hilo_ga_rank1",
+    "hilo_ga_rank2",
+    "hilo_ga_rank3",
+    "hilo_ga_rank4",
+    "hilo_ga_rank5"
+   ],
+   "deviations": [
+    "hilo_illustrious18",
+    "hilo_full",
+    "hilo_bja_ch10_6_8d_h17",
+    "hilo_bja_ch10_6_8d_h17_i18_only",
+    "hilo_bja_ch10_6_8d_h17_v2",
+    "hilo_bja_ch10_6_8d_h17_i18_only_v2",
+    "hilo_bja_ch10_6_8d_s17_v2",
+    "hilo_bja_ch10_6_8d_s17_i18_only_v2",
+    "hilo_bja_ch10_6_8d_h17_i18_only_v2_plusSU_ablation",
+    "hilo_bja_ch10_6_8d_h17_i18_only_v2_11vAclassic_ablation"
+   ],
+   "entry_policies": [
+    "wonging_hilo_6d",
+    "wonging_hilo_6d_shadow3",
+    "wonging_hilo_8d"
+   ],
+   "strategies": []
+  },
+  "kiss_2": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "kiss_3": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ko": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ko_1_to_4_common",
+    "ko_1_to_8",
+    "ko_1_to_12",
+    "ko_1_to_8_common_v2",
+    "ko_1_to_12_common_v2",
+    "ko_1_to_16_6d_minbet",
+    "dravot_warmline_1_to_8",
+    "dravot_warmline_1_to_12",
+    "ko_preferred_vancura_1998_6d",
+    "ko_preferred_vancura_1998_1d",
+    "ko_preferred_vancura_1998_2d",
+    "ko_preferred_vancura_1998_8d"
+   ],
+   "deviations": [
+    "ko_preferred_1d",
+    "ko_preferred_2d",
+    "ko_preferred_6d",
+    "ko_preferred_8d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_cap_lock_cp2_tneg4": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ko_cap_lock_1_to_12"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_cap_lock_cp2_tneg5": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ko_cap_lock_1_to_12"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_cap_lock_cp2_tneg6": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ko_cap_lock_1_to_12"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_cap_lock_cp2_tneg7": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ko_cap_lock_1_to_12"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_cap_lock_cp2_tneg8": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ko_cap_lock_1_to_12"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_mid_l7_h4": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_mid_l8_h4": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_mid_l8_h5": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_t0": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_t1": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_t2": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_t3": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_t4": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_t5": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_tneg1": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_tneg2": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_tneg3": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_tneg4": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_tneg5": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_tneg6": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_tneg7": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_trigger_cp2_tneg8": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [
+    "ko_preferred_6d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "ko_zero": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "ko_1_to_4_common",
+    "ko_1_to_8",
+    "ko_1_to_12",
+    "ko_1_to_8_common_v2",
+    "ko_1_to_12_common_v2",
+    "ko_1_to_16_6d_minbet",
+    "dravot_warmline_1_to_8",
+    "dravot_warmline_1_to_12"
+   ],
+   "deviations": [
+    "ko_preferred_1d",
+    "ko_preferred_2d",
+    "ko_preferred_6d",
+    "ko_preferred_8d",
+    "ko_full"
+   ],
+   "entry_policies": [
+    "wonging_ko_6d",
+    "wonging_ko_8d"
+   ],
+   "strategies": []
+  },
+  "mentor": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common",
+    "mentor_1_to_12",
+    "mentor_renzey_bbii_6deck"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "non_tens_aces": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "non_tens_aces_1_to_8"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "notcounting": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": [
+    "flat_betting",
+    "clb_strategy",
+    "clb_model1",
+    "clb_model1_nogate",
+    "labouchere_strategy",
+    "martingale",
+    "one_three_two_six",
+    "one_to_six",
+    "paroli_one_step",
+    "plus_fifty_percent"
+   ]
+  },
+  "notcounting_always_insure": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": [
+    "flat_betting"
+   ]
+  },
+  "notcounting_never_insure": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": [
+    "flat_betting"
+   ]
+  },
+  "omega_ii": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "omega_ii_1_to_8",
+    "omega_ii_cvcx442_6d"
+   ],
+   "deviations": [
+    "omega_ii_cvcx442"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "red_seven": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "red_seven_1_to_8",
+    "red_seven_1_to_10",
+    "red_seven_1_to_12",
+    "red_seven_1_to_15",
+    "red_seven_snyder_bib3_shoe"
+   ],
+   "deviations": [
+    "red_seven_shoe"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "reko": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "reko_1_to_6",
+    "reko_1_to_8_common",
+    "reko_1_to_10",
+    "reko_1_to_12_common",
+    "reko_1_to_15",
+    "reko_6_deck",
+    "reko_8_deck",
+    "reko_qfit_web_6d"
+   ],
+   "deviations": [
+    "ko_preferred_1d",
+    "ko_preferred_2d",
+    "ko_preferred_6d",
+    "ko_preferred_8d",
+    "reko_plus2_qfit"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "revere_14_count": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "revere_adv_plus_minus": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "revere_point_count": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common",
+    "revere_point_count_sweet16_fab4_1_to_12",
+    "revere_rpc_cvcx442_6d"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "revere_rapc": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "silver_fox": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "silver_fox_1_to_12",
+    "silver_fox_cvcx442_6d"
+   ],
+   "deviations": [
+    "silver_fox_cvcx442"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "tens_only": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "tens_only_1_to_8"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "ubz_2": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "uston_adv_plus_minus": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "uston_apc": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "hilo_1_to_12_common"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "uston_ss": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread"
+   ],
+   "deviations": [],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "zen_count": {
+   "betting_modes": [
+    "flat",
+    "progression",
+    "martingale",
+    "pct_progression",
+    "labouchere",
+    "state_machine",
+    "clb",
+    "kelly"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "zen_count_1_to_8",
+    "zen_count_original_1_to_12",
+    "zen_count_1998_1_to_12",
+    "zen_cvcx442_6d"
+   ],
+   "deviations": [
+    "zen_cvcx442"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  },
+  "revere_point_count_pbaab": {
+   "betting_modes": [
+    "flat"
+   ],
+   "count_tiered_spreads": [
+    "flat_spread",
+    "revere_rpc_cvcx442_6d"
+   ],
+   "deviations": [
+    "revere_point_count_pbaab_full"
+   ],
+   "entry_policies": [],
+   "strategies": []
+  }
+ },
+ "notes": "Spreads = count-tiered; Strategies = non-tier engines (Kelly, progression); Deviations = index sets; Entry policies = wonging variants. Defaults choose ONE of {spread|strategy} per counting system.",
+ "source": "hand_curated_from_repo_assets",
+ "version": "v1"
+}

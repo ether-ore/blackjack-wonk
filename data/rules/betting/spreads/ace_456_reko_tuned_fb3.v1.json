@@ -1,0 +1,105 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{4,5,6} REKO-tuned FB3 (depth-gated)",
+  "key": "ace_456_reko_tuned_fb3",
+  "description": "FB3 depth-conditional spread for A3 with key_count=-5. Same depth gating and tier shape as ace_456_rc_fb3 but expressed via rc_from_key. RC=30 -> rc_from_key=35, etc.",
+  "tiers": [
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc_from_key": 35
+          }
+        ]
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc_from_key": 41
+          }
+        ]
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc_from_key": 47
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc_from_key": 53
+          }
+        ]
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc_from_key": 59
+          }
+        ]
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 4.0
+          },
+          {
+            "rc_from_key": 53
+          }
+        ]
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 4.0
+          },
+          {
+            "rc_from_key": 59
+          }
+        ]
+      },
+      "units": 12
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "7-tier 1-12 spread. Mirrors ace_456_rc_fb3 with key_count offset of -5."
+}

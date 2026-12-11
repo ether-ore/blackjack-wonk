@@ -1,0 +1,19 @@
+{
+  "name": "blackjack-lite-sim",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "expr-eval": "^2.0.2",
+    "hash-wasm": "^4.12.0"
+  }
+}

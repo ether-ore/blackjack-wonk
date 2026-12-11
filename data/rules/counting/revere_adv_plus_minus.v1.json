@@ -1,0 +1,47 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Revere Advanced Plus-Minus",
+  "key": "revere_adv_plus_minus",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 0,
+    "8": 0,
+    "9": -1,
+    "T": -1,
+    "J": -1,
+    "Q": -1,
+    "K": -1,
+    "A": 0
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -10,
+      "max": 10
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 3
+  },
+  "source": {
+    "insurance_threshold_reference": "QFIT Revere Advanced Plus-Minus page; direct insurance index not located, so BJW uses a Hi-Lo-family inference.",
+    "insurance_threshold_url": "https://www.qfit.com/cardcounting/Revere-Plus-Minus/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: MIXED. Card tags are directly sourced from QFIT. Insurance TC>=3 is inferred from the similar Hi-Lo/Revere ten-density treatment and should not be treated as a directly published Revere index."
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "version": "v1",
+  "key": "hilo_bja_ch10_6_8d_h17_v2",
+  "name": "Hi-Lo: BJA Ch 10 Table 10.1 I18 + Fab 4, 6-8D H17 LS, DS-corrected semantics (surrender at TC>=index else hit; surrender layer ahead of I18 stands; pair layer pins pair strategy)",
+  "applies_to": {
+    "counting_keys": [
+      "hilo"
+    ]
+  },
+  "bucket_kind": "TC",
+  "priority": 10,
+  "provenance_class": "book-published",
+  "provenance_ref": "Schlesinger, Blackjack Attack 3rd ed., p.213 Table 10.1, 6-&-8-deck column with h17 footnote values incl. surrender section (the published table); semantics per the index-semantics convention: a surrender index means surrender at TC >= index, otherwise HIT (15vT/15vA hit below 0/-1; the I18 15vT stand at +4 applies only when surrender is unavailable). 16v9/16vT surrender-always rules encode the uniform-semantics design decision (basic-chart surrenders without a listed index are ungated; stand indices decide only non-surrenderable hands) - flip these two to the stand-departure reading for the recorded A/B backstop. Pair layer (rules 1-10) pins pair-strategy actions ahead of the engine's hard-total-to-exact-pair expansion; NOTE the split-cap engine defect disclosed with the canonical 20B runs (matched 'P' not skipped as illegal at the cap, falling to the generic hit/stand fallback; ~62k of 20B hands; the methodology notes) was FIXED 2026-09-06: at the cap a matched 'P' is skipped as illegal and cascades to the hard-total indices, and a refused chart split plays the chart's total-row action; the archived 20B results predate the fix and carry the disclosed behavior. 16vA/17vA/8,8vA carry no rules: their base-chart SU-at-every-bucket plus the multi-card fallback (hit under 17, stand at 17+) already execute the intended policy..",
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "A",
+        "tc_ge": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "2",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "4",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "5",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "6",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "9",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "tc_ge": -10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "T",
+        "tc_ge": 3
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "9",
+        "tc_ge": 2
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "tc_ge": 0
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "A",
+        "tc_ge": -1
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "T",
+        "tc_ge": 3
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "tc_ge": -10
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": -10
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "tc_le": -1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "A",
+        "tc_le": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "tc_ge": 5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "2",
+        "tc_le": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "3",
+        "tc_le": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2",
+        "tc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3",
+        "tc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "4",
+        "tc_le": -1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "5",
+        "tc_le": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "6",
+        "tc_le": -4
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "tc_ge": -1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "tc_le": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "A",
+        "tc_ge": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "tc_ge": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "7",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "5",
+        "tc_ge": 5
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "6",
+        "tc_ge": 5
+      },
+      "do": "P"
+    }
+  ]
+}

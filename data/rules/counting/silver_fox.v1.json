@@ -1,0 +1,47 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Silver Fox",
+  "key": "silver_fox",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 0,
+    "9": -1,
+    "T": -1,
+    "J": -1,
+    "Q": -1,
+    "K": -1,
+    "A": -1
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -25,
+      "max": 25
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 4
+  },
+  "source": {
+    "insurance_threshold_reference": "CVCX 6.0.442 Insurance Decks Table: 1D 1.9, 2D 3, 3D 3.3, 4D 3.5, 5D-8D 3.8. Six-deck index = TC >= 3.8 on the exact count; BJW evaluates insurance on floored integer TC buckets, so the faithful integer encoding is threshold 4 (bucket >= 4 <=> exact TC >= 4; the 3.8-4.0 sliver is excluded by discretization, recorded verbatim here).",
+    "insurance_threshold_url": "https://www.qfit.com/cardcounting/Silver-Fox/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: MIXED. Card tags are directly sourced from QFIT. Insurance TC>=4 is an inferred BJW placeholder, chosen conservatively because Silver Fox's QFIT insurance correlation (.69) is materially below Hi-Lo's."
+  }
+}

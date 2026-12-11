@@ -1,0 +1,201 @@
+{
+  "$id": "https://example.com/schemas/errors.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Basic-Strategy Error Pack (v1)",
+  "description": "A deterministic basic-strategy ERROR: an always-wrong play the PRIMARY makes on a specific cell, priced as an EV gap vs perfect basic strategy. Semantically an ERROR, not a deviation (docs/design/basic_strategy_error_pricing_SPEC.md). The rule `when`/`do` grammar matches deviation_pack.v1.json so the existing matcher/compiler consumes it unchanged; the error-specific fields (scope/origin/card_count/wrong_action/coverage_axes) govern applicability and telemetry, not count thresholds.",
+  "type": "object",
+  "required": [
+    "version",
+    "key",
+    "name",
+    "wrong_action",
+    "coverage_axes",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "v1"
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable error key, also the telemetry counter key (e.g. 'stand_hard16_vT')."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human label for the misplay, in error vocabulary (e.g. 'Stand hard 16 vs 10 (should surrender/hit)')."
+    },
+    "pair_scope": {
+      "type": "string",
+      "enum": [
+        "exclude_pairs",
+        "include_pairs",
+        "pairs_only"
+      ],
+      "description": "Whether a hard-total rule also applies to the equivalent pair state. 'exclude_pairs': do NOT fire on the pair (e.g. a hard-16 error must not touch 8,8). 'include_pairs': fire on both. 'pairs_only': a pair-specific error (use with pair_rank). Mandatory classification per SPEC §5."
+    },
+    "hand_origin": {
+      "type": "string",
+      "enum": [
+        "original_only",
+        "any",
+        "include_post_split"
+      ],
+      "description": "Whether a hand formed after a split is matched. 'original_only': fire only when the hand was NOT formed by a split (isAfterSplit==false). 'any': no origin filter. 'include_post_split': documented alias for 'any' (normalized to 'any'); not a separate mode. Most 'bar argument' errors are original_only."
+    },
+    "card_count": {
+      "type": "string",
+      "enum": [
+        "2",
+        "3+",
+        "any"
+      ],
+      "description": "Distinguishes two-card from multi-card hands. '2' = original two-card only; '3+' = three-or-more cards; 'any' = no card-count filter (may match contexts of mixed legality; legality is resolved per matched context)."
+    },
+    "wrong_action": {
+      "type": "string",
+      "enum": [
+        "H",
+        "S",
+        "D",
+        "P",
+        "SU"
+      ],
+      "description": "The (single) wrong action this error forces, as a semantic label. Every rule's `do` must resolve to this action. Used for validation and the report; the executed forced action is carried in each rule's `do`."
+    },
+    "coverage_axes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "s17h17",
+          "surrender",
+          "das",
+          "doa"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "description": "The baseline rule axes this error is PRICED ACROSS (the corners the harness runs). An explicit coverage choice, NOT a claim that other axes cannot affect price. 's17h17' is effectively always present for publication."
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": -1,
+      "description": "Evaluation order if multiple error packs are stacked. Ascending; higher = later = overrides. Default 0. Unique within a stack."
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "do"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "do": {
+            "type": "string",
+            "enum": [
+              "H",
+              "S",
+              "D",
+              "DH",
+              "DS",
+              "P",
+              "SU"
+            ],
+            "description": "The forced (wrong) action. Must resolve to the pack's wrong_action."
+          },
+          "when": {
+            "type": "object",
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "player_kind",
+                  "total",
+                  "dealer_up"
+                ]
+              },
+              {
+                "required": [
+                  "pair_rank",
+                  "dealer_up"
+                ]
+              }
+            ],
+            "properties": {
+              "player_kind": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "S"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 21
+              },
+              "pair_rank": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dealer_up": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Normalized dealer upcard: 2-9, T (all tens), A."
+              },
+              "hand_card_count": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "hand_card_count_ge": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "hand_card_count_le": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "pair_scope": {
+                "type": "string",
+                "enum": [
+                  "exclude_pairs",
+                  "include_pairs",
+                  "pairs_only"
+                ],
+                "description": "Rule-level override of the pack-level pair_scope (rule wins). The engine reads when.pair_scope ?? pack.pair_scope."
+              },
+              "hand_origin": {
+                "type": "string",
+                "enum": [
+                  "original_only",
+                  "any",
+                  "include_post_split"
+                ],
+                "description": "Rule-level override of the pack-level hand_origin (rule wins). The engine reads when.hand_origin ?? pack.hand_origin; include_post_split normalizes to any."
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance_class": {
+      "type": "string",
+      "enum": [
+        "book-published",
+        "web-published",
+        "internal-error-probe"
+      ],
+      "description": "Source category of this error's content (e.g. literature-flagged common misplay vs internal probe)."
+    },
+    "provenance_ref": {
+      "type": "string",
+      "description": "Short source pointer (book+page / URL / probe note)."
+    }
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "version": "v1",
+  "key": "deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_High-Only_flat_spread_seed12345_discovered",
+  "name": "Discovered from deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_High-Only_flat_spread_seed12345",
+  "bucket_kind": "TC",
+  "priority": 10,
+  "rules": [
+    {
+      "when": {
+        "dealer_up": "5",
+        "tc_ge": 2,
+        "player_kind": "H",
+        "total": 8
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "5",
+        "tc_ge": 1,
+        "pair_rank": "7"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": 0,
+        "player_kind": "H",
+        "total": 7
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "dealer_up": "9",
+        "tc_ge": 2,
+        "player_kind": "H",
+        "total": 10
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "dealer_up": "5",
+        "tc_ge": -1,
+        "player_kind": "H",
+        "total": 14
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": 1,
+        "pair_rank": "9"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": -19,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": -14,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": -12,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": -10,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": 1,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "T",
+        "tc_ge": 2,
+        "player_kind": "H",
+        "total": 7
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": 1,
+        "player_kind": "S",
+        "total": 19
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": -19,
+        "pair_rank": "4"
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": -17,
+        "pair_rank": "4"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": 2,
+        "player_kind": "H",
+        "total": 16
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": 2,
+        "player_kind": "H",
+        "total": 12
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "dealer_up": "2",
+        "tc_ge": -16,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "2",
+        "tc_ge": -15,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "2",
+        "tc_ge": -12,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "2",
+        "tc_ge": -7,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "6",
+        "tc_ge": -15,
+        "pair_rank": "4"
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "A",
+        "tc_ge": 2,
+        "player_kind": "H",
+        "total": 16
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": 1,
+        "pair_rank": "2"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": -17,
+        "pair_rank": "4"
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": -14,
+        "pair_rank": "4"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": -3,
+        "pair_rank": "4"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": -19,
+        "pair_rank": "9"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": -14,
+        "pair_rank": "9"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": -13,
+        "pair_rank": "9"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": -9,
+        "pair_rank": "9"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "6",
+        "tc_ge": -17,
+        "pair_rank": "3"
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "2",
+        "tc_ge": -19,
+        "pair_rank": "9"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "A",
+        "tc_ge": -17,
+        "pair_rank": "3"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "A",
+        "tc_ge": -16,
+        "pair_rank": "3"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "T",
+        "tc_ge": 2,
+        "player_kind": "H",
+        "total": 16
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "dealer_up": "2",
+        "tc_ge": 1,
+        "pair_rank": "2"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": 1,
+        "player_kind": "S",
+        "total": 16
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "9",
+        "tc_ge": -19,
+        "pair_rank": "9"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": -15,
+        "player_kind": "S",
+        "total": 16
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": -15,
+        "player_kind": "S",
+        "total": 14
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": -19,
+        "pair_rank": "7"
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "dealer_up": "5",
+        "tc_ge": -13,
+        "player_kind": "S",
+        "total": 19
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "2",
+        "tc_ge": 1,
+        "player_kind": "S",
+        "total": 18
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": -12,
+        "pair_rank": "3"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "T",
+        "tc_ge": 2,
+        "player_kind": "S",
+        "total": 19
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "dealer_up": "6",
+        "tc_ge": -12,
+        "player_kind": "S",
+        "total": 19
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "7",
+        "tc_ge": -14,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "7",
+        "tc_ge": -8,
+        "pair_rank": "6"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "6",
+        "tc_ge": -14,
+        "pair_rank": "7"
+      },
+      "do": "S"
+    }
+  ],
+  "applies_to": {
+    "counting_keys": [
+      "high_only"
+    ]
+  }
+}

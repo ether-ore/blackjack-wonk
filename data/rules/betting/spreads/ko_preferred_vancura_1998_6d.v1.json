@@ -1,0 +1,74 @@
+{
+  "version": "v1",
+  "name": "KO Preferred 6-Deck Betting Progression VI (Vancura & Fuchs, book-published)",
+  "key": "ko_preferred_vancura_1998_6d",
+  "tiers": [
+    {
+      "if": {
+        "rc_le": -5
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": -4
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": -3
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": -2
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "rc": -1
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "rc": 0
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "rc": 1
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "rc": 2
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "rc": 3
+      },
+      "units": 9
+    },
+    {
+      "if": {
+        "rc": 4
+      },
+      "units": 10
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "BOOK-PUBLISHED. Transcribed 2026-08-02 from the published Knock-Out Blackjack, Olaf Vancura & Ken Fuchs (Huntington Press; copyright 1998 Olaf Vancura; ISBN 978-1-935396-07-9, Kindle edition), Round 7 'The Knock-Out System -- Preferred', Preferred Betting section, Kindle p. 110; table '6 Decks -- Betting Progression VI' (tables render on the linked footnote page, Kindle 'Back to page 92' view). Printed row: RC -5(and below)/-4/-3/-2/-1/0/+1/+2/+3/+4(and above) -> bet 1/2/2/3/4/5/6/8/9/10; the rc_le -5 tier IS the printed '-5 and below' column. The book's 6-deck conventions match data/rules/counting/ko.v1.json EXACTLY (IRC -20, key count -4), so thresholds are used unshifted; max bet lands at the pivot (+4). Same page prints Progression I (1 deck: 1/1/2/4/5 at 0-and-below..+4-and-above), II (2 decks: 1/2/3/4/5), and VIII (8 decks: 1/2/2/2/3/4/5/6/7/8/9/10 at -7..+4) -- recorded here for the provenance table; only the 6-deck ramp is active in current work. Replaces our home-built ko ramps for published-systems work per a published-source-only policy.",
+  "provenance_class": "book-published",
+  "provenance_ref": "Vancura & Fuchs, Knock-Out Blackjack, Preferred Betting (Kindle p.110)"
+}

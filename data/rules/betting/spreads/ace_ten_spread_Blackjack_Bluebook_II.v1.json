@@ -1,0 +1,44 @@
+{
+  "key": "ace_ten_spread_Blackjack_Bluebook_II",
+  "name": "ace_ten_spread_Blackjack_Bluebook_II",
+  "table_limits": {
+    "max_units": 100,
+    "min_units": 1
+  },
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_lt": 104
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "rc_le": 42
+          }
+        ]
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "rc_le": 36
+          }
+        ]
+      },
+      "units": 6
+    }
+  ],
+  "version": "v1",
+  "notes": "2026-08-02 BOOK-GAP ANNOTATION: this file bets 6u for the whole FC<=36 band, but the book bets 4u at EXACTLY 36 and 6u only at 35-or-less. Superseded for current work by ace_ten_bbii_2deck_checkpoint_book. Left otherwise unchanged as a 2026-07 ace-count experiment artifact. ADDITIONAL: this file conditions on LIVE rc post-checkpoint; the A/10 tally never decreases, so live RC climbs through the frozen bands as the richness pays off and the bet drops mid-rich-shoe — a semantic divergence from the book's frozen-checkpoint rule (its prior claim of book-form was wrong on this point)."
+}

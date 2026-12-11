@@ -1,0 +1,38 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Hi-Lo 1-16 6D Minimum-Bet CVCX Reference Spread",
+  "key": "hilo_1_to_16_6d_minbet",
+  "description": "6D Hi-Lo 1:16 spread transcribed from the provided CVCX minimum-bet screenshot for the 75% penetration baseline shoe game. This is the current Hi-Lo-side 6D 1:16 reference artifact for the KO vs Hi-Lo book campaign.",
+  "tiers": [
+    {
+      "if": {
+        "tc": 0
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 12
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 16
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Source basis: CVCX Hi-Lo Sweet 16 & Fab 4 screenshot, 6D S17 DAS Sr RSA, 75% penetration, 4 players, bankroll $2500, target RoR 1%, Kelly factor 0.434, Minimum Bet Size rounding. The screenshot is used here strictly as an authored spread source; it is not a Track A EV-validation artifact."
+}

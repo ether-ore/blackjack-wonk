@@ -1,0 +1,67 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "KO 1-8 Spread",
+  "key": "ko_1_to_8",
+  "tiers": [
+    {
+      "if": {
+        "rc_from_key": -1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc_from_key": 1
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc_from_key": 4
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "rc_from_key": 6
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "rc_from_key": 8
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "rc_from_key": 9
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "rc_from_key": 11
+      },
+      "units": 7
+    },
+    {
+      "if": {
+        "rc_from_key": 13
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "rc_from_key": "infinity"
+      },
+      "units": 8
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "SUPERSEDED FOR NEW WORK (2026-09-13): a house 6-deck approximation whose top tiers effectively never fire at 1D/2D; deck-specific work uses ko_preferred_vancura_1998_*. Kept registered because historical validation scripts still reference it. File normalized to strict JSON on the same date; the former // comments are preserved in git history."
+}

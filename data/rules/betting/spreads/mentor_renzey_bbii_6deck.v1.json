@@ -1,0 +1,50 @@
+{
+  "version": "v1",
+  "name": "Mentor Betting Schedule 6-Deck (Renzey Blackjack Bluebook II, book-published)",
+  "key": "mentor_renzey_bbii_6deck",
+  "tiers": [
+    {
+      "if": {
+        "tc_le": 5
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 6
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "tc": 7
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "tc": 8
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 10
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "tc": 12
+      },
+      "units": 10
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "BOOK-PUBLISHED. Transcribed 2026-08-02 from the published Fred Renzey, Blackjack Bluebook II, Ch. 12 'the Mentor Count', hardcopy pp. 191-203 . 'BETTING SCHEDULE for the MENTOR COUNT' (p. 203), 6 DECKS column: off the top 1-2u; thru +5 1u; +6 3u; +7 5u; +8 8u; +10 10u; +12 10u — a 1-10 spread (matching the book's own 6-deck test conditions, p. 194). ALL thresholds are on the book's TRUE COUNT convention of pp. 200-201: RC trued PER TWO REMAINING DECKS (the p. 201 multiplier chart is exactly 2/decks_remaining), which is precisely mentor.v2.json's tc_formula — thresholds are used UNSHIFTED. Off-the-top: the book allows 1-2u for 6 decks; BJW uses the 1u low end (folds into the thru-+5 tier); the 2u-off-the-top camouflage variant is book-sanctioned and could be expressed later with a cards_dealt_lt tier. Between printed rows the lower row holds (+9 -> 8u, +11 -> 10u); the +12 row is 10u for 6 decks (only 8 decks steps to 12u) and is kept as a redundant tier for print fidelity. The book's advice to 'tend to walk away' at TC -7 or worse (p. 203) is noted, not modeled. Book benchmark for reference (NOT a parity target): +.77% 6-deck yield under S17 DOA DAS, no resplit, no surrender, cut 1.75 decks, heads-up, 1-10 spread (p. 193-194, Wong's Blackjack Count Analyzer, 300M six-deck hands). The schedule is 'calibrated for average quality blackjack games with average rules and average penetration' (p. 203). Mentor insurance index lives in the book's deviation section (not photographed); mentor.v2.json insurance tc>=6 remains QFIT-derived pending that page. Blackjack Bluebook II citation COMPLETE: Fred Renzey, (c) 2003/2006/2011/2014/2017/2021, Blackjack Mentor Press (Elk Grove Village, IL), ISBN 0-692-83948-8 / 978-0-692-83948-5, ELEVENTH PRINTING 2021 — whose updated-pages note lists pp. 117, 119, 124, 128-129, independently corroborating that the transcribed Ace/10 2017-UPDATE material belongs to this printing.",
+  "provenance_class": "book-published",
+  "provenance_ref": "Renzey, Blackjack Bluebook II 11th pr. 2021, p.203"
+}

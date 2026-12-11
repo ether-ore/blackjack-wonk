@@ -1,0 +1,2866 @@
+{
+  "version": "v1",
+  "rules_code": "H17DOANSDNS",
+  "rules": [
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 5,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 7,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 17,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 18,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 19,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 20,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "H",
+        "total": 21,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 12,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "player_kind": "S",
+        "total": 21,
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "D",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "H",
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "S",
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "A"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "2"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "3"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "4"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "5"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "6"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "7"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "8"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "9"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "T"
+      }
+    },
+    {
+      "do": "P",
+      "when": {
+        "pair_rank": "A",
+        "dealer_up": "A"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "key": "weak_co_seat_v1",
+  "name": "Weak co-seat (knows rules vaguely)",
+  "mode": "error_rates_by_class",
+  "error_rates": {
+    "hard_hit_stand": 0.04,
+    "soft_hit_stand": 0.10,
+    "hard_double": 0.06,
+    "soft_double": 0.15,
+    "pair_split": 0.08,
+    "surrender": 0.20,
+    "insurance": 0.20
+  },
+  "fallback_policy": "basic_strategy",
+  "description": "Roughly 2-4x the casual rates. Reflects a player who knows the broad outlines of basic strategy but commonly drops doubles (especially soft doubles), often skips surrender, and reacts emotionally to insurance offers. Useful as a 'visible perturbation' arm in convergence campaigns — at this rate seat-level realized error frequencies are obvious in 1M-round runs."
+}

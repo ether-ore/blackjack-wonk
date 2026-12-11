@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "key": "no_split_44_v6",
+  "name": "Do not split 4,4 vs 6 (should split under DAS; hit instead)",
+  "pair_scope": "pairs_only",
+  "hand_origin": "any",
+  "card_count": "2",
+  "wrong_action": "H",
+  "coverage_axes": [
+    "s17h17",
+    "das"
+  ],
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "4",
+        "dealer_up": "6"
+      },
+      "do": "H"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B2 pair-split family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

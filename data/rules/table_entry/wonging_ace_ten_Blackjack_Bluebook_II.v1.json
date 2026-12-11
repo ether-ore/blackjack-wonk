@@ -1,0 +1,17 @@
+{
+  "enter" : {
+    "rc_le" : 42
+  },
+  "exit" : {
+    "rc_ge" : 43
+  },
+  "key" : "wonging_ace_ten_Blackjack_Bluebook_II",
+  "name" : "wonging_ace_ten_Blackjack_Bluebook_II",
+  "recheck_each_round" : true,
+  "shadow" : {
+    "player_count" : 1,
+    "strategy" : "basic_strategy"
+  },
+  "version" : "v1",
+  "when_out" : "sit_out"
+}

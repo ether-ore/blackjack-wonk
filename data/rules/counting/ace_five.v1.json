@@ -1,0 +1,41 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Ace-Five Counting Strategy",
+  "key": "ace_five",
+  "balanced": true,
+  "uses_true_count": false,
+  "card_values": {
+    "A": -1,
+    "K": 0,
+    "Q": 0,
+    "J": 0,
+    "T": 0,
+    "9": 0,
+    "8": 0,
+    "7": 0,
+    "6": 0,
+    "5": 1,
+    "4": 0,
+    "3": 0,
+    "2": 0
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -20,
+      "max": 20
+    }
+  },
+  "insurance": {
+    "rule": "never",
+    "threshold": 0
+  }
+}

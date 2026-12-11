@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten Depth-Aware Spread (1u/12u, loose +6 thresholds)",
+  "key": "ace_ten_depth_aware_loose6_1to12",
+  "notes": "Loose-by-6 variant. Each per-band rc_le threshold raised by 6 cards: 14/36/57/78 -> 20/42/63/84. Required surplus drops from 6/4/3/2 to 0/-2/-3/-4. WARNING: now firing 12u on rounds where surplus is significantly NEGATIVE (more A/T already dealt than expected). Tests where the loosening trend stops paying off. Hypothesis: this is too far — should overshoot and EV should drop vs loose+4.",
+  "tiers": [
+    { "if": { "cards_dealt_lt": 52 }, "units": 1 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 52 },
+        { "cards_dealt_lt": 104 },
+        { "rc_le": 20 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 104 },
+        { "cards_dealt_lt": 156 },
+        { "rc_le": 42 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 156 },
+        { "cards_dealt_lt": 208 },
+        { "rc_le": 63 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 208 },
+        { "rc_le": 84 }
+    ]}, "units": 12 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 }
+}

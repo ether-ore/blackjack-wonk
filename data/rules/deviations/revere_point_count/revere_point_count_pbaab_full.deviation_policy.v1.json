@@ -1,0 +1,862 @@
+{
+  "version": "v1",
+  "key": "revere_point_count_pbaab_full",
+  "name": "Revere Point Count: full index set, book-published, HALVED TO PER-DECK TRUE COUNT (Playing Blackjack as a Business, Charts F-4/F-5/F-6)",
+  "kind": "index",
+  "applies_to": {
+    "counting_keys": [
+      "revere_point_count_pbaab"
+    ]
+  },
+  "bucket_kind": "TC",
+  "priority": 10,
+  "provenance_class": "book-published",
+  "provenance_ref": "Lawrence Revere, Playing Blackjack as a Business, Charts F-4 (p124), F-5 (p124), F-6 (p125); insurance p122. Transcribed from the physical book. Remediated 2026-09-07: rule layers reordered to pair-surrender, pairs, always-split pins, hit-gates, surrender, stands/doubles per the DS-corrected semantics; ungated SU added ahead of stands for universally-chart-surrendered states (skipped as illegal on NS games and 3+-card hands); pair pins protect chart-unanimous splits from hard-total expansion. Index values unchanged.",
+  "notes": [
+    "DIRECTION IS DERIVED PER CELL FROM THE BASE STRATEGY, NOT ASSUMED. Revere's charts are two-sided: the printed number is a BOUNDARY, and which side of it is the deviation depends on what basic strategy already does in that cell. F-4 prints 'hard 13 v 5: -5', but standing 13 v 5 IS basic strategy - the number marks where you depart DOWNWARD (hit below -5). Encoding every cell as 'act when TC >= n' produced 45 rules that fired on nearly every hand, duplicating basic strategy in some cells and overriding it in others; measured effect was to cut the arm from +0.637% to +0.016%. This pack now looks up the base action for each (hand, upcard) in S17DOADASNS.play_policy.v1.json and emits tc_ge where basic strategy takes the other action, tc_le where basic strategy already takes the charted action. Split: 34 tc_ge, 44 tc_le.",
+    "PAIR RULES USE pair_rank, NOT player_kind/pair_card. The base play policy encodes pairs as {'pair_rank': '8', 'dealer_up': 'T'} with no player_kind. An earlier draft of this pack used player_kind 'P' with a pair_card field; those 20 split rules were silently inert because no rule ever matched. Verified against the policy file's actual schema rather than assumed.",
+    "88 vs 10 IS INVERTED IN THE BOOK AND IS ENCODED AS THE STOP-SPLITTING SIDE. F-5's cell prints (5) in parentheses and the footnote reads 'SPLIT IF THE COUNT IS LESS THAN +5'. Basic strategy already splits 88 vs 10, so 'split below +5' is a no-op; the deviation is the other side - do NOT split at or above +5 (per-deck +2.5), stand instead. An earlier draft encoded the literal footnote and produced a rule that could never change a decision.",
+    "SCALE CONVERSION APPLIED - READ THIS FIRST. Revere's printed indices are on his own half-deck true count (26 / remaining cards x running count, p137), which runs exactly 2x a conventional per-deck true count. Every threshold in this pack has been DIVIDED BY 2 so it is correct against the engine's default per-deck TC. The book's printed value is preserved alongside each rule as tc_ge_book_printed / tc_le_book_printed so any cell can be checked against the page without arithmetic. Example: F-4 hard 16 vs 9 prints +7; this pack carries tc_ge 3.5 with tc_ge_book_printed 7. Fractional indices are intentional and are NOT rounded - halving an odd printed index gives a genuine half-integer, and rounding it would be our arithmetic rather than Revere's.",
+    "WHY NOT IMPLEMENT REVERE'S OWN FORMULA INSTEAD. That was tried first and is wrong for this arm. The bet ramps this system is run against - notably revere_rpc_cvcx442_6d, the CVCX-optimal ramp that carries the exposure headline - are calibrated on a per-deck true count. Carrying Revere's formula halves every TC the ramp sees, so it fires its top tier at roughly half the intended richness. Halving the indices instead keeps the ramp calibration intact and keeps this arm comparable to the rest of the campaign.",
+    "SCALE: every index is on Revere's own true count, which is HALF-DECK normalised (26 / remaining cards x running count, p137), not per-deck. A Revere TC is roughly 2x a conventional per-deck TC. This pack is only valid against counting key revere_point_count_pbaab, which carries that tc_formula. Applying these numbers to a per-deck TC would fire every deviation at roughly half the intended richness.",
+    "F-4 (hit/stand): 'IF THE TRUE COUNT EQUALS OR EXCEEDS THE ABOVE NUMBER, STAND.' Cells printed H or S carry no index and are left to basic strategy. The A7 row is mostly a cross-reference to F-6; only A7 vs ace carries an index (-2).",
+    "F-5 (split pairs): 'IF THE TRUE COUNT EQUALS OR EXCEEDS THE ABOVE NUMBER, SPLIT.' Footnotes transcribed: NEVER SPLIT 44 (so no 44 rules are emitted); '62, 53, 44 ARE EIGHT' is a hand-composition note, not a split rule; and 88 vs 10 is INVERTED - 'SPLIT IF THE COUNT IS LESS THAN +5' - emitted as tc_le 4 rather than tc_ge. The printed cell shows (5) in parentheses, which is the book's own marker for that inversion.",
+    "F-6 (double down): 'IF THE TRUE COUNT EQUALS OR EXCEEDS THE ABOVE NUMBER, DOUBLE.' Cells printed D double unconditionally and are left to basic strategy; cells printed H or S never double.",
+    "NOT IMPLEMENTED from the chapter: the ace side count's effect on play (p122 items 1-4 are advisory and carry no indices), and the H17-only rule from p129 ('stand on A7 vs ace at plus one or higher') which does not apply to the S17 exposure cell.",
+    "BASE POLICY: these are deviations layered over basic strategy. The book's own basic strategy chapter (Charts B-6/B-8/B-9, 'Fine Points' p68) was not transcribed; the repository's existing basic strategy is used as the base. Stated assumption."
+  ],
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "3",
+        "tc_le": 0.5,
+        "tc_le_book_printed": 1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "4",
+        "tc_le": -1.5,
+        "tc_le_book_printed": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "3",
+        "tc_le": 2.0,
+        "tc_le_book_printed": 4
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "4",
+        "tc_le": -3.0,
+        "tc_le_book_printed": -6
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "2",
+        "tc_le": 0.5,
+        "tc_le_book_printed": 1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3",
+        "tc_le": 0.0,
+        "tc_le_book_printed": 0
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "4",
+        "tc_le": -1.0,
+        "tc_le_book_printed": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "5",
+        "tc_le": -2.5,
+        "tc_le_book_printed": -5
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "6",
+        "tc_le": -3.5,
+        "tc_le_book_printed": -7
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "2",
+        "tc_le": -0.5,
+        "tc_le_book_printed": -1
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "3",
+        "tc_le": -2.0,
+        "tc_le_book_printed": -4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "4",
+        "tc_le": -2.5,
+        "tc_le_book_printed": -5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "5",
+        "tc_le": -3.5,
+        "tc_le_book_printed": -7
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "6",
+        "tc_le": -3.0,
+        "tc_le_book_printed": -6
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "7",
+        "tc_ge": 3.0,
+        "tc_ge_book_printed": 6
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "9",
+        "dealer_up": "A",
+        "tc_ge": 2.0,
+        "tc_ge_book_printed": 4
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "4",
+        "tc_ge": 2.5,
+        "tc_ge_book_printed": 5
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "5",
+        "tc_ge": 2.0,
+        "tc_ge_book_printed": 4
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "T",
+        "dealer_up": "6",
+        "tc_ge": 2.0,
+        "tc_ge_book_printed": 4
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "tc_ge": 2.5,
+        "tc_ge_book_printed": 5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "4",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "5",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "6",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "2",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "3",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "4",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "9",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "4",
+        "tc_le": -0.5,
+        "tc_le_book_printed": -1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "5",
+        "tc_le": -1.5,
+        "tc_le_book_printed": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "6",
+        "tc_le": -1.0,
+        "tc_le_book_printed": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "2",
+        "tc_le": -0.5,
+        "tc_le_book_printed": -1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "3",
+        "tc_le": -1.0,
+        "tc_le_book_printed": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "4",
+        "tc_le": -2.0,
+        "tc_le_book_printed": -4
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "5",
+        "tc_le": -3.0,
+        "tc_le_book_printed": -6
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "6",
+        "tc_le": -2.5,
+        "tc_le_book_printed": -5
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "2",
+        "tc_le": -2.0,
+        "tc_le_book_printed": -4
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "3",
+        "tc_le": -2.5,
+        "tc_le_book_printed": -5
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "4",
+        "tc_le": -3.0,
+        "tc_le_book_printed": -6
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "2",
+        "tc_le": -3.5,
+        "tc_le_book_printed": -7
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "3",
+        "tc_le": -0.5,
+        "tc_le_book_printed": -1
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "4",
+        "tc_le": -1.5,
+        "tc_le_book_printed": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "5",
+        "tc_le": -2.5,
+        "tc_le_book_printed": -5
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "6",
+        "tc_le": -3.0,
+        "tc_le_book_printed": -6
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "7",
+        "tc_le": -3.5,
+        "tc_le_book_printed": -7
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "8",
+        "tc_le": -2.0,
+        "tc_le_book_printed": -4
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "9",
+        "tc_le": -1.0,
+        "tc_le_book_printed": -2
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "8",
+        "tc_le": -3.5,
+        "tc_le_book_printed": -7
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "9",
+        "tc_le": -2.5,
+        "tc_le_book_printed": -5
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "T",
+        "tc_le": -2.0,
+        "tc_le_book_printed": -4
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "5",
+        "tc_le": -2.0,
+        "tc_le_book_printed": -4
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "6",
+        "tc_le": -2.5,
+        "tc_le_book_printed": -5
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "5",
+        "tc_le": -3.0,
+        "tc_le_book_printed": -6
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "4",
+        "tc_le": -1.5,
+        "tc_le_book_printed": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "4",
+        "tc_le": -1.5,
+        "tc_le_book_printed": -3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "3",
+        "tc_le": -2.0,
+        "tc_le_book_printed": -4
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2",
+        "tc_ge": 1.5,
+        "tc_ge_book_printed": 3
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3",
+        "tc_ge": 1.0,
+        "tc_ge_book_printed": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "tc_ge": 2.5,
+        "tc_ge_book_printed": 5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "tc_ge": 3.5,
+        "tc_ge_book_printed": 7
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": 0.0,
+        "tc_ge_book_printed": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "A",
+        "tc_ge": -1.0,
+        "tc_ge_book_printed": -2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "4",
+        "tc_ge": 3.0,
+        "tc_ge_book_printed": 6
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "5",
+        "tc_ge": 1.5,
+        "tc_ge_book_printed": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "6",
+        "tc_ge": 1.5,
+        "tc_ge_book_printed": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "tc_ge": 0.5,
+        "tc_ge_book_printed": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "7",
+        "tc_ge": 1.5,
+        "tc_ge_book_printed": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "T",
+        "tc_ge": 2.0,
+        "tc_ge_book_printed": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "A",
+        "tc_ge": 1.5,
+        "tc_ge_book_printed": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "tc_ge": -0.5,
+        "tc_ge_book_printed": -1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "3",
+        "tc_ge": 2.5,
+        "tc_ge_book_printed": 5
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "4",
+        "tc_ge": 0.5,
+        "tc_ge_book_printed": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "3",
+        "tc_ge": 2.5,
+        "tc_ge_book_printed": 5
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "4",
+        "tc_ge": -0.5,
+        "tc_ge_book_printed": -1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "3",
+        "tc_ge": 1.5,
+        "tc_ge_book_printed": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "3",
+        "tc_ge": 1.5,
+        "tc_ge_book_printed": 3
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "2",
+        "tc_ge": 0.0,
+        "tc_ge_book_printed": 0
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "2",
+        "tc_ge": 0.5,
+        "tc_ge_book_printed": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "3",
+        "tc_le": -1.0,
+        "tc_le_book_printed": -2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "3",
+        "tc_ge": 2.0,
+        "tc_ge_book_printed": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "4",
+        "tc_ge": 1.0,
+        "tc_ge_book_printed": 2
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "5",
+        "tc_ge": 0.5,
+        "tc_ge_book_printed": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "6",
+        "tc_ge": 0.0,
+        "tc_ge_book_printed": 0
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "4",
+        "tc_ge": 3.5,
+        "tc_ge_book_printed": 7
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "5",
+        "tc_ge": 2.5,
+        "tc_ge_book_printed": 5
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 20,
+        "dealer_up": "6",
+        "tc_ge": 2.5,
+        "tc_ge_book_printed": 5
+      },
+      "do": "D"
+    }
+  ]
+}

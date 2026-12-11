@@ -1,0 +1,132 @@
+{
+  "version": "v1",
+  "key": "ace_ten_discovered_h17",
+  "name": "Ace-Ten Front: Discovered Top-25 (H17)",
+  "applies_to": {
+    "counting_keys": [
+      "ace_ten_front_count_no_insurance"
+    ]
+  },
+  "bucket_kind": "TC",
+  "priority": 10,
+  "kind": "index",
+  "rules": [
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "7",
+        "tc_ge": 47
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "6",
+        "tc_ge": 33
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "3",
+        "tc_ge": 14
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "3",
+        "tc_ge": 31
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "2",
+        "tc_ge": 17
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "5",
+        "tc_ge": 17
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 13,
+        "dealer_up": "3",
+        "tc_ge": 1
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "3",
+        "tc_ge": 23
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "5",
+        "tc_ge": 34
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2",
+        "tc_ge": 5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "tc_ge": 31
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "8",
+        "tc_ge": 23
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "4",
+        "tc_ge": 21
+      },
+      "do": "D"
+    }
+  ]
+}

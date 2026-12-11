@@ -1,0 +1,36 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten Depth-Aware Spread (BBII-inspired, surplus-by-deck)",
+  "key": "ace_ten_depth_aware_v1",
+  "notes": "Depth-aware variant of the BBII H17 ace-ten rule. Instead of a single decision at card 104 (which locks for the rest of the shoe and is noisy due to point-estimate sampling), this spread samples the surplus (expected_AT_dealt - rc) at four depths (1, 2, 3, 4 decks dealt). Bet 6u at any depth where surplus is comfortably positive; otherwise 1u. Pair with a separate entry policy if you want wong-out behavior. Last-tier-wins, so deeper checkpoints override shallower ones — useful since deeper data is more reliable. Iterative starting point: surplus thresholds tighten with depth (need surplus >= 6 early, only >= 2 late). Tweak by editing rc_le values.",
+  "tiers": [
+    { "if": { "cards_dealt_lt": 52 }, "units": 1 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 52 },
+        { "cards_dealt_lt": 104 },
+        { "rc_le": 14 }
+    ]}, "units": 6 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 104 },
+        { "cards_dealt_lt": 156 },
+        { "rc_le": 36 }
+    ]}, "units": 6 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 156 },
+        { "cards_dealt_lt": 208 },
+        { "rc_le": 57 }
+    ]}, "units": 6 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 208 },
+        { "rc_le": 78 }
+    ]}, "units": 6 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

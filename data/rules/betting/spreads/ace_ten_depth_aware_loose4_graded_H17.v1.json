@@ -1,0 +1,30 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten Depth-Aware Spread (graded 1/2/4/8/12u, H17 loose+4 base)",
+  "key": "ace_ten_depth_aware_loose4_graded_H17",
+  "notes": "Graded variant of ace_ten_depth_aware_loose4_1to12 to test variance smoothing. Each depth band has 4 tiers: tighter rc_le -> bigger bet. Last-tier-wins, so the most extreme tier in each band decides. Pre-band 1 stays flat 1u. Compared to the binary 1u/12u version: grades through 2u/4u/8u/12u as count strengthens, expected to lower SD/hand by replacing some 12u rounds with smaller bets when count is only marginally favorable.",
+  "tiers": [
+    { "if": { "cards_dealt_lt": 52 }, "units": 1 },
+
+    { "if": { "all_of": [{ "cards_dealt_ge": 52  }, { "cards_dealt_lt": 104 }, { "rc_le": 30 }] }, "units": 2  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 52  }, { "cards_dealt_lt": 104 }, { "rc_le": 26 }] }, "units": 4  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 52  }, { "cards_dealt_lt": 104 }, { "rc_le": 22 }] }, "units": 8  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 52  }, { "cards_dealt_lt": 104 }, { "rc_le": 18 }] }, "units": 12 },
+
+    { "if": { "all_of": [{ "cards_dealt_ge": 104 }, { "cards_dealt_lt": 156 }, { "rc_le": 52 }] }, "units": 2  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 104 }, { "cards_dealt_lt": 156 }, { "rc_le": 48 }] }, "units": 4  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 104 }, { "cards_dealt_lt": 156 }, { "rc_le": 44 }] }, "units": 8  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 104 }, { "cards_dealt_lt": 156 }, { "rc_le": 40 }] }, "units": 12 },
+
+    { "if": { "all_of": [{ "cards_dealt_ge": 156 }, { "cards_dealt_lt": 208 }, { "rc_le": 73 }] }, "units": 2  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 156 }, { "cards_dealt_lt": 208 }, { "rc_le": 69 }] }, "units": 4  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 156 }, { "cards_dealt_lt": 208 }, { "rc_le": 65 }] }, "units": 8  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 156 }, { "cards_dealt_lt": 208 }, { "rc_le": 61 }] }, "units": 12 },
+
+    { "if": { "all_of": [{ "cards_dealt_ge": 208 }, { "rc_le": 94 }] }, "units": 2  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 208 }, { "rc_le": 90 }] }, "units": 4  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 208 }, { "rc_le": 86 }] }, "units": 8  },
+    { "if": { "all_of": [{ "cards_dealt_ge": 208 }, { "rc_le": 82 }] }, "units": 12 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 }
+}

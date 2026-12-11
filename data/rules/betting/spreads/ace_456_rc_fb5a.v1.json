@@ -1,0 +1,17 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{4,5,6} fixed-RC FB5a (tighten: skip thin tiers)",
+  "key": "ace_456_rc_fb5a",
+  "description": "FB5a refinement of FB4b. Drops the 2u and 3u tiers because per-tier analysis showed they contribute marginally on S17 (+47 bp, +114 bp) and near-zero on H17 (+6 bp, +46 bp). Ramp restarts at 4u above RC=35. Same depth gate (decks_dealt_ge=1.0). Last-tier-wins.",
+  "tiers": [
+    {"else": true, "units": 1},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 35}]}, "units": 4},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 38}]}, "units": 6},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 40}]}, "units": 8},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 42}]}, "units": 10},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 44}]}, "units": 12}
+  ],
+  "table_limits": {"min_units": 1, "max_units": 100},
+  "notes": "5-tier ramp 1->4->6->8->10->12 starting at RC=35 (above-gate aggregate EV +3.64% at RC=35 in A2 depth data). Predicted to push S17 EV higher by removing thin-tier dilution, give cleaner H17 result."
+}

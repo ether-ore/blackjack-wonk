@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "key": "dr_pepper",
+  "name": "Dr. Pepper Rule",
+  "kind": "compositional",
+  "priority": 30,
+  "rules": [
+    {
+      "when": {
+        "hand_is_exactly": ["T", "2"],
+        "dealer_up": "4"
+      },
+      "do": "H"
+    }
+  ]
+}

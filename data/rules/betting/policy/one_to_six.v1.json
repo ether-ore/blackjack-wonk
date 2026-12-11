@@ -1,0 +1,22 @@
+{
+  "version": "v1",
+  "mode": "progression",
+  "name": "1-to-6 Progression",
+  "key": "one_to_six",
+  "steps_units": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "advance_on": "win",
+  "reset_on_loss": true,
+  "reset_on_series_complete": true,
+  "on_push": "no_advance",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

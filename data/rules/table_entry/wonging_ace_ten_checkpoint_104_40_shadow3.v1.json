@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "key": "ace_ten_wong_104_40_shadow3",
+  "name": "Ace-ten wong (checkpoint 104, threshold 40, 3 shadow co-seats)",
+  "enter": { "checkpoint_rc_104_le": 39 },
+  "exit":  { "checkpoint_rc_104_ge": 40 },
+  "when_out": "sit_out",
+  "shadow": { "player_count": 3, "strategy": "basic_strategy" },
+  "recheck_each_round": true,
+  "initial_state": "in"
+}

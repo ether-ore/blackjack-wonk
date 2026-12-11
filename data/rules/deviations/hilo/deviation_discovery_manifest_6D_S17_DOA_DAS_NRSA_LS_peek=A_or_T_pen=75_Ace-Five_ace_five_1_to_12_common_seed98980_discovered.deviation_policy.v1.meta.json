@@ -1,0 +1,13 @@
+{
+  "key": "deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_Ace-Five_ace_five_1_to_12_common_seed98980_discovered",
+  "description": "Auto-discovered deviations from deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_Ace-Five_ace_five_1_to_12_common_seed98980.json",
+  "metadata": {
+    "migrated_from": "discovered_format",
+    "rules_emitted": 17,
+    "skipped": [],
+    "total_deviations": 18,
+    "min_sample_size": 30,
+    "significance_threshold": 0.01,
+    "p_value_threshold": 0.05
+  }
+}

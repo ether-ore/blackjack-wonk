@@ -1,0 +1,79 @@
+{
+  "bvm_version": "1.0",
+  "defaults": {
+    "unit_floor": 1
+  },
+  "kind": "progression",
+  "on_push": "repeat_last",
+  "progression": {
+    "pre_round": [
+      {
+        "assign": {
+          "expr": {
+            "first_plus_last": {
+              "seq": "sequence"
+            }
+          },
+          "var": "next_units"
+        }
+      },
+      {
+        "round_units": {
+          "mode": "ceil",
+          "step_units": 1,
+          "var": "next_units"
+        }
+      },
+      {
+        "clamp_units": {
+          "min_units": 1,
+          "var": "next_units"
+        }
+      }
+    ],
+    "state": {
+      "base_units": 1,
+      "max_sequence_length": 64,
+      "sequence": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "transitions": {
+      "on_loss": [
+        {
+          "append": {
+            "expr": {
+              "var": "next_units"
+            },
+            "seq": "sequence"
+          }
+        }
+      ],
+      "on_win": [
+        {
+          "remove_first": {
+            "count": 1,
+            "seq": "sequence"
+          }
+        },
+        {
+          "remove_last": {
+            "count": 1,
+            "seq": "sequence"
+          }
+        }
+      ]
+    }
+  },
+  "rounding": {
+    "mode": "ceil",
+    "step_units": 1
+  },
+  "table_limits": {
+    "max_units": 100,
+    "min_units": 1
+  }
+}

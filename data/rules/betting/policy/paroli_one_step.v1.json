@@ -1,0 +1,29 @@
+{
+ "version": "v1",
+ "mode": "state_machine",
+ "key": "paroli_one_step",
+ "name": "One-Step Paroli",
+ "description": "Flat one-unit base bet; after a win, press by the amount won once; return to base on the next decision (win or loss). A single-step positive progression.",
+ "compatible_strategy": "notcounting",
+ "on_push": "repeat_last",
+ "rules": {
+  "initial_state": "BASE",
+  "states": {
+   "BASE": {
+    "bet_multiplier": 1,
+    "on_win": "PRESS",
+    "on_loss": "BASE"
+   },
+   "PRESS": {
+    "bet_multiplier": "press_one_step",
+    "on_win": "BASE",
+    "on_loss": "BASE"
+   }
+  },
+  "special_calculations": {
+   "press_one_step": {
+    "formula": "base_units + max(0, last_round_net_units)"
+   }
+  }
+ }
+}

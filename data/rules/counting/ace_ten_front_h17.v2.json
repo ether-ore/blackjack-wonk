@@ -1,0 +1,63 @@
+{
+  "$schema": "../../src/python/configurator/schemas/counting.v2.json",
+  "version": "v2",
+  "name": "Ace-Ten Front Count (H17)",
+  "key": "ace_ten_front_h17",
+  "balanced": false,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "T": 1,
+    "J": 1,
+    "Q": 1,
+    "K": 1,
+    "A": 1
+  },
+  "key_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 0
+  },
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -80,
+      "max": 80
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 8
+  },
+  "validation": {
+    "ev_monotonicity": {
+      "mode": "depth_stratified",
+      "note": "Ace-Ten Front buckets are absolute high-card-surplus measures, so aggregate 1D EV monotonicity requires penetration stratification."
+    }
+  },
+  "tc_formula": {
+    "type": "expression",
+    "expression": "(cards_dealt >= 156) * (60 - checkpoint_rc_156)"
+  },
+  "insurance_tc_formula": {
+    "type": "expression",
+    "expression": "(cards_dealt >= 156) * (61 - checkpoint_rc_156)"
+  },
+  "notes": "BOOK-ALIGNED (reading 1). The 2017 UPDATE (BB II p.128) moves the H17 betting checkpoint to the THREE-deck mark (156 cards, normal = 60 A/10s) but says nothing about plays or insurance, so those keep their published trigger RICHNESS. Expressing tc as the A/10 DEFICIT below normal (60 - checkpoint_rc_156) makes tc mean exactly what it means on the S17 arm (40 - checkpoint_rc_104): tc>=4 <-> 4 below normal, tc>=8 <-> 8 below normal. Hence insurance tc>=8 == FC<=52 here and == FC<=32 on S17 -- the same shoe richness. SUPERSEDES the previous formula ((cards_dealt >= 156) * (61 - checkpoint_rc_156), insurance tc>=13), whose 61 reference matched no book decision point and whose thresholds fired the plays at a richness the book never specifies."
+}

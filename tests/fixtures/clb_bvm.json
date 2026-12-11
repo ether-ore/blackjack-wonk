@@ -1,0 +1,242 @@
+{
+  "bvm_version": "1.0",
+  "kind": "state_machine",
+  "on_push": "repeat_last",
+  "rounding": {
+    "mode": "floor",
+    "step_units": 1
+  },
+  "state_machine": {
+    "initial": "W1",
+    "states": {
+      "L2": {
+        "bet_units": {
+          "mul": [
+            {
+              "literal": 2
+            },
+            {
+              "var": "base_units"
+            }
+          ]
+        },
+        "on_entry": [
+          {
+            "assign": {
+              "expr": {
+                "sum": [
+                  {
+                    "var": "total_loss_units"
+                  },
+                  {
+                    "var": "next_units"
+                  }
+                ]
+              },
+              "var": "total_loss_units"
+            }
+          }
+        ],
+        "transitions": {
+          "loss": "L3",
+          "win": "W1"
+        }
+      },
+      "L3": {
+        "bet_units": {
+          "mul": [
+            {
+              "literal": 3
+            },
+            {
+              "var": "base_units"
+            }
+          ]
+        },
+        "on_entry": [
+          {
+            "assign": {
+              "expr": {
+                "sum": [
+                  {
+                    "var": "total_loss_units"
+                  },
+                  {
+                    "var": "next_units"
+                  }
+                ]
+              },
+              "var": "total_loss_units"
+            }
+          }
+        ],
+        "transitions": {
+          "loss": "L4",
+          "win": "W1"
+        }
+      },
+      "L4": {
+        "bet_units": {
+          "mul": [
+            {
+              "literal": 5
+            },
+            {
+              "var": "base_units"
+            }
+          ]
+        },
+        "on_entry": [
+          {
+            "assign": {
+              "expr": {
+                "sum": [
+                  {
+                    "var": "total_loss_units"
+                  },
+                  {
+                    "var": "next_units"
+                  }
+                ]
+              },
+              "var": "total_loss_units"
+            }
+          }
+        ],
+        "transitions": {
+          "loss": "L5",
+          "win": "W1"
+        }
+      },
+      "L5": {
+        "bet_units": {
+          "mul": [
+            {
+              "literal": 1
+            },
+            {
+              "var": "base_units"
+            }
+          ]
+        },
+        "on_entry": [
+          {
+            "assign": {
+              "expr": {
+                "sum": [
+                  {
+                    "var": "total_loss_units"
+                  },
+                  {
+                    "var": "next_units"
+                  }
+                ]
+              },
+              "var": "total_loss_units"
+            }
+          }
+        ],
+        "transitions": {
+          "loss": "L2",
+          "win": "W1"
+        }
+      },
+      "W1": {
+        "bet_units": {
+          "mul": [
+            {
+              "literal": 1
+            },
+            {
+              "var": "base_units"
+            }
+          ]
+        },
+        "on_entry": [
+          {
+            "assign": {
+              "expr": {
+                "literal": 0
+              },
+              "var": "total_loss_units"
+            }
+          }
+        ],
+        "transitions": {
+          "loss": "L2",
+          "win": "W2"
+        }
+      },
+      "W2": {
+        "bet_units": {
+          "mul": [
+            {
+              "literal": 1
+            },
+            {
+              "var": "base_units"
+            }
+          ]
+        },
+        "on_entry": [],
+        "transitions": {
+          "loss": "L2",
+          "win": "W3"
+        }
+      },
+      "W3": {
+        "bet_units": {
+          "mul": [
+            {
+              "literal": 1.6
+            },
+            {
+              "var": "base_units"
+            }
+          ]
+        },
+        "on_entry": [],
+        "transitions": {
+          "loss": "L2",
+          "win": "W4"
+        }
+      },
+      "W4": {
+        "bet_units": {
+          "mul": [
+            {
+              "literal": 1
+            },
+            {
+              "var": "base_units"
+            }
+          ]
+        },
+        "on_entry": [],
+        "transitions": {
+          "loss": "L2",
+          "win": "W5"
+        }
+      },
+      "W5": {
+        "bet_units": {
+          "percent": {
+            "of": {
+              "var": "total_loss_units"
+            },
+            "pct": 40
+          }
+        },
+        "on_entry": [],
+        "transitions": {
+          "loss": "L2",
+          "win": "W1"
+        }
+      }
+    }
+  },
+  "table_limits": {
+    "max_units": 100,
+    "min_units": 1
+  }
+}

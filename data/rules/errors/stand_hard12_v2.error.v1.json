@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "key": "stand_hard12_v2",
+  "name": "Stand hard 12 vs 2 (should hit)",
+  "pair_scope": "exclude_pairs",
+  "hand_origin": "original_only",
+  "card_count": "any",
+  "wrong_action": "S",
+  "coverage_axes": [
+    "s17h17"
+  ],
+  "rules": [
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2"
+      },
+      "do": "S"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B1 stiffs/surrender family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

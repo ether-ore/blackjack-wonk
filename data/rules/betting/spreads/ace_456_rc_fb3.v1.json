@@ -1,0 +1,105 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{4,5,6} fixed-RC FB3 (depth-gated)",
+  "key": "ace_456_rc_fb3",
+  "description": "FB3 depth-conditional spread for A2. Gated by decks_dealt_ge=3 so the ramp only fires when at least 3 decks have been dealt (= 3 decks remaining on 6D). RC tiers anchored at empirical deep-shoe pivot RC=30 (drem~2.5). Each tier 6 RC apart. Top tier RC>=60 caught by bucketing range max.",
+  "tiers": [
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc": 30
+          }
+        ]
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc": 36
+          }
+        ]
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc": 42
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc": 48
+          }
+        ]
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 3.0
+          },
+          {
+            "rc": 54
+          }
+        ]
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 4.0
+          },
+          {
+            "rc": 48
+          }
+        ]
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "decks_dealt_ge": 4.0
+          },
+          {
+            "rc": 54
+          }
+        ]
+      },
+      "units": 12
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "7-tier 1-12 spread. Last 2 tiers tighten the depth gate to decks_dealt_ge=4 (= 2 decks remaining), where the deepest-shoe pivot at RC>=48 carries strong positive EV (>0.5 units/hand observed in A2 depth data)."
+}

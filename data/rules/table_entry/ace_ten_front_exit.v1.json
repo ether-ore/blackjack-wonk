@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "key": "ace_ten_front_exit",
+  "name": "Ace/Ten Front Count Exit",
+  "enter": { "tc_ge": -999999 },
+  "exit":  { "tc_le": -3 },
+  "when_out": "reshuffle",
+  "recheck_each_round": true
+}

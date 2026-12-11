@@ -1,0 +1,47 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Uston APC",
+  "key": "uston_apc",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": -1,
+    "T": -3,
+    "J": -3,
+    "Q": -3,
+    "K": -3,
+    "A": 0
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -20,
+      "max": 20
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 3
+  },
+  "source": {
+    "insurance_threshold_reference": "QFIT Uston APC page for tags and JackAce Uston APC charts for insurance (+3 true count under the system's half-deck convention).",
+    "insurance_threshold_url": "https://www.jackace.com/gambling/blackjack/systems/uston-apc/charts/MD_H17/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: MIXED. Card tags are directly sourced from QFIT. Insurance TC>=3 is directly supported by JackAce's Uston APC charts. Uston APC is commonly paired with an ace side count; that side count is not encoded in this base BJW count file."
+  }
+}

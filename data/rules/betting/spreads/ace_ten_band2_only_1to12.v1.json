@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten Band-2-Only Spread (1u/12u, live RC re-evaluated)",
+  "key": "ace_ten_band2_only_1to12",
+  "notes": "Single-band variant: only band 2 (cards 104-155) fires the 12u tier, with rc_le 36 (book BBII threshold). All other depths bet 1u. Tests open question 7 from docs/_local/ACE_TEN_DEPTH_AWARE_WRITEUP.md: does multi-band structure add value over a single-band live-RC rule? This is the 'live BBII' variant — same depth and threshold as the BBII checkpoint, but re-evaluated each round instead of snapshot-and-locked.",
+  "tiers": [
+    { "if": { "cards_dealt_lt": 104 }, "units": 1 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 104 },
+        { "cards_dealt_lt": 156 },
+        { "rc_le": 36 }
+    ]}, "units": 12 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 }
+}

@@ -1,0 +1,44 @@
+{
+  "version": "v1",
+  "name": "Ace/Ten Front Spread (H17, 2-deck checkpoint, BBII, book-form)",
+  "key": "ace_ten_front_h17_2deck_book",
+  "notes": "BBII H17 ace-ten rule, expressed in the book's own form via the multi-axis predicate_buckets BVM path. Pre-104 cards: bet 1u (because the count-blind tier matches). Post-104 cards: RC<=42 -> 1u, RC<=36 -> 6u (last-tier-wins on the rc_le 36 / rc_le 42 overlap). RC>=43 lands in no tier and falls back to out_of_range below=1u — actual wong-out is enforced by the entry policy. Pairs with counting key ace_ten_front_h17_pure (a passthrough A+T tag system, no tc_formula contortion). 2026-08-02 BOOK-GAP ANNOTATION: this file bets 6u for the whole FC<=36 band, but the book bets 4u at EXACTLY 36 and 6u only at 35-or-less. Superseded for current work by ace_ten_bbii_2deck_checkpoint_book. Left otherwise unchanged as a 2026-07 ace-count experiment artifact. ADDITIONAL: this file conditions on LIVE rc post-checkpoint; the A/10 tally never decreases, so live RC climbs through the frozen bands as the richness pays off and the bet drops mid-rich-shoe — a semantic divergence from the book's frozen-checkpoint rule (its prior claim of book-form was wrong on this point).",
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_lt": 104
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "rc_le": 42
+          }
+        ]
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "rc_le": 36
+          }
+        ]
+      },
+      "units": 6
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

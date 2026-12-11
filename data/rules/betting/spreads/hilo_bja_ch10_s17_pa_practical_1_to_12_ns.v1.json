@@ -1,0 +1,42 @@
+{
+  "version": "v1",
+  "name": "Hi-Lo BJA Ch 10 Table 10.43 PA Practical 1-12 (6D S17 DAS NS)",
+  "key": "hilo_bja_ch10_s17_pa_practical_1_to_12_ns",
+  "tiers": [
+    {
+      "else": true,
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 20
+    },
+    {
+      "if": {
+        "tc": 4
+      },
+      "units": 24
+    }
+  ],
+  "table_limits": {
+    "min_units": 2,
+    "max_units": 24
+  },
+  "notes": "Transcribed from Don Schlesinger's Blackjack Attack v3, Chapter 10, Table 10.43 (4.5/6 S17 DAS, no surrender; the published table), Play-All Practical column, middle value (= 1-12 spread) per page 212 item 5. DS uses a $10 betting unit here (first bet in the column = the unit per p.212 item 6; Kelly Bank 1,000 units x $10 = the $10,000 bankroll, confirming the unit) and reports bets in dollars: TC<=0 = $10, TC=1 = $25, TC=2 = $50, TC=3 = $100, TC>=4 = $120. Note the five-tier shape - the plateau starts at +4, unlike the H17 tables' +3. To express these in integer BJW-units we redefine the unit as $5: 2/5/10/20/24. The economic game is identical; the spread ratio is 12:1 (2 to 24 BJW-units = 10 to 120 DS-dollars). SCORE and DI are unit-invariant; Avg Bet / W/100 / SD/100 dollar targets must be divided by 2 to compare against BJW $5-unit outputs. Targets, PA Pract. (1-12) row: W/L +0.83%, Avg Bet $23.49, SD/100 $431.11.",
+  "provenance_class": "book-published",
+  "provenance_ref": "Schlesinger, Blackjack Attack 3rd ed., Table 10.43 Play-All Practical"
+}

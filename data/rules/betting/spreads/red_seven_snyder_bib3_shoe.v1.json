@@ -1,0 +1,62 @@
+{
+  "version": "v1",
+  "name": "Red Seven Simplified Shoe Betting (Snyder BiB 3rd ed., book-published)",
+  "key": "red_seven_snyder_bib3_shoe",
+  "tiers": [
+    {
+      "if": {
+        "rc_le": -1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": 0
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": 2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": 4
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": 6
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "rc": 8
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "rc": 12
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "rc": 16
+      },
+      "units": 8
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "BOOK-PUBLISHED. Transcribed 2026-08-02 from the published Arnold Snyder, Blackbelt in Blackjack, THIRD EDITION, 4th Printing (Cardoza; copyright 1983/1998/2005 Arnold Snyder; eBook ISBN 978-1-58042-425-7; LCCN 2004101410), Kindle edition. Table 'Simplified Red Seven Betting (Units to Bet)', Shoe (4 to 8 Decks) column (Kindle linked-table view, 'Back to loc 5750'): Negative->1 (book notes '1 (or 0)' — the 0 is Snyder's wong-out option, not used here), 0->2, +2->2, +4->2, +6->3, +8->4, +12->8, +16->8; spread 1-8. Thresholds between printed rows use the lower row (the book presents the chart as 'a guide'; odd RCs fall to the previous even tier under last-match semantics). Conventions from the same book (starting-counts table + 'Your pivot is always 0', at 18%, immediately before 'The Red Seven Betting Strategy' heading; count values at the loc-1090 linked view): starting count -2 x decks (6 decks -> -12), pivot 0 — matching data/rules/counting/red_seven.v1.json EXACTLY, so thresholds are used unshifted. The book's Advanced/True Edge material is playing-deviation and edge-estimation content (no fixed ramp) and is noted as the book's advanced variant, not transcribed. Replaces our home-built red_seven ramps for published-systems work per a published-source-only policy.",
+  "provenance_class": "book-published",
+  "provenance_ref": "Snyder, Blackbelt in Blackjack 3rd ed. 4th pr., Simplified Red Seven Betting"
+}

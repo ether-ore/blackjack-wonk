@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "key": "hit_hard13_v2",
+  "name": "Hit hard 13 vs 2 (should stand)",
+  "pair_scope": "exclude_pairs",
+  "hand_origin": "original_only",
+  "card_count": "any",
+  "wrong_action": "H",
+  "coverage_axes": [
+    "s17h17"
+  ],
+  "rules": [
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "2"
+      },
+      "do": "H"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B1 stiffs/surrender family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

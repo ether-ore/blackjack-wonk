@@ -1,0 +1,114 @@
+{
+  "version": "v1",
+  "key": "wonk16_front_8d_tuned_10pct",
+  "name": "Wonk 16 8D checkpoint 1/3/4 - ten_percent",
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_ge": 0
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 104
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "checkpoint_rc_104_le": 28
+          }
+        ]
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "checkpoint_rc_104_le": 22
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 156
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 45
+          }
+        ]
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 41
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 208
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_le": 61
+          }
+        ]
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_le": 58
+          }
+        ]
+      },
+      "units": 4
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 4
+  },
+  "notes": "Experimental candidate selected from the original 1B pilot by the isolated, exactly matched outcome screen. Frozen 2/3/4-deck checkpoints; hold last bet until shuffle. Discovery selection only; fresh confirmation required. No insurance or playing deviations. Eight decks and 75% penetration only."
+}

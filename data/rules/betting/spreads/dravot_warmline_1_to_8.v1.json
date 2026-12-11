@@ -1,0 +1,23 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Dravot Warmline 1-8 Spread (6-Deck, Color of Blackjack)",
+  "key": "dravot_warmline_1_to_8",
+  "description": "Depth-dependent KO spread using Dravot's warm line formula (base=6, multiplier=3). RC thresholds increase as shoe depletes to prevent overbetting at extreme counts near shoe end. At 0 decks played: RC 7+ starts betting progression. At 1 deck played: RC 10+ required. At 5 decks played: RC 21+ required.",
+  "depth_adjustment": {
+    "base": 6,
+    "multiplier": 3
+  },
+  "tiers": [
+    { "if": { "rc": 1 }, "units": 1 },
+    { "if": { "rc": 2 }, "units": 2 },
+    { "if": { "rc": 3 }, "units": 4 },
+    { "if": { "rc": 4 }, "units": 6 },
+    { "if": { "rc": 5 }, "units": 8 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Dravot's warmline prevents monotonicity violations at extreme RC values by raising thresholds as shoe depletes. Formula: effective_threshold = tier_rc + 6 + (3 × decks_played). Effective thresholds range from RC 7-11 at shoe start to RC 21-25 at 5 decks played. From 'Color of Blackjack' by Daniel Dravot."
+}

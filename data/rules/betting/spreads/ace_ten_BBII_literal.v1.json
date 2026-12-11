@@ -1,0 +1,30 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten BBII (literal book rule, decide once at card 104)",
+  "key": "ace_ten_BBII_literal",
+  "notes": "Literal BBII H17 ace-ten front-count rule. At card 104 the running count is snapshotted; the rest of the shoe is bet according to that frozen snapshot, with no further re-evaluation. RC<=36 at the snapshot -> 6u; RC=37..42 -> 1u; RC>=43 leaves no tier matching, falls back to out_of_range.below=1u (pair with entry policy ace_ten_BBII_literal_wong, which uses checkpoint_rc_104_ge:43 to lock-wong-out at the same checkpoint). Pre-104 the cards_dealt_lt:104 tier fires -> 1u. Last-tier-wins on overlap: list rc_le 42 first (wider band) then rc_le 36 second so RC<=36 picks 6u. 2026-08-02 BOOK-GAP ANNOTATION: this file bets 6u for the whole FC<=36 band, but the book bets 4u at EXACTLY 36 and 6u only at 35-or-less. Superseded for current work by ace_ten_bbii_2deck_checkpoint_book. Left otherwise unchanged as a 2026-07 ace-count experiment artifact.",
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_lt": 104
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "checkpoint_rc_104_le": 42
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "checkpoint_rc_104_le": 36
+      },
+      "units": 6
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

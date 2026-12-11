@@ -1,0 +1,25 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Dravot Warmline Mid 1-12",
+  "key": "dravot_warmline_mid_1_to_12",
+  "description": "Depth-adjusted KO warmline using rc_from_key tiers with a middle calibration between loose and legacy KO thresholds.",
+  "tiers": [
+    { "if": { "rc_from_key": 0 }, "units": 1 },
+    { "if": { "rc_from_key": 2 }, "units": 2 },
+    { "if": { "rc_from_key": 4 }, "units": 4 },
+    { "if": { "rc_from_key": 5 }, "units": 6 },
+    { "if": { "rc_from_key": 7 }, "units": 8 },
+    { "if": { "rc_from_key": 9 }, "units": 10 },
+    { "if": { "rc_from_key": 12 }, "units": 12 },
+    { "if": { "rc_from_key": "infinity" }, "units": 12 }
+  ],
+  "depth_adjustment": {
+    "base": 6,
+    "multiplier": 3
+  },
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

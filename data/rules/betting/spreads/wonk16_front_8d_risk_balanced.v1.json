@@ -1,0 +1,114 @@
+{
+  "version": "v1",
+  "key": "wonk16_front_8d_risk_balanced",
+  "name": "Wonk 16 8D risk study: 1/4/6, balanced",
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_ge": 0
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 104
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "checkpoint_rc_104_le": 25
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "checkpoint_rc_104_le": 22
+          }
+        ]
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 156
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 42
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 40
+          }
+        ]
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 208
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_le": 59
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_le": 58
+          }
+        ]
+      },
+      "units": 6
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 6
+  },
+  "notes": "Research candidate from a Wonk-only risk screen. One frozen schedule across 75%, 78.125% and 81.25% penetration. Three whole-deck checkpoints, hold after four decks, no insurance or deviations. Discovery projections are not confirmation."
+}

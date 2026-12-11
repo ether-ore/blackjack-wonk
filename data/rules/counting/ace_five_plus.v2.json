@@ -1,0 +1,39 @@
+{
+  "balanced" : true,
+  "bucketing" : {
+    "name" : "TC",
+    "range" : {
+      "max" : 24,
+      "min" : -24
+    }
+  },
+  "card_values" : {
+    "2" : 0,
+    "3" : 0,
+    "4" : 0,
+    "5" : 1,
+    "6" : 0,
+    "7" : 0,
+    "8" : 0,
+    "9" : 0,
+    "A" : -1,
+    "T" : 0
+  },
+  "insurance" : {
+    "rule" : "tc>=",
+    "threshold" : 3
+  },
+  "key" : "ace_five_plus",
+  "key_count_by_decks" : {
+
+  },
+  "name" : "ace_five_plus",
+  "starting_count_by_decks" : {
+    "1" : 0,
+    "2" : 0,
+    "6" : 0,
+    "8" : 0
+  },
+  "uses_true_count" : false,
+  "version" : "v2"
+}

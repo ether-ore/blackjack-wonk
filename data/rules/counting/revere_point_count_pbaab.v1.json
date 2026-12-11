@@ -1,0 +1,71 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Revere Point Count (Playing Blackjack as a Business, book-published)",
+  "key": "revere_point_count_pbaab",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 1,
+    "8": 0,
+    "9": 0,
+    "T": -2,
+    "J": -2,
+    "Q": -2,
+    "K": -2,
+    "A": -2
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -40,
+      "max": 40
+    }
+  },
+  "card_trackers": {
+    "aces_seen": {
+      "ranks": [
+        "A"
+      ]
+    }
+  },
+  "has_card_trackers": true,
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 1.0
+  },
+  "source": {
+    "work": "Lawrence Revere, Playing Blackjack as a Business",
+    "chapter": "The Revere Point Count Strategy",
+    "pages_transcribed": "120-142",
+    "tags_chart": "Chart F-1, p121",
+    "counting_procedure_chart": "Chart F-2, p121",
+    "true_count_chart": "Chart F-8 p127, Chart F-17 p136-137",
+    "insurance_text": "p122, 'WHEN TO TAKE INSURANCE'",
+    "transcribed_utc": "2026-08-09",
+    "notes": [
+      "TAGS VERIFIED AGAINST THE BOOK. Chart F-1 p121 states: 2-7 count plus one; 3-4-5-6 count plus two; 8-9 count zero; Aces-Tens count minus two. This matches the pre-existing revere_point_count.v1.json card_values exactly. Deck sum is 0 (balanced), as expected for a level-2 balanced count.",
+      "COUNTING PROCEDURE VERIFIED. Chart F-2 p121 walks one hand and states the running count ends at plus six. Replaying that hand with these tags reproduces +6, with every intermediate checkpoint matching the book's printed running totals (+2, +6, +6, +6, +4, +2, +6).",
+      "TRUE COUNT SCALE - THE CENTRAL FACT FOR THIS FILE. Revere p137 gives his own formula: 26 / remaining cards x running count. That is HALF-DECK normalised, so a Revere true count is exactly 2x a conventional per-deck true count (verified against all five of his worked examples on p136: four decks, RC 24 -> TC 3, 4, 6, 12, 24 at 0/1/2/3/3.5 decks gone). This file deliberately does NOT carry that formula. It uses the engine's default per-deck true count, and every index in the companion deviation pack is HALVED from the printed value. Reason: the bet ramps this arm is run against (notably revere_rpc_cvcx442_6d) are calibrated on a per-deck true count. Substituting Revere's formula halves every TC the ramp sees, so the ramp fires its top tier at roughly half the intended richness and the arm goes EV-negative. Keeping per-deck TC preserves both the ramp calibration and comparability with the existing campaign.",
+      "INSURANCE. p122: 'You take insurance when the true count is plus 2 or more, IF THERE IS AN EQUAL DISTRIBUTION OF ACES.' Revere +2 on his half-deck scale is +1 per-deck, which is the threshold set here. Note the pre-existing revere_point_count.v1.json carries 6, explained in its own source block as compensation for the repo's half-deck divisor; that reasoning was sound but landed a notch high (repo TC runs 2x Revere's, so +2 maps to +4, not +6).",
+      "ACE SIDE COUNT DECLARED BUT NOT USED IN THE INSURANCE RULE. Revere p122 makes the ace count consequential: with 13 cards remaining he gives insurance thresholds of minus 4 / plus 2 / plus 9 for 0 / 1 / 2 aces remaining. That is a 13-point swing on the same nominal count. This file declares an aces_seen tracker so the quantity is available to expressions and telemetry, but the insurance rule is left at the flat +1 per-deck (Revere's printed +2) that he states for the equal-distribution case. Generalising his 13-cards-remaining example to a 6-deck shoe would require an interpolation he does not give, and that interpolation would be ours rather than his. DOCUMENTED SIMPLIFICATION, deliberate.",
+      "THE PLAY-STRATEGY ADVICE FROM THE ACE COUNT IS NOT MECHANISABLE FROM THIS TEXT. p122 items 1-4 are advisory ('you would hit less than your true count told you to hit', 'on a close decision you would not double down on eleven if you knew there was a surplus of aces') and carry no indices. Not implemented.",
+      "BASE PLAY POLICY IS NOT FROM THIS CHAPTER. Charts F-4/F-5/F-6 are deviation indices layered over the book's Basic Strategy chapter (p120 item 1 directs the reader to Charts B-6/B-8/B-9, and p129 to 'the Fine Points of Basic Strategy, page 68'). Those pages were not transcribed. This arm uses the repository's existing basic strategy as the base. ASSUMPTION, stated rather than hidden.",
+      "ONE H17 RULE FROM p129 IS NOT YET IMPLEMENTED: 'When the rules allow the dealer to hit soft seventeen, stand on A7 vs ace at plus one or higher.' The exposure campaign cell is S17, so this does not apply there.",
+      "NOT THE REVERE ADVANCED POINT COUNT AND NOT THE REVERE 14 COUNT. Both are separate systems in the same book. The repo's PROVENANCE_TABLE records a first-pass glob mix-up between Point Count and the 14 Count that was caught by a tag gate; the F-1 verification above is the direct defence against repeating it."
+    ]
+  }
+}

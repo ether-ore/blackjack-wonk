@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten Depth-Aware Spread (1u/12u, loose +2 thresholds)",
+  "key": "ace_ten_depth_aware_loose2_1to12",
+  "notes": "Loose-by-2 variant of ace_ten_depth_aware_1to12. Each per-band rc_le threshold raised by 2 cards: 14/36/57/78 -> 16/38/59/80. Required surplus drops from 6/4/3/2 to 4/2/1/0. Hypothesis: roughly doubles big-bet fraction by capturing more marginal-surplus rounds, lifting EV via greater big-bet exposure even though per-big-bet EV may drop. Tests open question 1 from docs/_local/ACE_TEN_DEPTH_AWARE_WRITEUP.md.",
+  "tiers": [
+    { "if": { "cards_dealt_lt": 52 }, "units": 1 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 52 },
+        { "cards_dealt_lt": 104 },
+        { "rc_le": 16 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 104 },
+        { "cards_dealt_lt": 156 },
+        { "rc_le": 38 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 156 },
+        { "cards_dealt_lt": 208 },
+        { "rc_le": 59 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 208 },
+        { "rc_le": 80 }
+    ]}, "units": 12 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 }
+}

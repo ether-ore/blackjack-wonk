@@ -1,0 +1,19 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{4,5,6} fixed-RC FB4a (compound depth+RC, per-tier)",
+  "key": "ace_456_rc_fb4a",
+  "description": "FB4a: compound (depth_band, RC) predicate per tier, derived from A2 depth pivot table. Each tier fires in the smallest (drem, RC) cell where EV reliably crosses the unit-target. Tiers in order, last-match-wins. Designed to capture the positive-EV territory across all depths, not just deep shoes.",
+  "tiers": [
+    {"else": true, "units": 1},
+    {"if": {"all_of": [{"decks_dealt_ge": 0.5}, {"rc": 11}]}, "units": 2},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 15}]}, "units": 3},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.5}, {"rc": 17}]}, "units": 4},
+    {"if": {"all_of": [{"decks_dealt_ge": 2.0}, {"rc": 22}]}, "units": 6},
+    {"if": {"all_of": [{"decks_dealt_ge": 2.5}, {"rc": 26}]}, "units": 8},
+    {"if": {"all_of": [{"decks_dealt_ge": 3.0}, {"rc": 32}]}, "units": 10},
+    {"if": {"all_of": [{"decks_dealt_ge": 4.0}, {"rc": 36}]}, "units": 12}
+  ],
+  "table_limits": {"min_units": 1, "max_units": 100},
+  "notes": "7-tier 1-12 ramp. Tier 2u: drem<=5.5, RC>=11 (EV~+0.55%). Tier 3u: drem<=5, RC>=15 (EV~+0.57%). Tier 4u: drem<=4.5, RC>=17 (EV~+0.78%). Tier 6u: drem<=4, RC>=22 (EV~+1.31%). Tier 8u: drem<=3.5, RC>=26 (EV~+3.10%). Tier 10u: drem<=3, RC>=32 (EV~+7.77%). Tier 12u: drem<=2, RC>=36 (EV~+5.74%). Last-tier-wins, so deeper+higher RC cells get the bigger bets."
+}

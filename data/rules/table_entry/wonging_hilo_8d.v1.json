@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "key": "wonging_hilo_8d",
+  "name": "Wonging (Hi-Lo, 8D)",
+  "enter": {
+    "tc_ge": 1
+  },
+  "exit": {
+    "tc_le": 0
+  },
+  "shadow": {
+    "player_count": 1,
+    "strategy": "basic_strategy"
+  },
+  "when_out": "sit_out",
+  "recheck_each_round": true
+}

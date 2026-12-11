@@ -1,0 +1,42 @@
+{
+  "version": "v1",
+  "mode": "state_machine",
+  "key": "ace_five_wizofodds",
+  "name": "Ace-Five Wizard of Odds Doubling",
+  "description": "Count-based doubling strategy: RC <= 1 → min bet, RC >= 2 → double previous bet (up to spread cap)",
+  "source": "https://wizardofodds.com/games/blackjack/ace-five-count/",
+  "compatible_strategy": "ace_five",
+  "rules": {
+    "initial_state": "BETTING",
+    "states": {
+      "BETTING": {
+        "bet_multiplier": "wizofodds_doubler",
+        "on_win": "BETTING",
+        "on_loss": "BETTING"
+      }
+    },
+    "special_calculations": {
+      "wizofodds_doubler": {
+        "formula": "if(count <= 1, 1, min(previous_bet * 2 / betting_unit_size, progression_cap_units))",
+        "description": "WizOfOdds rule: Count <= 1 resets to 1u, Count >= 2 doubles previous bet (capped at progression max)",
+        "variables": {
+          "count": "current running count (RC for Ace-Five)",
+          "previous_bet": "bet amount from previous round (in dollars)",
+          "betting_unit_size": "size of one betting unit (in dollars)",
+          "progression_cap_units": "maximum progression bet in units; defaults to table max if not set"
+        }
+      }
+    },
+    "track_previous_bet": true,
+    "count_based": true,
+    "notes": [
+      "This implements the Wizard of Odds Ace-Five betting recommendation:",
+      "'If the count is >= 2, double your last bet (up to max).'",
+      "'If the count is <= 1, bet the minimum.'",
+      "The formula uses running count (RC) since Ace-Five is a balanced system using RC.",
+      "Named WOO spread presets should set rules.parameters.progression_cap_units (for example 8, 16, or 32).",
+      "Bet amounts double exponentially when count stays >= 2: 1u → 2u → 4u → 8u → 16u...",
+      "If no progression cap is set, the table max is used as the fallback cap."
+    ]
+  }
+}

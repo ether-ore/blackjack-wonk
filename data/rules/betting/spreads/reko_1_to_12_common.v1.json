@@ -1,0 +1,21 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "REKO 1-12 Common Spread (RC cuts)",
+  "key": "reko_1_to_12_common",
+  "description": "Common 1-12 spread for comparison testing. RC thresholds chosen to match frequency distribution of Hi-Lo TC thresholds.",
+  "tiers": [
+    { "if": { "rc": -2 }, "units": 1 },
+    { "if": { "rc": 0 }, "units": 2 },
+    { "if": { "rc": 2 }, "units": 4 },
+    { "if": { "rc": 4 }, "units": 6 },
+    { "if": { "rc": 6 }, "units": 8 },
+    { "if": { "rc": 8 }, "units": 10 },
+    { "if": { "rc": 10 }, "units": 12 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "7-tier spread. RC thresholds spaced by 2, starting at -2 to account for REKO's center point in 6-deck."
+}

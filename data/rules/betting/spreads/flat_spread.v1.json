@@ -1,0 +1,18 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Flat Betting",
+  "key": "flat_spread",
+  "tiers": [
+    {
+      "if": {
+        "rc_from_key": "infinity"
+      },
+      "units": 1
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "key": "ace_ten_BBII_literal_wong_h17",
+  "name": "Ace/10 Front Count BB II literal wong (H17, 3-deck checkpoint)",
+  "enter": {
+    "checkpoint_rc_156_le": 62
+  },
+  "exit": {
+    "checkpoint_rc_156_ge": 63
+  },
+  "when_out": "sit_out",
+  "shadow": {
+    "player_count": 1,
+    "strategy": "basic_strategy"
+  },
+  "recheck_each_round": true,
+  "initial_state": "in",
+  "notes": "H17 2017-UPDATE counterpart of ace_ten_BBII_literal_wong. The S17 rule enters at front count <=42 and passes at >=43 -- 2 and 3 ABOVE the two-deck normal of 40. Preserved as offsets on the three-deck scale (normal 60): enter <=62, pass >=63."
+}

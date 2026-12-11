@@ -1,0 +1,32 @@
+{
+  "$schema": "../../src/python/configurator/schemas/counting.v2.json",
+  "version": "v2",
+  "name": "Ace-Ten Front Count (always insure — diagnostic only)",
+  "key": "ace_ten_front_count_always_insure",
+  "balanced": false,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0,
+    "T": 1, "J": 1, "Q": 1, "K": 1, "A": 1
+  },
+  "key_count_by_decks": {
+    "1": 0, "2": 0, "4": 0, "6": 0, "8": 0
+  },
+  "starting_count_by_decks": {
+    "1": 0, "2": 0, "4": 0, "6": 0, "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": { "min": -80, "max": 80 }
+  },
+  "insurance": {
+    "rule": "always",
+    "threshold": null
+  },
+  "validation": {
+    "ev_monotonicity": {
+      "mode": "depth_stratified",
+      "note": "Diagnostic-only counting variant: takes insurance on every offer so debug.insurance_buckets[*].peff gets populated for every (count, depth) bucket. Use to discover the optimal insurance trigger; do NOT use for headline EV claims."
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "version": "v1",
+  "name": "Revere Point Count CVCX 6.0.442 6-deck optimal ramp",
+  "key": "revere_rpc_cvcx442_6d",
+  "tiers": [
+    {
+      "if": {
+        "tc_le": 1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "tc": 4
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "tc": 5
+      },
+      "units": 7
+    },
+    {
+      "if": {
+        "tc": 6
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 7
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "tc": 8
+      },
+      "units": 12
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "CVCX-DERIVED. Transcribed 2026-08-02 from CVCX. CVCX version 6.0.442. Series settings verified on-screen: Six decks, Players 1, rules 'S17 DAS Sr' (NO resplit aces — matches BJW NRSA cells), penetration 4.50/6 decks = 78 cards cut = 75%, Spread 12, Minimum Bet $25 (= BJW $25 unit), Backcounting '100% played', Estimation techniques OFF, Half True Counts OFF (full per-deck TC, matching this counting key's rc/decks_remaining convention), Bankroll $10,000, Kelly factor 1, Rounds/Hour 100. Ramp = the CVCX Optimal Bets Chips column (Custom Bets identical), transcribed in $25 units. Between listed counts the lower tier holds (CVCX bins are floored TCs). Sim: \"RPC Full Indices\". Library sim ('RPC' = Revere Point Count; alphabetized under R). Tags CVCX simulates match revere_point_count.v1.json exactly, corroborated by the published BB II p.193 table (2=+1; 3,4,5,6=+2; 7=+1; 8,9=0; T=-2; A=-2). NOT the Revere 14 Count (a different repo file; a first-pass glob grabbed it and the tag gate caught the mismatch). TC rows above +11 are empty on-screen (frequencies vanish on the RPC scale); the 12u cap holds from TC >= 8. Printed ramp skips 3u, 6u, 9u, and 11u, transcribed as printed. REQUIRED BUILD CONVENTION: manifests pairing this spread MUST be generated with --tc_bucket_rounding_mode floor — CVCX count bins are floored TCs, and the configurator default away_from_zero escalates early (live TC 1.6 would fire the bucket-2 tier). The manifest records counting.tc_bucket_rounding_mode. Counting-file TC bucket range expanded to +/-25 the same day so the upper tiers are runtime-reachable (ranges of +/-10 silently clamped TC>10 ramps).",
+  "provenance_class": "cvcx-derived",
+  "provenance_ref": "CVCX 6.0.442 \"RPC Full Indices\"",
+  "requires_tc_bucket_rounding_mode": "floor"
+}

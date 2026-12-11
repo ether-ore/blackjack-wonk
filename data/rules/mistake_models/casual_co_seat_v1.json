@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "key": "casual_co_seat_v1",
+  "name": "Casual co-seat (typical rec player)",
+  "mode": "error_rates_by_class",
+  "error_rates": {
+    "hard_hit_stand": 0.01,
+    "soft_hit_stand": 0.04,
+    "hard_double": 0.02,
+    "soft_double": 0.06,
+    "pair_split": 0.03,
+    "surrender": 0.05,
+    "insurance": 0.08
+  },
+  "fallback_policy": "basic_strategy",
+  "description": "Rates copied verbatim from the design doc §10.3 example. Reflects a player who knows basic strategy roughly but errs most often on soft doubles, surrender (often forgotten or skipped), and insurance (often taken on a hunch). Hard hit/stand errors are rare because the conventions are well-internalized."
+}

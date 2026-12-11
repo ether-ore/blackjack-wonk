@@ -1,0 +1,26 @@
+# OS / editor junk
+.DS_Store
+._*
+Thumbs.db
+.venv/
+.vscode/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.env
+
+# Node / TypeScript build artifacts
+node_modules/
+src/typescript/**/dist/
+*.tsbuildinfo
+
+# Generated manifests and simulator outputs (local-only)
+data/manifests/
+data/results/
+*.lastrun.json
+
+# Logs
+*.log

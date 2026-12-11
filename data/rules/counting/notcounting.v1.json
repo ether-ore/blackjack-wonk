@@ -1,0 +1,27 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "No Counting Strategy",
+  "key": "notcounting",
+  "balanced": false,
+  "uses_true_count": false,
+  "card_values": {},
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -40,
+      "max": 40
+    }
+  },
+  "insurance": {
+    "rule": "never",
+    "threshold": null
+  }
+}

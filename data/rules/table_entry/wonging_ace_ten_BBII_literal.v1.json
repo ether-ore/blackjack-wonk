@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "key": "ace_ten_BBII_literal_wong",
+  "name": "Wonging (BBII literal, lock at card 104)",
+  "enter": { "checkpoint_rc_104_le": 42 },
+  "exit":  { "checkpoint_rc_104_ge": 43 },
+  "when_out": "sit_out",
+  "shadow": { "player_count": 1, "strategy": "basic_strategy" },
+  "recheck_each_round": true,
+  "initial_state": "in"
+}

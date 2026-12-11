@@ -1,0 +1,41 @@
+{
+  "version": "v1",
+  "name": "High-Only 1-10 Spread",
+  "key": "high_only_1_to_10",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "tiers": [
+    {
+      "if": {
+        "tc": 0
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "tc": 4
+      },
+      "units": 10
+    }
+  ]
+}

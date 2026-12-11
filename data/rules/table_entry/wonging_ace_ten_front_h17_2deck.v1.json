@@ -1,0 +1,10 @@
+{
+  "version": "v1",
+  "key": "ace_ten_front_h17_2deck_wong",
+  "name": "Wonging (Ace-Ten Front, H17, 2-deck checkpoint)",
+  "enter": { "tc_ge": 1 },
+  "exit": { "tc_le": 0 },
+  "when_out": "sit_out",
+  "shadow": { "player_count": 1, "strategy": "basic_strategy" },
+  "recheck_each_round": true
+}

@@ -1,0 +1,101 @@
+{
+ "version": "v1",
+ "key": "ace_ten_bbii_4deck_fullbore_s17_book",
+ "name": "Ace/10 Front Count \u2014 BB II 'full bore' S17 (2-deck + 4-deck checkpoints)",
+ "description": "Book-exact S17 betting with the optional third checkpoint: the pp.123-124 2-deck tiers, then the p.128 4-deck override (<=76 -> 6u, 77 -> 4u, >=78 -> 1u).",
+ "kind": "count_tiered",
+ "counting_key_hint": null,
+ "tiers": [
+  {
+   "if": {
+    "cards_dealt_lt": 104
+   },
+   "units": 1
+  },
+  {
+   "if": {
+    "all_of": [
+     {
+      "cards_dealt_ge": 104
+     },
+     {
+      "checkpoint_rc_104_le": 42
+     }
+    ]
+   },
+   "units": 1
+  },
+  {
+   "if": {
+    "all_of": [
+     {
+      "cards_dealt_ge": 104
+     },
+     {
+      "checkpoint_rc_104_le": 36
+     }
+    ]
+   },
+   "units": 4
+  },
+  {
+   "if": {
+    "all_of": [
+     {
+      "cards_dealt_ge": 104
+     },
+     {
+      "checkpoint_rc_104_le": 35
+     }
+    ]
+   },
+   "units": 6
+  },
+  {
+   "if": {
+    "all_of": [
+     {
+      "cards_dealt_ge": 208
+     },
+     {
+      "checkpoint_rc_208_ge": 78
+     }
+    ]
+   },
+   "units": 1
+  },
+  {
+   "if": {
+    "all_of": [
+     {
+      "cards_dealt_ge": 208
+     },
+     {
+      "checkpoint_rc_208_le": 77
+     }
+    ]
+   },
+   "units": 4
+  },
+  {
+   "if": {
+    "all_of": [
+     {
+      "cards_dealt_ge": 208
+     },
+     {
+      "checkpoint_rc_208_le": 76
+     }
+    ]
+   },
+   "units": 6
+  }
+ ],
+ "table_limits": {
+  "min_units": 1,
+  "max_units": 6
+ },
+ "provenance_class": "book-published",
+ "provenance_ref": "Fred Renzey, Blackjack Bluebook II, 11th printing 2021 (ISBN 978-0-692-83948-5), Ch.7 'the Ace/10 Front Count', 2017 UPDATE p.128 (4-deck option) + pp.123-124 (2-deck tiers)",
+ "notes": "BOOK-PUBLISHED BETTING. The 2-deck tiers are the canonical S17 schedule (see ace_ten_bbii_2deck_checkpoint_book). The 4-deck override is p.128 VERBATIM: 'At the four deck mark, bet four units at a count of 77. Bet six units at 76 or less - but if it's 78 or more, just bet one unit.' Renzey flags it as harder in practice ('eyeballing four decks in the discard tray is tough... you may just want a signaling partner to count down 104, 156 and 208 cards'); the simulation assumes PERFECT checkpoint identification, so these results are an upper bound on the full-bore variant. Last-match-wins ordering puts the 208-card tiers last so they supersede the 104-card bet. Book's own yield estimate for this configuration: about 1/2%."
+}

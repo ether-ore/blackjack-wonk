@@ -1,0 +1,14 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Non-Tens/Aces 1–8 (TC cuts)",
+  "key": "non_tens_aces_1_to_8",
+  "tiers": [
+    { "if": { "tc": 30 }, "units": 1 },
+    { "if": { "tc": 36 }, "units": 2 },
+    { "if": { "tc": 43 }, "units": 4 },
+    { "if": { "tc": 50 }, "units": 6 },
+    { "if": { "tc": 57 }, "units": 8 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 }
+}

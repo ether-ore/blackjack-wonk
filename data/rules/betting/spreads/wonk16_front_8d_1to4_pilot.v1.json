@@ -1,0 +1,114 @@
+{
+  "version": "v1",
+  "key": "wonk16_front_8d_1to4_pilot",
+  "name": "Wonk 16 Front Count - 8D checkpoint 1/2/4 pilot",
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_ge": 0
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 104
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "checkpoint_rc_104_le": 23
+          }
+        ]
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 104
+          },
+          {
+            "checkpoint_rc_104_le": 20
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 156
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 40
+          }
+        ]
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 38
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "cards_dealt_ge": 208
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_le": 58
+          }
+        ]
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 208
+          },
+          {
+            "checkpoint_rc_208_le": 56
+          }
+        ]
+      },
+      "units": 4
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 4
+  },
+  "notes": "BJW-authored experimental thresholds, not book-published or optimized. Eight decks only. 2D: RC<=20 ->4u, 21..23 ->2u, >=24 ->1u. 3D: RC<=38 ->4u, 39..40 ->2u, >=41 ->1u. 4D: RC<=56 ->4u, 57..58 ->2u, >=59 ->1u. Initial hypothesis: checkpoint surplus at least 1.5 per remaining deck for 2u, at least 2 for 4u. No division is required by the player. Structurally modeled on Ace-Ten BBII checkpoint spread; numerical thresholds are Wonk 16 research choices. Exact checkpoint identification assumed."
+}

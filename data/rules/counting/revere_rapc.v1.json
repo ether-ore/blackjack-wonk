@@ -1,0 +1,47 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Revere RAPC",
+  "key": "revere_rapc",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 4,
+    "6": 3,
+    "7": 2,
+    "8": 0,
+    "9": -1,
+    "T": -3,
+    "J": -3,
+    "Q": -3,
+    "K": -3,
+    "A": -4
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -20,
+      "max": 20
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 5
+  },
+  "source": {
+    "insurance_threshold_reference": "QFIT Revere RAPC page; no direct insurance index was located during this sweep.",
+    "insurance_threshold_url": "https://www.qfit.com/cardcounting/Revere-RAPC/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: MIXED. Card tags are directly sourced from QFIT. Insurance TC>=5 is an inferred BJW placeholder based on RAPC's low insurance correlation and should not be treated as authoritative."
+  }
+}

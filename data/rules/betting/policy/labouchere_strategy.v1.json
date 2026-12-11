@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "mode": "progression",
+  "name": "Labouchere (Cancellation)",
+  "key": "labouchere_strategy",
+  "steps_units": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "bet_rule": "first_plus_last",
+  "on_win": "remove_first_and_last",
+  "on_loss": "append_bet_to_end",
+  "reset_when_sequence_empty": true,
+  "max_sequence_length": 64,
+  "unit_floor": 1,
+  "rounding": "ceil_to_units",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

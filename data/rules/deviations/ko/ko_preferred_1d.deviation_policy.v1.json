@@ -1,0 +1,245 @@
+{
+  "version": "v1",
+  "key": "ko_preferred_1d",
+  "name": "KO: Preferred (1 Deck)",
+  "applies_to": {
+    "counting_keys": [
+      "ko",
+      "reko"
+    ]
+  },
+  "bucket_kind": "RC",
+  "priority": 10,
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "4",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "5",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "6",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "9",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "rc_ge": -99
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "rc_ge": -99
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "rc_ge": -99
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "rc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "rc_ge": 2
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "rc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "2",
+        "rc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 13,
+        "dealer_up": "3",
+        "rc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2",
+        "rc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3",
+        "rc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "4",
+        "rc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "5",
+        "rc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "6",
+        "rc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "rc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "T",
+        "rc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "A",
+        "rc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "rc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "7",
+        "rc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "5",
+        "rc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "6",
+        "rc_ge": 4
+      },
+      "do": "D"
+    }
+  ],
+  "provenance_ref": "Vancura & Fuchs, Knock-Out Blackjack, Preferred (1 deck). Remediated 2026-09-07: rule layers reordered to pair-surrender, pairs, always-split pins, hit-gates, surrender, stands/doubles per the DS-corrected semantics; ungated SU added ahead of stands for universally-chart-surrendered states (skipped as illegal on NS games and 3+-card hands); pair pins protect chart-unanimous splits from hard-total expansion. Index values unchanged.",
+  "provenance_class": "book-published"
+}

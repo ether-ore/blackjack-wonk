@@ -1,0 +1,122 @@
+{
+  "manifest_version": "test-1.0",
+  "generated_at": "2026-03-13T00:00:00Z",
+  "environment": {
+    "ruleset": {
+      "decks": 6,
+      "dealer_hits_soft_17": false,
+      "double_on_any_two": true,
+      "double_after_split": true,
+      "resplit_aces": true,
+      "max_splits": 3,
+      "surrender_allowed": true,
+      "dealer_peek_mode": "A_or_T",
+      "penetration_pct": 0.75
+    },
+    "random_source": {
+      "type": "preshuffled_binary",
+      "offset": 0
+    },
+    "table": {
+      "total_players": 1,
+      "player_seat": 1,
+      "seat_profiles": [
+        {
+          "seat": 1,
+          "role": "primary"
+        }
+      ]
+    }
+  },
+  "counting": {
+    "system": "hole-card-test",
+    "key": "hole_card_test",
+    "card_values": {
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 1,
+      "8": 0,
+      "9": 0,
+      "T": 0,
+      "J": 0,
+      "Q": 0,
+      "K": 0,
+      "A": 0
+    },
+    "bucketing": {
+      "name": "RC",
+      "range": {
+        "min": -20,
+        "max": 20
+      }
+    }
+  },
+  "betting": {
+    "unit_size": 1,
+    "table_min_units": 1,
+    "table_max_units": 10
+  },
+  "payouts": {
+    "blackjack": 1.5,
+    "normal": 1,
+    "insurance": 2
+  },
+  "policies": {
+    "play_policy": {
+      "H|9|D|T|C|0|F|base": "H",
+      "H|9|D|T|C|1|F|base": "H",
+      "H|9|D|T|C|2|F|base": "H",
+      "H|9|D|T|C|3|F|base": "H",
+      "H|9|D|T|C|4|F|base": "H",
+      "H|9|D|T|C|5|F|base": "H"
+    },
+    "bet_policy": {
+      "version": "v1",
+      "mode": "flat",
+      "name": "flat-1",
+      "key": "flat-1",
+      "table_limits": {
+        "min_units": 1,
+        "max_units": 10
+      },
+      "on_push": "no_change",
+      "base_units": 1
+    },
+    "deviations": {
+      "version": "v1",
+      "key": "hole_card_threshold",
+      "name": "Hidden hole-card threshold test",
+      "bucket_kind": "RC",
+      "priority": 10,
+      "rules": [
+        {
+          "when": {
+            "player_kind": "H",
+            "total": 9,
+            "dealer_up": "T",
+            "rc_ge": 1
+          },
+          "do": "S"
+        }
+      ]
+    }
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -20,
+      "max": 20
+    }
+  },
+  "sim_hash": "hidden-hole-card-first-decision-test",
+  "meta": {
+    "notes": "Regression fixture: first decision should ignore hidden dealer hole card count. Design: only rank 7 counts (+1). Under the round-robin deal (sim commit f0daeb50, 2026-04-23), shoe 0 of binary_6D.bin opens 6,J,3,7 -> player hard 9 (6,3), dealer up J, HOLE CARD 7. Visible RC at the first decision is 0, so the policy hits; if the hole card ever leaks into the count before the first decision, RC=1 fires the H9-vs-T stand deviation and the test fails. Re-authored 2026-07-13 from the pre-round-robin H16-vs-3 layout (same design, old deal order).",
+    "last_result_path": "<REPO_ROOT>/data/results/hidden_hole_card_probe_2e388dec517448e99c3bae28855790f6.json",
+    "last_result_kind": "play",
+    "last_result_mode": "normal",
+    "last_result_generated_at": "2026-03-20T19:32:14.461Z"
+  }
+}

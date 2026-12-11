@@ -1,0 +1,38 @@
+{
+  "version": "v1",
+  "name": "Ace/10 Front Count BBII book betting (2-deck checkpoint, frozen, 4u tier)",
+  "key": "ace_ten_bbii_2deck_checkpoint_book",
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_lt": 104
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "checkpoint_rc_104_le": 42
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "checkpoint_rc_104_le": 36
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "checkpoint_rc_104_le": 35
+      },
+      "units": 6
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "BOOK-PUBLISHED BETTING. Transcribed 2026-08-02 from the published Fred Renzey, Blackjack Bluebook II, Ch. 7 'the Ace/10 Front Count', pp. 119-129 incl. the 2017 UPDATE . Game plan (pp. 123-124): bet 1 unit through the first two decks while tallying A/10s from 0 (normal = 40 per two decks); at the 2-deck checkpoint (card 104) the tally FREEZES for betting: front count 37-42 -> 1u to the shuffle; EXACTLY 36 -> 4u; 35 or less -> 6u; 43+ -> leave the table (pair with entry policy ace_ten_BBII_literal_wong, which locks wong-out at checkpoint >= 43; unpaired, the out-of-range fallback bets a benign 1u). Expressed with frozen checkpoint_rc_104_le predicates, last-match-wins (le42 -> 1u, le36 -> 4u, le35 -> 6u), REPLACING the older BBII spread files: ace_ten_BBII_literal lacks the book's 4u tier at exactly 36, and the two live-rc variants additionally diverge from the book post-checkpoint because this count never decreases (live RC climbs through the bands as the A/10 richness pays off, cutting bets mid-rich-shoe). CANONICAL ARM: pair this spread with counting key ace_ten_front_s17, whose tc_formula ((cards_dealt >= 104) * (40 - checkpoint_rc_104)) makes the key's TC the FROZEN A/10 surplus. Under that mapping the book is EXACT: insurance tc>=8 fires precisely at frozen FC <= 32, and ace_ten_front_s17_deviations' thresholds tc_ge 4 / tc_ge 5 fire the six plays at FC <= 36 and the two extra at FC <= 35, exactly as printed. Entry policy ace_ten_BBII_literal_wong supplies the leave-at-43 rule; the full arm (spread + plays + insurance + wong) is registered and build-verified under ace_ten_front_s17. The one remaining true caveat: the book's camouflage bet staging (1->2->4, 1->3->6) is not modeled — the tier engine jumps directly. 2017-UPDATE 3-deck/4-deck checkpoint variants map to checkpoint_rc_156/208 and remain separate files. Blackjack Bluebook II citation COMPLETE: Fred Renzey, (c) 2003/2006/2011/2014/2017/2021, Blackjack Mentor Press (Elk Grove Village, IL), ISBN 0-692-83948-8 / 978-0-692-83948-5, ELEVENTH PRINTING 2021 — whose updated-pages note lists pp. 117, 119, 124, 128-129, independently corroborating that the transcribed Ace/10 2017-UPDATE material belongs to this printing.",
+  "provenance_class": "book-published",
+  "provenance_ref": "Renzey, Blackjack Bluebook II 11th pr. 2021, pp.123-124"
+}

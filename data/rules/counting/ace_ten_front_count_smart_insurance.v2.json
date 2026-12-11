@@ -1,0 +1,36 @@
+{
+  "$schema": "../../src/python/configurator/schemas/counting.v2.json",
+  "version": "v2",
+  "name": "Ace-Ten Front Count (smart insurance: late shoe + high count)",
+  "key": "ace_ten_front_count_smart_insurance",
+  "balanced": false,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0,
+    "T": 1, "J": 1, "Q": 1, "K": 1, "A": 1
+  },
+  "key_count_by_decks": {
+    "1": 0, "2": 0, "4": 0, "6": 0, "8": 0
+  },
+  "starting_count_by_decks": {
+    "1": 0, "2": 0, "4": 0, "6": 0, "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": { "min": -80, "max": 80 }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 1
+  },
+  "validation": {
+    "ev_monotonicity": {
+      "mode": "depth_stratified",
+      "note": "Same tag-value table as ace_ten_front_count_no_insurance. Differs only in the insurance trigger: the insurance_tc_formula returns 1 exactly when (running_count >= 3 * decks_remaining) AND (decks_remaining <= 2), 0 otherwise. Combined with insurance.rule tc>= threshold 1, this insures only on the one cell that the always-insure 1B diagnostic confirmed at +5.1σ above break-even (per-unit insurance EV +0.0092). Tests whether bolting on a smart-trigger insurance rule moves the headline EV measurably above the no-insurance baseline."
+    }
+  },
+  "insurance_tc_formula": {
+    "type": "expression",
+    "expression": "(running_count >= 3 * decks_remaining) * (decks_remaining <= 2)"
+  }
+}

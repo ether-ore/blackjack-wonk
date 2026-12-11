@@ -1,0 +1,36 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten Depth-Aware Spread (1u / 16u, BBII-inspired)",
+  "key": "ace_ten_depth_aware_1to16",
+  "notes": "1:16 amplitude variant of ace_ten_depth_aware_v1. Identical depth-band structure and surplus thresholds (>=6/4/3/2 across 4 bands). Big-bet size is 16u, to test how much amplitude H17 needs to overcome the ~0.2% rule-cell penalty vs. S17 at standard 6D 75% pen.",
+  "tiers": [
+    { "if": { "cards_dealt_lt": 52 }, "units": 1 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 52 },
+        { "cards_dealt_lt": 104 },
+        { "rc_le": 14 }
+    ]}, "units": 16 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 104 },
+        { "cards_dealt_lt": 156 },
+        { "rc_le": 36 }
+    ]}, "units": 16 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 156 },
+        { "cards_dealt_lt": 208 },
+        { "rc_le": 57 }
+    ]}, "units": 16 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 208 },
+        { "rc_le": 78 }
+    ]}, "units": 16 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

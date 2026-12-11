@@ -1,0 +1,19 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{4,5,6} fixed-RC FB4b (single-gate threshold-fit)",
+  "key": "ace_456_rc_fb4b",
+  "description": "FB4b: single depth gate (decks_dealt_ge=1.0, drem<=5) plus RC tiers at the points where above-gate aggregate EV crosses each unit-target. Last-tier-wins. Compared against FB4a (compound per-tier) to isolate the value of compound predicates.",
+  "tiers": [
+    {"else": true, "units": 1},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 33}]}, "units": 2},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 34}]}, "units": 3},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 35}]}, "units": 4},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 36}]}, "units": 6},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 38}]}, "units": 8},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 40}]}, "units": 10},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 42}]}, "units": 12}
+  ],
+  "table_limits": {"min_units": 1, "max_units": 100},
+  "notes": "7-tier 1-12 ramp. Gate decks_dealt_ge=1.0 means at least 1 deck dealt (drem<=5). Above-gate aggregate EV crosses +0.5% at RC=33 (+1.41%), +1% same point, +2% at RC=34 (+2.29%), +3% at RC=35 (+3.64%), +5% at RC=36 (+5.26%). Sparse spread — fires only at ~2% of rounds. Expected to still net negative because of basic-strategy floor on the other 98%."
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Zen Count",
+  "key": "zen_count",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 1,
+    "8": 0,
+    "9": 0,
+    "T": -2,
+    "J": -2,
+    "Q": -2,
+    "K": -2,
+    "A": -1
+  },
+  "key_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 0
+  },
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -25,
+      "max": 25
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 5
+  },
+  "source": {
+    "insurance_threshold_reference": "Arnold Snyder, Blackbelt in Blackjack (as reproduced in Las Vegas Advisor: Count per Deck with the Zen Count)",
+    "insurance_threshold_url": "https://www.lasvegasadvisor.com/blog/count-per-deck-with-the-zen-count/",
+    "insurance_threshold_checked_utc": "2026-03-07",
+    "notes": "Project convention uses count-per-deck TC with half-deck divisor quantization. Zen insurance threshold is locked to TC>=5 under this convention.",
+    "insurance_cvcx_confirmation": "CVCX 6.0.442 Insurance Decks Table for Complete Zen Count: 1D 4, 2D-8D 5 — six-deck TC>=5 per-deck, independently confirming the 2026-03 locked, empirically-verified threshold."
+  }
+}

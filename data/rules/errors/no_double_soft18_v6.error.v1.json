@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "key": "no_double_soft18_v6",
+  "name": "Do not double soft 18 (A,7) vs 6 (should double under DOA; hit instead)",
+  "pair_scope": "exclude_pairs",
+  "hand_origin": "original_only",
+  "card_count": "2",
+  "wrong_action": "H",
+  "coverage_axes": [
+    "s17h17",
+    "doa"
+  ],
+  "rules": [
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "6"
+      },
+      "do": "H"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B3 double family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

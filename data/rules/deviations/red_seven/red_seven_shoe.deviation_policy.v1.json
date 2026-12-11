@@ -1,0 +1,214 @@
+{
+  "version": "v1",
+  "name": "Red Seven — Advanced Shoe Indices (Snyder, book-published)",
+  "key": "red_seven_shoe",
+  "bucket_kind": "RC",
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "9",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "rc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "rc_ge": -99
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "rc_ge": -99
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "A",
+        "rc_ge": -99
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "9",
+        "rc_ge": 0
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "rc_ge": -4
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "A",
+        "rc_ge": 0
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 14,
+        "dealer_up": "T",
+        "rc_ge": 4
+      },
+      "do": "SU"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "rc_le": 3
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "4",
+        "rc_le": -5
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "9",
+        "rc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "rc_ge": -4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "T",
+        "rc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "A",
+        "rc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "2",
+        "rc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3",
+        "rc_ge": 0
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "rc_ge": -4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "T",
+        "rc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "A",
+        "rc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "rc_ge": -4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "7",
+        "rc_ge": 4
+      },
+      "do": "D"
+    }
+  ],
+  "provenance_class": "book-published",
+  "provenance_ref": "Snyder, Blackbelt in Blackjack (Kindle ed.), Advanced Red Seven, ALL SHOE GAMES chart (near loc 1061). Rewritten 2026-09-08 from the published Arnold Snyder's Blackbelt in Blackjack (Kindle), Advanced Red Seven 'ALL SHOE GAMES' chart plus the accompanying prose, replacing a provenance-less legacy pack whose values matched NEITHER of Snyder's printed charts (legacy 12v2 +1/12v3 +2/9v2 +1/11vA +1 vs printed 4/0/-4/-4; legacy S19vT, 8v5, 8v6, 13v2, 13v3 rules appear in no printed chart and were removed; the printed 12v4, 9v7, and all four surrender indices were absent). Chart rows (act at RC >= index, per the book's own reading: 'stand if your running count is -4 or higher... hit on -5, -6, -7 and below'): stands 16v9 +4, 16vX -4, 15vX +4, 15vA +4, 12v2 +4, 12v3 0, 12v4 -4; doubles 11vA -4, 10vX +4, 10vA +4, 9v2 -4, 9v7 +4; SURRENDER 15v9 0, 15vX -4, 15vA 0, 14vX +4; prose: 'If surrender is allowed, that takes precedence over other decisions. Since no indices are provided for surrendering on 16 against 9, 10, or A, always follow basic strategy and surrender the hand' (encoded as ungated SU on those three states, first-match ahead of stands; engine legality-skip makes them inert on NS games and 3+-card hands, where the stand indices govern). Rule ORDER deliberately places the surrender layer ahead of the hit gates (book gives surrender precedence over the stand indices in their overlap, e.g. 15vX surrenders from RC -4 up even though the stand index is +4) — this differs from the CVCX-family gated-surrender-by-suppression layering. 15vX hit-gate at rc_le 3 prevents chart surrender below the book's -4 surrender index on LS games; 12v4 hit rule encodes the negative stand index (basic stands 12v4; the book hits it below RC -4). Three always-split pins retained from the 2026-09-07 cross-system remediation (engine hard-total-expansion protection, not book indices). FIDELITY RESIDUALS: (1) the book restricts this chart to the SECOND HALF of the shoe (6D: after three decks played; 8D: after four), with the simple Red Seven's half-dozen changes before that — the pack format has no depth predicate, so these indices apply for the whole shoe; (2) insurance lives in the counting doc (data/rules/counting/red_seven.v1.json), set to the book's shoe index RC >= +4 on 2026-09-08 (the book's 1-and-2-deck insurance index is 0 — a pitch-game Red Seven would need its own counting variant); (3) the book's 1-and-2-deck Advanced chart is NOT this pack (different values throughout)."
+}

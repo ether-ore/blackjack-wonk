@@ -1,0 +1,69 @@
+{
+  "version": "v1",
+  "key": "discovered_stands",
+  "name": "Discovered Stand Deviations",
+  "kind": "index",
+  "priority": 10,
+  "bucket_kind": "TC",
+  "rules": [
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "4",
+        "tc_ge": 5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "5",
+        "tc_ge": 3
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 15,
+        "dealer_up": "6",
+        "tc_ge": 3
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "4",
+        "tc_ge": 5
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "5",
+        "tc_ge": 3
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "6",
+        "tc_ge": 2
+      },
+      "do": "S"
+    }
+  ],
+  "applies_to": {
+    "counting_keys": [
+      "hilo"
+    ]
+  }
+}

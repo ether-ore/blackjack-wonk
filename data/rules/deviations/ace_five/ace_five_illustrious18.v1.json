@@ -1,0 +1,169 @@
+{
+  "version": "v1",
+  "key": "ace_five_illustrious18",
+  "name": "ace_five_illustrious18",
+  "bucket_kind": "TC",
+  "priority": 10,
+  "rules": [
+    {
+      "when": {
+        "dealer_up": "6",
+        "tc_ge": 10,
+        "pair_rank": "2"
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "5",
+        "tc_ge": 9,
+        "pair_rank": "6"
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "2",
+        "tc_ge": 11,
+        "player_kind": "S",
+        "total": 14
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "8",
+        "tc_ge": -12,
+        "player_kind": "H",
+        "total": 11
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": 11,
+        "player_kind": "S",
+        "total": 18
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "6",
+        "tc_ge": 11,
+        "player_kind": "S",
+        "total": 17
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "dealer_up": "T",
+        "tc_ge": -11,
+        "player_kind": "S",
+        "total": 14
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "7",
+        "tc_ge": -11,
+        "pair_rank": "6"
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "9",
+        "tc_ge": 10,
+        "pair_rank": "7"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "6",
+        "tc_ge": -11,
+        "player_kind": "H",
+        "total": 8
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "T",
+        "tc_ge": 12,
+        "player_kind": "S",
+        "total": 16
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "7",
+        "tc_ge": 8,
+        "pair_rank": "5"
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "dealer_up": "4",
+        "tc_ge": -10,
+        "player_kind": "H",
+        "total": 6
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "5",
+        "tc_ge": -10,
+        "pair_rank": "3"
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "dealer_up": "5",
+        "tc_ge": 10,
+        "pair_rank": "3"
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "6",
+        "tc_ge": -11,
+        "player_kind": "H",
+        "total": 6
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "dealer_up": "3",
+        "tc_ge": -10,
+        "player_kind": "S",
+        "total": 15
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "dealer_up": "5",
+        "tc_ge": 10,
+        "player_kind": "H",
+        "total": 8
+      },
+      "do": "D"
+    }
+  ],
+  "applies_to": {
+    "counting_keys": [
+      "ace_five"
+    ]
+  }
+}

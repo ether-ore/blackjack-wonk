@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "mode": "state_machine",
+  "key": "ace_five_wizofodds_1to32",
+  "name": "Ace-Five Wizard of Odds 1-32",
+  "description": "WOO Ace-Five progression with an internal 32-unit spread cap.",
+  "source": "https://wizardofodds.com/games/blackjack/ace-five-count/",
+  "compatible_strategy": "ace_five",
+  "rules": {
+    "parameters": {
+      "progression_cap_units": 32
+    },
+    "initial_state": "BETTING",
+    "states": {
+      "BETTING": {
+        "bet_multiplier": "wizofodds_doubler",
+        "on_win": "BETTING",
+        "on_loss": "BETTING"
+      }
+    },
+    "special_calculations": {
+      "wizofodds_doubler": {
+        "formula": "if(count <= 1, 1, min(previous_bet * 2 / betting_unit_size, progression_cap_units))"
+      }
+    },
+    "track_previous_bet": true,
+    "count_based": true
+  }
+}

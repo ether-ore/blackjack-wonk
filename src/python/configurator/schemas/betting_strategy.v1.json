@@ -1,0 +1,324 @@
+{
+  "$id": "https://example.com/schemas/betting_strategy.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blackjack Betting Strategy (v1)",
+  "type": "object",
+  "required": ["version", "mode", "name", "key"],
+  "properties": {
+    "version": { "const": "v1" },
+    "mode": {
+      "type": "string",
+      "enum": ["flat", "progression", "state_machine", "clb", "kelly"]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "key": { "type": "string", "pattern": "^[A-Za-z0-9_\\-]+$" },
+    "description": { "type": "string" },
+    "source": { "type": "string" },
+    "compatible_strategy": { "type": "string" },
+    "table_limits": { "$ref": "#/$defs/table_limits" },
+    "rounding": { "$ref": "#/$defs/rounding" }
+  },
+  "allOf": [
+    { "$ref": "#/$defs/mode_switch" }
+  ],
+  "unevaluatedProperties": false,
+
+  "$defs": {
+    "table_limits": {
+      "type": "object",
+      "required": ["min_units", "max_units"],
+      "properties": {
+        "min_units": { "type": "integer", "minimum": 1 },
+        "max_units": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "on_push_flat": {
+      "type": "string",
+      "enum": ["no_change", "repeat_last", "count_as_win", "count_as_loss"]
+    },
+    "on_push_progression": {
+      "type": "string",
+      "enum": ["no_advance", "advance", "reset"]
+    },
+    "on_push_martingale": {
+      "type": "string",
+      "enum": ["repeat_last", "no_change", "reset"]
+    },
+    "rounding": {
+      "type": "string",
+      "enum": ["floor_to_units", "ceil_to_units", "nearest_unit"]
+    },
+    "state_machine_parameter_value": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "number" },
+        { "type": "boolean" }
+      ]
+    },
+    "state_machine_state": {
+      "type": "object",
+      "properties": {
+        "units": { "type": "integer", "minimum": 1 },
+        "bet_multiplier": {
+          "oneOf": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "string", "minLength": 1 }
+          ]
+        },
+        "on_win": { "type": "string", "minLength": 1 },
+        "on_loss": { "type": "string", "minLength": 1 },
+        "play": {
+          "description": "Optional per-state play-permission gate (unified-research-engine, 2026-11). When present, the runtime may suppress the named play action while this betting state is active (e.g. CLB Model 1 forbids doubling/splitting on its highest-exposure bets). Absent = all play actions permitted (historical behaviour). Permissive inner shape during scaffolding; tightened when the runtime consumes it.",
+          "type": "object",
+          "properties": {
+            "allow_double": { "type": "boolean" },
+            "allow_split": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        },
+        "on_outcome": {
+          "description": "Optional per-state action list run after the round's win/loss/push is known (unified-research-engine, 2026-11). Supports a net_adjust verb updating a tracked balance scalar from the realised round net (e.g. CLB running current-loss-balance). Absent = no post-outcome action (historical behaviour). Permissive inner shape during scaffolding.",
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": true }
+        }
+      },
+      "anyOf": [
+        { "required": ["units"] },
+        { "required": ["bet_multiplier"] }
+      ],
+      "required": ["on_win", "on_loss"],
+      "additionalProperties": false
+    },
+    "state_machine_special_calc": {
+      "type": "object",
+      "required": ["formula"],
+      "properties": {
+        "formula": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "variables": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "state_machine_rules": {
+      "type": "object",
+      "required": ["initial_state", "states"],
+      "properties": {
+        "initial_state": { "type": "string", "minLength": 1 },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/state_machine_parameter_value"
+          }
+        },
+        "states": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/state_machine_state"
+          }
+        },
+        "special_calculations": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/state_machine_special_calc"
+          }
+        },
+        "track_total_loss": { "type": "boolean" },
+        "track_previous_bet": { "type": "boolean" },
+        "reset_loss_on_win": { "type": "boolean" },
+        "count_based": { "type": "boolean" },
+        "notes": {
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "mode_switch": {
+      "oneOf": [
+        { "$ref": "#/$defs/mode_flat" },
+        { "$ref": "#/$defs/mode_progression_sequence" },
+        { "$ref": "#/$defs/mode_progression_martingale" },
+        { "$ref": "#/$defs/mode_progression_pct" },
+        { "$ref": "#/$defs/mode_progression_labouchere" },
+        { "$ref": "#/$defs/mode_state_machine" },
+        { "$ref": "#/$defs/mode_clb" },
+        { "$ref": "#/$defs/mode_kelly" }
+      ]
+    },
+
+    "mode_flat": {
+      "properties": {
+        "mode": { "const": "flat" },
+        "base_units": { "type": "integer", "minimum": 1 },
+        "on_push": { "$ref": "#/$defs/on_push_flat" }
+      },
+      "required": ["mode", "base_units", "on_push"]
+    },
+
+    "mode_progression_sequence": {
+      "properties": {
+        "mode": { "const": "progression" },
+        "steps_units": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "advance_on": { "type": "string", "enum": ["win", "loss", "always"] },
+        "reset_on_loss": { "type": "boolean" },
+        "reset_on_series_complete": { "type": "boolean" },
+        "on_push": { "$ref": "#/$defs/on_push_progression" }
+      },
+      "required": [
+        "mode",
+        "steps_units",
+        "advance_on",
+        "reset_on_loss",
+        "reset_on_series_complete",
+        "on_push"
+      ]
+    },
+
+    "mode_progression_martingale": {
+      "properties": {
+        "mode": { "const": "progression" },
+        "base_units": { "type": "integer", "minimum": 1 },
+        "multiplier_on_loss": { "type": "number", "exclusiveMinimum": 1 },
+        "max_steps": { "type": "integer", "minimum": 1 },
+        "reset_on_win": { "type": "boolean" },
+        "on_push": { "$ref": "#/$defs/on_push_martingale" }
+      },
+      "required": [
+        "mode",
+        "base_units",
+        "multiplier_on_loss",
+        "max_steps",
+        "reset_on_win",
+        "on_push"
+      ]
+    },
+
+    "mode_progression_pct": {
+      "properties": {
+        "mode": { "const": "progression" },
+        "base_units": { "type": "integer", "minimum": 1 },
+        "increase_pct_on_win": { "type": "number", "minimum": 0 },
+        "cap_units": { "type": "integer", "minimum": 1 },
+        "reset_on_loss": { "type": "boolean" },
+        "on_push": { "$ref": "#/$defs/on_push_flat" }
+      },
+      "required": [
+        "mode",
+        "base_units",
+        "increase_pct_on_win",
+        "cap_units",
+        "reset_on_loss",
+        "on_push"
+      ]
+    },
+
+    "mode_progression_labouchere": {
+      "properties": {
+        "mode": { "const": "progression" },
+        "steps_units": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "bet_rule": { "type": "string", "enum": ["first_plus_last"] },
+        "on_win": { "type": "string", "enum": ["remove_first_and_last"] },
+        "on_loss": { "type": "string", "enum": ["append_bet_to_end"] },
+        "reset_when_sequence_empty": { "type": "boolean" },
+        "max_sequence_length": { "type": "integer", "minimum": 1 },
+        "unit_floor": { "type": "integer", "minimum": 1 }
+      },
+      "required": [
+        "mode",
+        "steps_units",
+        "bet_rule",
+        "on_win",
+        "on_loss",
+        "reset_when_sequence_empty",
+        "max_sequence_length",
+        "unit_floor"
+      ]
+    },
+
+    "mode_state_machine": {
+      "properties": {
+        "mode": { "const": "state_machine" },
+        "rules": { "$ref": "#/$defs/state_machine_rules" }
+      },
+      "required": ["mode", "rules"]
+    },
+
+    "mode_clb": {
+      "description": "Alias of state_machine for Current Loss Balance strategies",
+      "properties": {
+        "mode": { "const": "clb" },
+        "rules": { "$ref": "#/$defs/state_machine_rules" }
+      },
+      "required": ["mode", "rules"]
+    },
+
+    "mode_kelly": {
+      "properties": {
+        "mode": { "const": "kelly" },
+        "fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Kelly fraction (1.0 = full Kelly, 0.5 = half Kelly)"
+        },
+        "kelly_input_var": {
+          "type": "string",
+          "enum": ["true_count", "running_count"]
+        },
+        "edge_table": {
+          "type": "object",
+          "description": "TC->edge mapping table, where edge values are expected profit as fraction of initial bet",
+          "patternProperties": {
+            "^-?\\d+$": { "type": "number", "minimum": -1, "maximum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "edge_slope": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Fallback edge slope per TC unit (when edge_table absent)"
+        },
+        "edge_cap": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Maximum edge for fallback calculation"
+        },
+        "variance_base": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Base variance in units^2"
+        },
+        "variance_tc_multiplier": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Variance increase per TC unit"
+        },
+        "bankroll_scale": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional bankroll scaling factor for advanced Kelly semantics"
+        }
+      },
+      "required": ["mode", "fraction"]
+    }
+  }
+}

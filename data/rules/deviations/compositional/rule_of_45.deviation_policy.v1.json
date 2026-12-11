@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "key": "rule_of_45",
+  "name": "Rule of 45",
+  "kind": "compositional",
+  "priority": 20,
+  "rules": [
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "hand_contains_any": ["4", "5"]
+      },
+      "do": "S"
+    }
+  ]
+}

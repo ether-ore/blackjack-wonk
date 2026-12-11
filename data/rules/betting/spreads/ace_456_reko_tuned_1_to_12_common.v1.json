@@ -1,0 +1,56 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{4,5,6} REKO-tuned 1-12 Spread (key_count=-5)",
+  "key": "ace_456_reko_tuned_1_to_12_common",
+  "description": "FB1 same-spread basis for A3. Same 7-tier 1-12 shape as the rest of the _1_to_12_common family. Thresholds are RC distance from key count (target key count = -5).",
+  "tiers": [
+    {
+      "if": {
+        "rc_from_key": 0
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc_from_key": 8
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc_from_key": 16
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "rc_from_key": 24
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "rc_from_key": 32
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "rc_from_key": 40
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "rc_from_key": 48
+      },
+      "units": 12
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "7-tier spread. Thresholds spaced 8 (= per-deck tag rate of Ace-{4,5,6}). Anchored at empirical key count -5."
+}

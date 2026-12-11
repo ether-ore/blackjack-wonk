@@ -1,0 +1,47 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Canfield Expert",
+  "key": "canfield_expert",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 0,
+    "9": -1,
+    "T": -1,
+    "J": -1,
+    "Q": -1,
+    "K": -1,
+    "A": 0
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -25,
+      "max": 25
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 2
+  },
+  "source": {
+    "insurance_threshold_reference": "QFIT Canfield Expert system page; insurance threshold inferred from Hi-Lo-family ten-density behavior because no direct Canfield Expert insurance index was located during this sweep.",
+    "insurance_threshold_url": "https://www.qfit.com/cardcounting/Canfield-Expert/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: MIXED. Card tags are directly sourced from QFIT. Insurance TC>=3 is inferred and should not be treated as an authoritative published Canfield index."
+  }
+}

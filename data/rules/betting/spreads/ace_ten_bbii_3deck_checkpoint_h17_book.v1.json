@@ -1,0 +1,62 @@
+{
+  "version": "v1",
+  "key": "ace_ten_bbii_3deck_checkpoint_h17_book",
+  "name": "Ace/10 Front Count — BB II 2017 UPDATE, H17 three-deck checkpoint",
+  "description": "Book-exact H17 betting: flat 1u to the 3-deck mark, then the frozen 3-deck A/10 tally sets the bet (<=56 -> 6u, exactly 57 -> 4u, >=58 -> 1u).",
+  "kind": "count_tiered",
+  "counting_key_hint": null,
+  "tiers": [
+    {
+      "if": {
+        "cards_dealt_lt": 156
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_ge": 58
+          }
+        ]
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 57
+          }
+        ]
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "all_of": [
+          {
+            "cards_dealt_ge": 156
+          },
+          {
+            "checkpoint_rc_156_le": 56
+          }
+        ]
+      },
+      "units": 6
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 6
+  },
+  "provenance_class": "book-published",
+  "provenance_ref": "Fred Renzey, Blackjack Bluebook II, 11th printing 2021 (ISBN 978-0-692-83948-5), Ch.7 'the Ace/10 Front Count', 2017 UPDATE p.128",
+  "notes": "BOOK-PUBLISHED BETTING. Transcribed 2026-08-04 from the published BB II p.128 (2017 UPDATE, 'Upgrading the A/10 Count'). VERBATIM RULE: 'you'll need to track the Ace/10s deeper into the shoe - at least to the three dealt deck mark... When three decks have hit the discard tray: IF YOUR A/10 COUNT IS 57, BET FOUR UNITS NO MATTER WHAT YOU'VE BEEN BETTING THUS FAR. Also, bet six units at 56 or less -- but if it's 58 or more, regress to one unit.' Normal for three decks = 60 A/10s (156 cards); the book's decision points are 56/57/58 around it. Encoded with frozen checkpoint_rc_156 predicates under last-match-wins, authored ge-58 FIRST so the le-57 and le-56 tiers override it -- this reproduces the book's 'no matter what you've been betting thus far' semantics, INCLUDING the downward regression from a big 2-deck bet to 1u when the shoe went lean. SUPERSEDES ace_ten_front_h17_2deck_book.v1.json, which used the S17 thresholds (42/36) at the WRONG 104-card checkpoint and dropped the 4u tier. The book prescribes NO 8-deck variant; Ch.7 Key Points are framed on six-deck shoes throughout."
+}

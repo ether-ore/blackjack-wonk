@@ -1,0 +1,48 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Unbalanced Zen 2",
+  "key": "ubz_2",
+  "balanced": false,
+  "uses_true_count": false,
+  "card_values": {
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 1,
+    "8": 0,
+    "9": 0,
+    "T": -2,
+    "J": -2,
+    "Q": -2,
+    "K": -2,
+    "A": -1
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": -2,
+    "4": -2,
+    "6": -2,
+    "8": -2
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -80,
+      "max": 80
+    }
+  },
+  "insurance": {
+    "rule": "rc>=",
+    "threshold": 4
+  },
+  "source": {
+    "insurance_threshold_reference": "QFIT UBZ II page plus QFIT's supported-index-table list and a BlackjackInfo UBZ II composite-index discussion that gives 6D insurance at +4 on the composite running-count scale.",
+    "insurance_threshold_url": "https://www.blackjackinfo.com/community/threads/now-playing-ubz-ii.11658/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: PROVISIONAL. Card tags are directly sourced from QFIT. QFIT's supported index-table list says UBZ II uses a count starting at -2 for the single/multiple-deck index set and 0 for a separate single-deck set, so BJW now encodes 1D=0 and 2D/4D/6D/8D=-2 instead of the earlier derived -4-per-deck IRC. That is better aligned with QFIT support, but published/open-source UBZ II scales still vary. Insurance RC>=4 is the 6D composite shoe value from the cited thread and should not be treated as a universal authoritative UBZ II insurance threshold."
+  }
+}

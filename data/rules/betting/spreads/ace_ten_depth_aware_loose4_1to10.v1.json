@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten Depth-Aware Spread (1u/10u, loose +4 thresholds)",
+  "key": "ace_ten_depth_aware_loose4_1to10",
+  "notes": "1:10 amplitude variant of the loose+4 depth-aware spread. Per-band rc_le thresholds 18/40/61/82 (surplus >= 2/0/-1/-2). Big-bet size = 10u. Tests amplitude sensitivity at H17's optimal threshold setting.",
+  "tiers": [
+    { "if": { "cards_dealt_lt": 52 }, "units": 1 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 52 },
+        { "cards_dealt_lt": 104 },
+        { "rc_le": 18 }
+    ]}, "units": 10 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 104 },
+        { "cards_dealt_lt": 156 },
+        { "rc_le": 40 }
+    ]}, "units": 10 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 156 },
+        { "cards_dealt_lt": 208 },
+        { "rc_le": 61 }
+    ]}, "units": 10 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 208 },
+        { "rc_le": 82 }
+    ]}, "units": 10 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 }
+}

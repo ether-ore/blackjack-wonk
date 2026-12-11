@@ -1,0 +1,50 @@
+{
+  "version": "v1",
+  "name": "REKO qfit.com 6-deck betting schedule (web-published, author's own site)",
+  "key": "reko_qfit_web_6d",
+  "tiers": [
+    {
+      "if": {
+        "rc_le": -4
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": -3
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": -2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "rc": -1
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "rc": 2
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "rc": 4
+      },
+      "units": 15
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "WEB-PUBLISHED. Transcribed 2026-08-02 from Norm Wattenberger's REKO pages: https://www.qfit.com/cardcounting/REKO/ (system overview, card tags) and https://www.qfit.com/rekostrategy.htm (strategy page: IRC table, betting schedules, indexes), both accessed 2026-08-02. Six-deck betting table as printed: RC <=-4 -> 5, -3 -> 10, -2 -> 10, -1 -> 25, 0 -> 25, +1 -> 25, +2 -> 50, +3 -> 50, +4 -> 75. The author leaves amounts unlabeled and says 'You need to decide your own unit size and maximum bet and level off your betting at that point'; BJW normalizes by the smallest printed bet (5) -> 1/2/2/5/5/5/10/10/15 units, a 1-15 spread leveling off at the last printed rung (>= +4 -> 15u). The page adds: 'These schedules require a fairly large bankroll - at least $10,000 for a reasonable risk.' All thresholds are RUNNING COUNT on the author's REKO scale, whose conventions were cross-checked against reko.v1.json on the same date and match EXACTLY: tags A/T=-1, 2-7=+1, 8/9=0; IRC by decks -1/-5/-20/-27 (6D -> -20); single universal index +2 for all plays including insurance (file: insurance rc>=2, key_count 2). Thresholds used unshifted.",
+  "provenance_class": "web-published",
+  "provenance_ref": "qfit.com/rekostrategy.htm (author page, accessed 2026-08-02)"
+}

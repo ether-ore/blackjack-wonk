@@ -1,0 +1,13 @@
+{
+  "key": "discovered_stands",
+  "description": "Stand deviations discovered from shadow hands (16H vs 5/6, 15H vs 4/5/6)",
+  "metadata": {
+    "migrated_from": "discovered_format",
+    "rules_emitted": 6,
+    "skipped": [],
+    "total_deviations": 13,
+    "min_sample_size": 5000,
+    "significance_threshold": 0.3,
+    "p_value_threshold": 0.05
+  }
+}

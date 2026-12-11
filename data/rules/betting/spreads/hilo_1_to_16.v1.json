@@ -1,0 +1,52 @@
+{
+  "version": "v1",
+  "name": "Hi-Lo 1-16 Spread (pure-width extension of hilo_1_to_12)",
+  "key": "hilo_1_to_16",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Width-only dose-curve arm for the v8.6 spread-sensitivity experiment: identical to hilo_1_to_12 at every tier (else/TC1=1u, TC2=2u, TC3=4u, TC4=8u, TC5=12u) with one added rung, TC>=6 -> 16u. Unlike hilo_1_to_16_6d_minbet this does NOT change ramp shape.",
+  "tiers": [
+    {
+      "else": true,
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "tc": 4
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 5
+      },
+      "units": 12
+    },
+    {
+      "if": {
+        "tc": 6
+      },
+      "units": 16
+    }
+  ]
+}

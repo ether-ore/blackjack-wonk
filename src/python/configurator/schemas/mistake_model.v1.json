@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BJW Mistake Model v1",
+  "description": "Per-seat mistake-rate model for non-primary co-seats. The configurator embeds the resolved instance into the manifest as seat_profile.mistake_model. Phase 3 only supports mode='error_rates_by_class'. The simulator's mistake-RNG (BLAKE3 + xoshiro256ss) draws once per eligible decision and triggers a mistake when the draw is below the configured class rate. See docs/design/mistake_rng_determinism_spec.md for the determinism contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "key", "mode", "error_rates"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "v1"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Stable identifier for this model. Used as a component of the mistake-RNG keying tuple — changing this string changes every mistake draw, which is the desired behavior when comparing models. Lowercase ASCII + digits + underscore only."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable label for reports. No semantic effect."
+    },
+    "mode": {
+      "type": "string",
+      "const": "error_rates_by_class",
+      "description": "v1 only supports flat per-action-class error rates. Future modes (e.g. exact-decision tables) gain new const values."
+    },
+    "error_rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hard_hit_stand",
+        "soft_hit_stand",
+        "hard_double",
+        "soft_double",
+        "pair_split",
+        "surrender",
+        "insurance"
+      ],
+      "properties": {
+        "hard_hit_stand": { "type": "number", "minimum": 0, "maximum": 1 },
+        "soft_hit_stand": { "type": "number", "minimum": 0, "maximum": 1 },
+        "hard_double":    { "type": "number", "minimum": 0, "maximum": 1 },
+        "soft_double":    { "type": "number", "minimum": 0, "maximum": 1 },
+        "pair_split":     { "type": "number", "minimum": 0, "maximum": 1 },
+        "surrender":      { "type": "number", "minimum": 0, "maximum": 1 },
+        "insurance":      {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Probability of perturbing the seat's policy-declared insurance stance at the offer point. Take→Decline if policy says take; Decline→Take if policy says decline. Co-seats remain count-blind — this is a flat per-offer rate with no count input."
+        }
+      }
+    },
+    "fallback_policy": {
+      "type": "string",
+      "description": "Reference to the play policy used to derive non-split / non-surrender / non-double fallbacks per design doc §10.6. Defaults to 'basic_strategy' which the configurator resolves to the seat's count-blind basic-strategy file for the relevant rules."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional free-form notes for authors."
+    }
+  }
+}

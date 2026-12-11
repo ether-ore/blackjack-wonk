@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "name": "Ace-Ten Depth-Aware Spread (1u/12u, loose +8 thresholds)",
+  "key": "ace_ten_depth_aware_loose8_1to12",
+  "notes": "Loose-by-8 variant. Each per-band rc_le threshold raised by 8 cards: 14/36/57/78 -> 22/44/65/86. Required surplus drops from 6/4/3/2 to -2/-4/-5/-6. Tests further loosening for S17 (which was still climbing at +6); H17 reversed at +6 so we don't run H17 here. Likely overshoot.",
+  "tiers": [
+    { "if": { "cards_dealt_lt": 52 }, "units": 1 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 52 },
+        { "cards_dealt_lt": 104 },
+        { "rc_le": 22 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 104 },
+        { "cards_dealt_lt": 156 },
+        { "rc_le": 44 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 156 },
+        { "cards_dealt_lt": 208 },
+        { "rc_le": 65 }
+    ]}, "units": 12 },
+
+    { "if": { "all_of": [
+        { "cards_dealt_ge": 208 },
+        { "rc_le": 86 }
+    ]}, "units": 12 }
+  ],
+  "table_limits": { "min_units": 1, "max_units": 100 }
+}

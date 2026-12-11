@@ -1,0 +1,56 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Hi-Lo 1-12 Common Spread (TC cuts) (FB2 RoR-matched scale=0.785)",
+  "key": "hilo_1_to_12_common_fb2",
+  "description": "FB2 RoR-matched basis. Derived from FB1 measurements. Target RoR=5.0%, BR=1000 units. Original arm avg EV/hand=0.00905, SD/hand=2.7744. Cur RoR (FB1)=0.0953 \u2192 scale factor 0.785.",
+  "tiers": [
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "tc": 4
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "tc": 5
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "tc": 6
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 7
+      },
+      "units": 9
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "7-tier spread designed for cross-system comparison. TC thresholds match typical Hi-Lo aggressive play."
+}

@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "key": "stand_hard16_vT",
+  "name": "Stand hard 16 vs 10 (should surrender under LS, else hit)",
+  "pair_scope": "exclude_pairs",
+  "hand_origin": "original_only",
+  "card_count": "any",
+  "wrong_action": "S",
+  "coverage_axes": ["s17h17", "surrender"],
+  "rules": [
+    {
+      "when": { "player_kind": "H", "total": 16, "dealer_up": "T" },
+      "do": "S"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B0 foundation milestone; basic_strategy_error_pricing_SPEC.md §10"
+}

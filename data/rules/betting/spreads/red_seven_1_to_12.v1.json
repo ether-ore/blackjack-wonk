@@ -1,0 +1,21 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Red Seven 1-12 Spread",
+  "key": "red_seven_1_to_12",
+  "description": "Aggressive 1-12 spread for Red Seven counting in 8-deck games with good penetration.",
+  "tiers": [
+    { "if": { "rc": 0 }, "units": 1 },
+    { "if": { "rc": 2 }, "units": 2 },
+    { "if": { "rc": 4 }, "units": 4 },
+    { "if": { "rc": 6 }, "units": 6 },
+    { "if": { "rc": 8 }, "units": 8 },
+    { "if": { "rc": 10 }, "units": 10 },
+    { "if": { "rc": 12 }, "units": 12 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Aggressive 7-tier spread for Red Seven. RC thresholds based on Snyder's pivot point strategy: flat bet minimum until positive count, then escalate."
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Hi-Opt I (Hi-Opt 1)",
+  "key": "hi_opt_i",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "T": -1,
+    "J": -1,
+    "Q": -1,
+    "K": -1,
+    "A": 0
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -25,
+      "max": 25
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 3
+  },
+  "source": {
+    "insurance_threshold_reference": "CVCX 6.0.442 Insurance Decks Table: 1D 2, 2D-8D 3. Six-deck index TC >= 3 (integer, no discretization caveat)."
+  }
+}

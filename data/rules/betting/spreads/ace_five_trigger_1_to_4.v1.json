@@ -1,0 +1,24 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-Five Trigger 1-4",
+  "key": "ace_five_trigger_1_to_4",
+  "tiers": [
+    {
+      "if": {
+        "tc": 0
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 4
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

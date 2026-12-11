@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "mode": "flat",
+  "name": "Flat Betting",
+  "key": "flat_betting",
+  "base_units": 1,
+  "on_push": "no_change",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

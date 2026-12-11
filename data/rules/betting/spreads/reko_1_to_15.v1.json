@@ -1,0 +1,19 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "REKO 1-15 Very Aggressive Spread",
+  "key": "reko_1_to_15",
+  "description": "Very aggressive 1-15 spread based on Modern Blackjack 6-deck recommendations. Maximum profit with maximum variance and heat.",
+  "tiers": [
+    { "if": { "rc": -4 }, "units": 1 },
+    { "if": { "rc": -2 }, "units": 2 },
+    { "if": { "rc": 0 }, "units": 5 },
+    { "if": { "rc": 2 }, "units": 10 },
+    { "if": { "rc": 4 }, "units": 15 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Based on Wattenberger's Modern Blackjack 6-deck REKO recommendations: 1u at RC≤-4, 2u at RC -3/-2, 5u at RC -1/0/+1, 10u at RC 2/3, 15u at RC≥4."
+}

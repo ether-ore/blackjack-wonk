@@ -1,0 +1,72 @@
+{
+  "version": "v1",
+  "name": "Hi-Opt II (Hi-Opt 2) 1-12 Spread",
+  "key": "hi_opt_ii_ace_sc_1_to_12",
+  "tiers": [
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 5
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "tc": 7
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "tc": 9
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "tc": 10
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "tc": 12
+      },
+      "units": 7
+    },
+    {
+      "if": {
+        "tc": 13
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 15
+      },
+      "units": 9
+    },
+    {
+      "if": {
+        "tc": 17
+      },
+      "units": 11
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Written by bjw-qfit-screenshot-spread-import. Source screenshot tool: cvcx. Configured spread cap: 12. Visible rounded optimized max: 11."
+}

@@ -1,0 +1,14 @@
+{
+  "manifests": {
+    "play": "data/manifests/generated",
+    "experiments": "data/manifests/experiments",
+    "forced_state": "data/manifests/experiments/forced_state",
+    "deviation_discovery": "data/manifests/experiments/deviation_discovery"
+  },
+  "results": {
+    "play": "data/results",
+    "forced_state": "data/results/forced_state",
+    "deviation_discovery": "data/results/deviation_discovery",
+    "filename_template": "result_{manifest_id}.json"
+  }
+}

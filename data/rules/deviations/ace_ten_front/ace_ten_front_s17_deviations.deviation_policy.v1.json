@@ -1,0 +1,104 @@
+{
+  "version": "v1",
+  "key": "ace_ten_front_s17_deviations",
+  "name": "Ace/Ten Front Count Deviations (S17)",
+  "applies_to": {
+    "counting_keys": [
+      "ace_ten_front_s17"
+    ]
+  },
+  "bucket_kind": "TC",
+  "priority": 10,
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "3",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T",
+        "tc_ge": -99
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 9,
+        "dealer_up": "2",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "A",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": 4
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "2",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "5",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 19,
+        "dealer_up": "6",
+        "tc_ge": 4
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "6",
+        "tc_ge": 5
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 12,
+        "dealer_up": "3",
+        "tc_ge": 5
+      },
+      "do": "S"
+    }
+  ],
+  "provenance_class": "book-published",
+  "provenance_ref": "Renzey, Blackjack Bluebook II 11th pr. 2021, p.124 (frozen-mapping exact). Remediated 2026-09-07: rule layers reordered to pair-surrender, pairs, always-split pins, hit-gates, surrender, stands/doubles per the DS-corrected semantics; ungated SU added ahead of stands for universally-chart-surrendered states (skipped as illegal on NS games and 3+-card hands); pair pins protect chart-unanimous splits from hard-total expansion. Index values unchanged."
+}

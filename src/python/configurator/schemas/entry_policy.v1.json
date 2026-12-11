@@ -1,0 +1,134 @@
+{
+  "$id": "https://example.com/schemas/entry_policy.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entry Policy (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "v1"
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "enter": {
+      "type": "object",
+      "description": "Predicate for entering the table this round. Pick one direction per entry condition. The ≥ forms (tc_ge/rc_ge) match when the count is at-least the threshold (the Hi-Lo idiom: enter at TC ≥ 1). The ≤ forms (tc_le/rc_le) match when the count is at-most the threshold — useful for unbalanced front counts whose RC only RISES through a shoe (e.g. ace-ten front count: enter when RC ≤ 42, leave when RC ≥ 43). The `checkpoint_rc_{78,104,156,208}_{le,ge}` forms snapshot RC at the indicated card depth and compare the FROZEN snapshot — not live RC — for the rest of the shoe (returns false before the checkpoint depth is reached). Lets users author book-form rules like BBII's 'check at card 104, lock decision'.",
+      "additionalProperties": false,
+      "properties": {
+        "tc_ge": { "type": "integer" },
+        "rc_ge": { "type": "integer" },
+        "tc_le": { "type": "integer" },
+        "rc_le": { "type": "integer" },
+        "checkpoint_rc_78_le":  { "type": "integer" },
+        "checkpoint_rc_78_ge":  { "type": "integer" },
+        "checkpoint_rc_104_le": { "type": "integer" },
+        "checkpoint_rc_104_ge": { "type": "integer" },
+        "checkpoint_rc_156_le": { "type": "integer" },
+        "checkpoint_rc_156_ge": { "type": "integer" },
+        "checkpoint_rc_208_le": { "type": "integer" },
+        "checkpoint_rc_208_ge": { "type": "integer" }
+      },
+      "oneOf": [
+        { "required": ["tc_ge"] },
+        { "required": ["rc_ge"] },
+        { "required": ["tc_le"] },
+        { "required": ["rc_le"] },
+        { "required": ["checkpoint_rc_78_le"] },
+        { "required": ["checkpoint_rc_78_ge"] },
+        { "required": ["checkpoint_rc_104_le"] },
+        { "required": ["checkpoint_rc_104_ge"] },
+        { "required": ["checkpoint_rc_156_le"] },
+        { "required": ["checkpoint_rc_156_ge"] },
+        { "required": ["checkpoint_rc_208_le"] },
+        { "required": ["checkpoint_rc_208_ge"] }
+      ]
+    },
+    "exit": {
+      "type": "object",
+      "description": "Predicate for leaving the table this round. Symmetric to `enter`. Hi-Lo idiom: tc_le 0. Ace-ten front idiom: rc_ge 43. Checkpoint idiom (BBII): checkpoint_rc_104_ge 43 — leave once the snapshot at card 104 indicates a high-A/T-out shoe; the decision is then locked because the snapshot doesn't change for the rest of the shoe.",
+      "additionalProperties": false,
+      "properties": {
+        "tc_le": { "type": "integer" },
+        "rc_le": { "type": "integer" },
+        "tc_ge": { "type": "integer" },
+        "rc_ge": { "type": "integer" },
+        "checkpoint_rc_78_le":  { "type": "integer" },
+        "checkpoint_rc_78_ge":  { "type": "integer" },
+        "checkpoint_rc_104_le": { "type": "integer" },
+        "checkpoint_rc_104_ge": { "type": "integer" },
+        "checkpoint_rc_156_le": { "type": "integer" },
+        "checkpoint_rc_156_ge": { "type": "integer" },
+        "checkpoint_rc_208_le": { "type": "integer" },
+        "checkpoint_rc_208_ge": { "type": "integer" }
+      },
+      "oneOf": [
+        { "required": ["tc_le"] },
+        { "required": ["rc_le"] },
+        { "required": ["tc_ge"] },
+        { "required": ["rc_ge"] },
+        { "required": ["checkpoint_rc_78_le"] },
+        { "required": ["checkpoint_rc_78_ge"] },
+        { "required": ["checkpoint_rc_104_le"] },
+        { "required": ["checkpoint_rc_104_ge"] },
+        { "required": ["checkpoint_rc_156_le"] },
+        { "required": ["checkpoint_rc_156_ge"] },
+        { "required": ["checkpoint_rc_208_le"] },
+        { "required": ["checkpoint_rc_208_ge"] }
+      ]
+    },
+    "when_out": {
+      "type": "string",
+      "enum": ["sit_out", "flat_min", "reshuffle"]
+    },
+    "initial_state": {
+      "type": "string",
+      "enum": ["out", "in"],
+      "description": "Whether the player is at the table (in) or not (out) at the START of each shoe. Default 'out' matches Hi-Lo wonging (wait for TC to climb above enter threshold). 'in' is required for BBII-style rules where the player bets 1u from card 1 and only LEAVES if a post-checkpoint condition fires (e.g. checkpoint_rc_104_ge: 43)."
+    },
+    "shadow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "player_count": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "strategy": { "type": "string", "enum": ["basic_strategy"] },
+        "max_observed_rounds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "recheck_each_round": {
+      "type": "boolean"
+    }
+  },
+  "required": ["version", "key", "name", "enter", "exit", "when_out", "recheck_each_round"],
+  "allOf": [
+    {
+      "if": { "properties": { "when_out": { "const": "sit_out" } } },
+      "then": {
+        "required": ["shadow"],
+        "properties": {
+          "shadow": {
+            "required": ["player_count", "strategy"]
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "version": "v1",
+      "key": "wonging_hilo_6d",
+      "name": "Wonging (Hi-Lo, 6D)",
+      "enter": { "tc_ge": 1 },
+      "exit":  { "tc_le": 0 },
+      "when_out": "sit_out",
+      "shadow": { "player_count": 1, "strategy": "basic_strategy" },
+      "recheck_each_round": true
+    }
+  ]
+}

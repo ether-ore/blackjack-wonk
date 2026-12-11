@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "key": "no_double_10_v9",
+  "name": "Do not double hard 10 vs 9 (should double; hit instead)",
+  "pair_scope": "exclude_pairs",
+  "hand_origin": "original_only",
+  "card_count": "2",
+  "wrong_action": "H",
+  "coverage_axes": [
+    "s17h17",
+    "doa"
+  ],
+  "rules": [
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 10,
+        "dealer_up": "9"
+      },
+      "do": "H"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B3 double family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

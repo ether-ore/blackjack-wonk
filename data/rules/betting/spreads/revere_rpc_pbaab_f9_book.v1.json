@@ -1,0 +1,74 @@
+{
+  "version": "v1",
+  "key": "revere_rpc_pbaab_f9_book",
+  "name": "[DOES NOT VALIDATE - SHELVED] Revere Point Count book ramp (Playing Blackjack as a Business, Chart F-9, Las Vegas Strip four decks)",
+  "tiers": [
+    {
+      "if": {
+        "tc_le": 0
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 0.5
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 1.0
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "tc": 1.5
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "tc": 2.0
+      },
+      "units": 5
+    },
+    {
+      "if": {
+        "tc": 2.5
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "tc": 3.0
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 3.5
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "tc": 4.0
+      },
+      "units": 12
+    },
+    {
+      "if": {
+        "tc": 4.5
+      },
+      "units": 12
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 12
+  },
+  "provenance_class": "book-published",
+  "provenance_ref": "Lawrence Revere, Playing Blackjack as a Business, Chart F-9 p128, 'YOU BET YOUR MONEY IN PROPORTION TO THE ADVANTAGE YOU HAVE', Las Vegas Strip four-deck column. Transcribed 2026-08-09.",
+  "notes": "SHELVED 2026-08-09, DOES NOT VALIDATE AGAINST bet_spread.v1.json. This file is preserved transcription, not a usable spread. Five of its ten tiers sit on half-integer true counts, and the schema types tc as integer; more seriously the transpiler's _normalize_count_value() truncates with int(), so widening the schema alone would compile 0.5 to 0 silently. No manifest references this file. THIS IS REVERE'S OWN SCHEDULE, NOT CHART F-10. F-10 ('Different Ways of Betting') is the one Revere explicitly disclaims on p129: 'I do not suggest that you make your bets in this manner. This chart is only to make you aware of what would happen if you could bet this way.' F-9 is the schedule he actually recommends, and p129 confirms the shape: 'When you bet in the manner that I suggest, that is, you parlay your money, sometimes you will bet 6-6. This is a spread of one to twelve, yet it is not noticeable.' The tiers below total 12 units at the top, matching that statement exactly. SCALE CONVERTED TO PER-DECK TRUE COUNT. F-9's count column is on Revere's half-deck true count (26 / remaining cards x running count, p137), which runs 2x a conventional per-deck TC. Every threshold here is the printed count divided by two, matching the treatment of the companion deviation pack revere_point_count_pbaab_full. Printed count -> tier: 0->1u, +1->2u, +2->3u, +3->4u, +4->5u, +5->6u, +6->8u, +7->10u, +8 and above->12u. MATERIAL LIMITATION - TWO-HAND ENTRIES ARE COLLAPSED TO ONE HAND. Revere's top five tiers are two simultaneous hands: 3-3, 4-4, 5-5, 6-6, 6-6. This engine plays one hand per round; there is no hands_per_round or spots concept in simulator.ts and bet_spread.v1.json types 'units' as a single integer. Those tiers are therefore represented as single hands carrying the same TOTAL action (3-3 -> 6u, 4-4 -> 8u, 5-5 -> 10u, 6-6 -> 12u). Money at risk per round is faithful; VARIANCE IS NOT, because two independent hands of 6 units do not have the same distribution as one hand of 12. Nor is the surveillance signature: two spots is a visibly different act from one large bet, which matters directly for any exposure-index comparison. Do not present results from this ramp as a faithful reproduction of Revere's variance or of his table presence. DECK COUNT. F-9's columns are Las Vegas Strip one deck / four decks, Las Vegas City, Reno-Tahoe, Panama, Bahamas, Puerto Rico. The four-deck Strip column is used here as the closest published match to the six-deck cells this repository runs. Revere gives no six-deck schedule; treating a four-deck ramp as applicable to six decks is an assumption, stated rather than hidden. PURPOSE. This exists so the CVCX-optimal ramp (revere_rpc_cvcx442_6d, provenance_class cvcx-derived) can be compared against Revere's own published schedule with count, indices, play policy and seed all held constant. That comparison is the ramp-isolation design: the ramp is the only variable. TOP TIER SHAPE. bet_spread.v1 permits only tc (exact) and tc_le, not tc_ge; the schema notes 'Last-tier-wins on overlap', which is how the CVCX ramp expresses its own open top with a bare {\"tc\": 8}. Revere prints both +8 and +9 as 6-6, so per-deck 4.0 and 4.5 are emitted explicitly at 12u."
+}

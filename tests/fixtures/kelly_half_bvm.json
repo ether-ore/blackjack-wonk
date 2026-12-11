@@ -1,0 +1,36 @@
+{
+  "bucket_spread": {
+    "buckets": [
+      {
+        "max": null,
+        "min": null,
+        "units": 1
+      }
+    ],
+    "input_var": "true_count",
+    "kelly_mode": true,
+    "kelly_params": {
+      "base_variance": 1.3,
+      "edge_per_tc": 0.005,
+      "edge_slope": 0.005,
+      "fraction": 0.5,
+      "fractional_kelly": 0.5,
+      "variance_tc_multiplier": 0.02
+    },
+    "out_of_range": {
+      "above": 1,
+      "below": 1
+    }
+  },
+  "bvm_version": "1.0",
+  "kind": "bucket_spread",
+  "on_push": "repeat_last",
+  "rounding": {
+    "mode": "floor",
+    "step_units": 1
+  },
+  "table_limits": {
+    "max_units": 100,
+    "min_units": 1
+  }
+}

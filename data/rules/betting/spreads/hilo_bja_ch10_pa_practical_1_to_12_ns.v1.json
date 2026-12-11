@@ -1,0 +1,16 @@
+{
+	"version": "v1",
+	"name": "Hi-Lo BJA Ch 10 Table 10.59 PA Practical 1-12 (6D H17 DAS NS)",
+	"key": "hilo_bja_ch10_pa_practical_1_to_12_ns",
+	"tiers": [
+		{ "else": true, "units": 1 },
+		{ "if": { "tc": 1 }, "units": 2 },
+		{ "if": { "tc": 2 }, "units": 5 },
+		{ "if": { "tc": 3 }, "units": 12 }
+	],
+	"table_limits": {
+		"min_units": 1,
+		"max_units": 12
+	},
+	"notes": "Transcribed from DS Blackjack Attack v3 Chapter 10 Table 10.59 (4.5/6 H17 DAS, NS), Play-All Practical column middle value (= 1-12 spread). Unit = $5 (= DS's Kelly Bank 2000 at $10000 bankroll per p. 212 item 8). Ramp in DS dollars: TC<=0 = $5, TC=1 = $10, TC=2 = $25, TC>=3 = $60. In BJW-units (where 1 BJW-unit = 1 DS-unit = $5): 1, 1, 2, 5, 12. This matches the 1-12 spread ratio (12:1). Avg Bet target: $11.81 = 2.362 units."
+}

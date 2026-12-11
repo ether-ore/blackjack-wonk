@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "key": "no_split_88_vT",
+  "name": "Do not split 8,8 vs 10 (should split; stand the hard 16)",
+  "pair_scope": "pairs_only",
+  "hand_origin": "any",
+  "card_count": "2",
+  "wrong_action": "S",
+  "coverage_axes": [
+    "s17h17"
+  ],
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "8",
+        "dealer_up": "T"
+      },
+      "do": "S"
+    }
+  ],
+  "provenance_class": "internal-error-probe",
+  "provenance_ref": "B2 pair-split family; basic_strategy_error_pricing_SPEC.md \u00a710"
+}

@@ -1,0 +1,31 @@
+{
+  "version": "v1",
+  "mode": "state_machine",
+  "key": "ace_five_wizofodds_1to6",
+  "name": "Ace-Five Wizard of Odds 1-6",
+  "description": "WOO Ace-Five progression with an internal 6-unit spread cap (hobbyist low-spread study).",
+  "source": "https://wizardofodds.com/games/blackjack/ace-five-count/",
+  "compatible_strategy": "ace_five",
+  "rules": {
+    "parameters": {
+      "progression_cap_units": 6
+    },
+    "initial_state": "BETTING",
+    "states": {
+      "BETTING": {
+        "bet_multiplier": "wizofodds_doubler",
+        "on_win": "BETTING",
+        "on_loss": "BETTING"
+      }
+    },
+    "special_calculations": {
+      "wizofodds_doubler": {
+        "formula": "if(count <= 1, 1, min(previous_bet * 2 / betting_unit_size, progression_cap_units))"
+      }
+    },
+    "track_previous_bet": true,
+    "count_based": true
+  },
+  "provenance_class": "web-published",
+  "provenance_ref": "wizardofodds.com/games/blackjack/ace-five-count/ (verbatim rules in PROVENANCE_TABLE row 14); max 6u = (break-even bracket study)"
+}

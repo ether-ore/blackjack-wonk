@@ -1,0 +1,36 @@
+{
+  "$schema": "../../src/python/configurator/schemas/counting.v2.json",
+  "version": "v2",
+  "name": "Ace-Ten Front Count (smart insurance, S17 cell)",
+  "key": "ace_ten_front_count_smart_insurance_S17",
+  "balanced": false,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0,
+    "T": 1, "J": 1, "Q": 1, "K": 1, "A": 1
+  },
+  "key_count_by_decks": {
+    "1": 0, "2": 0, "4": 0, "6": 0, "8": 0
+  },
+  "starting_count_by_decks": {
+    "1": 0, "2": 0, "4": 0, "6": 0, "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": { "min": -80, "max": 80 }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 1
+  },
+  "validation": {
+    "ev_monotonicity": {
+      "mode": "depth_stratified",
+      "note": "S17-specific smart insurance trigger. Targets the count_bin='5-6' x depth_bin='(2,4]' cell from the always-insure 1B diagnostic. peff=0.3846, EV/unit=+0.1538, +2.8 sigma. Only 705 opps in 1B (~0.001% of rounds) — small but very strong per-unit EV. Authored 2026-05-07."
+    }
+  },
+  "insurance_tc_formula": {
+    "type": "expression",
+    "expression": "(2 * running_count >= 9 * decks_remaining) * (2 * running_count < 13 * decks_remaining) * (decks_remaining > 2) * (decks_remaining <= 4)"
+  }
+}

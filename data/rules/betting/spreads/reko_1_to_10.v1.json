@@ -1,0 +1,19 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "REKO 1-10 Aggressive Spread",
+  "key": "reko_1_to_10",
+  "description": "Aggressive 1-10 spread for 6-8 deck REKO games. Higher profit potential with increased variance.",
+  "tiers": [
+    { "if": { "rc": -4 }, "units": 1 },
+    { "if": { "rc": -2 }, "units": 2 },
+    { "if": { "rc": 0 }, "units": 4 },
+    { "if": { "rc": 2 }, "units": 6 },
+    { "if": { "rc": 4 }, "units": 10 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Aggressive 8-deck spread for REKO. Suitable for deeper penetration games."
+}

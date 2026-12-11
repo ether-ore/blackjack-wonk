@@ -1,0 +1,16 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace/Ten Front Count Spread",
+  "key": "ace_ten_front",
+  "description": "Checkpoint-surplus thresholds: 1u at surplus <= 3, 4u at surplus 4, 6u at surplus >= 5. Under lower-bound tier semantics this preserves the book's raw checkpoints (36 -> 4u, 35 or less -> 6u at two decks; 57 -> 4u, 56 or less -> 6u at three decks when the H17 count uses the shifted three-deck scale).",
+  "tiers": [
+    { "if": { "tc": 0 }, "units": 1 },
+    { "if": { "tc": 4 }, "units": 4 },
+    { "if": { "tc": 5 }, "units": 6 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "KO 1-16 6D Minimum-Bet CVCX Reference Spread",
+  "key": "ko_1_to_16_6d_minbet",
+  "description": "6D KO Preferred 1:16 spread transcribed from the provided CVCX minimum-bet screenshot for the 75% penetration baseline shoe game. This is a KO-side reference artifact, not a completed paired Hi-Lo/KO same-spread basis.",
+  "tiers": [
+    {
+      "if": {
+        "rc": -8
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": -7
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": -6
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "rc": -5
+      },
+      "units": 3
+    },
+    {
+      "if": {
+        "rc": -4
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "rc": -3
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "rc": -2
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "rc": -1
+      },
+      "units": 11
+    },
+    {
+      "if": {
+        "rc": 0
+      },
+      "units": 13
+    },
+    {
+      "if": {
+        "rc": 1
+      },
+      "units": 15
+    },
+    {
+      "if": {
+        "rc": 2
+      },
+      "units": 16
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Source basis: CVCX KO Preferred screenshots, 6D S17 DAS Sr RSA, 75% penetration, bankroll $2500, target RoR 1%, Kelly factor 0.434, Minimum Bet Size rounding. The Rational Bets screenshot is not encoded here because BJW bet_spread.v1.json requires integer units."
+}

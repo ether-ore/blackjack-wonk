@@ -1,0 +1,47 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "Canfield Master",
+  "key": "canfield_master",
+  "balanced": true,
+  "uses_true_count": true,
+  "card_values": {
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 1,
+    "8": 0,
+    "9": -1,
+    "T": -2,
+    "J": -2,
+    "Q": -2,
+    "K": -2,
+    "A": 0
+  },
+  "key_count_by_decks": {},
+  "starting_count_by_decks": {
+    "1": 0,
+    "2": 0,
+    "6": 0,
+    "8": 0
+  },
+  "bucketing": {
+    "name": "TC",
+    "range": {
+      "min": -10,
+      "max": 10
+    }
+  },
+  "insurance": {
+    "rule": "tc>=",
+    "threshold": 3
+  },
+  "source": {
+    "insurance_threshold_reference": "QFIT Canfield Master system page; Canfield Master uses the same tags as Omega II, so BJW aligns insurance with the existing Omega II convention.",
+    "insurance_threshold_url": "https://www.qfit.com/cardcounting/Canfield-master/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: MIXED. Card tags are directly sourced from QFIT. Insurance TC>=3 is a project-aligned derivation from the identical Omega II tag structure, not a directly located Canfield Master index citation."
+  }
+}

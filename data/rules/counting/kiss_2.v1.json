@@ -1,0 +1,55 @@
+{
+  "$schema": "https://example.com/schemas/counting.v1.json",
+  "version": "v1",
+  "name": "KISS 2",
+  "key": "kiss_2",
+  "balanced": false,
+  "uses_true_count": false,
+  "card_values": {
+    "2_red": 0,
+    "2_black": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "T": -1,
+    "J": -1,
+    "Q": -1,
+    "K": -1,
+    "A": 0
+  },
+  "key_count_by_decks": {
+    "1": 20,
+    "2": 20,
+    "4": 20,
+    "6": 20,
+    "8": 20
+  },
+  "starting_count_by_decks": {
+    "1": 18,
+    "2": 17,
+    "4": 13,
+    "6": 9,
+    "8": 5
+  },
+  "bucketing": {
+    "name": "RC",
+    "range": {
+      "min": -40,
+      "max": 40
+    }
+  },
+  "insurance": {
+    "rule": "rc>=",
+    "threshold": 23
+  },
+  "source": {
+    "insurance_threshold_reference": "QFIT KISS 2 system page plus KISS-family forum references; deck-specific KISS insurance values vary, and the fixed RC threshold here is the best-supported secondary pitch/shallow-shoe convention found in this sweep.",
+    "insurance_threshold_url": "https://www.qfit.com/cardcounting/KISS-2/",
+    "insurance_threshold_checked_utc": "2026-04-03",
+    "notes": "AUDIT STATUS: PROVISIONAL. QFIT directly supports the tag pattern and confirms suit awareness, but not the color mapping detail; BJW uses the common KISS convention black 2=+1 and red 2=0 from secondary KISS discussions. Starting counts and key count use the KISS-family positive-IRC convention (1D=18 exception; otherwise 21-2D) and are not directly sourced to an original KISS II text in this sweep. Insurance RC>=23 is secondary only and published deck-specific values may differ."
+  }
+}

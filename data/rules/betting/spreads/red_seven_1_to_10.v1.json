@@ -1,0 +1,19 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Red Seven 1-10 Spread",
+  "key": "red_seven_1_to_10",
+  "description": "Standard 1-10 spread for Red Seven counting as recommended by Arnold Snyder in Blackbelt in Blackjack. Suitable for shoe games.",
+  "tiers": [
+    { "if": { "rc": 0 }, "units": 1 },
+    { "if": { "rc": 2 }, "units": 2 },
+    { "if": { "rc": 4 }, "units": 4 },
+    { "if": { "rc": 6 }, "units": 6 },
+    { "if": { "rc": 8 }, "units": 10 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "Arnold Snyder's recommended spread: flat bet at minimum until RC becomes positive, then raise bet size. Profitable with medium betting spread."
+}

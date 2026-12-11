@@ -1,0 +1,21 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Ace-{4,5,6} fixed-RC FB5b (push: 1-20 spread)",
+  "key": "ace_456_rc_fb5b",
+  "description": "FB5b push refinement of FB4b. Same depth gate and lower tiers as FB4b, but top tier pushed to 20u. FB4b's 12u tier (RC>=42) earned +33-35% per hand; betting 20u there scales EV contribution proportionally. Bets 16u and 20u tested separately to find the top of the count's signal-strength curve.",
+  "tiers": [
+    {"else": true, "units": 1},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 33}]}, "units": 2},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 34}]}, "units": 3},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 35}]}, "units": 4},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 36}]}, "units": 6},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 38}]}, "units": 8},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 40}]}, "units": 10},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 42}]}, "units": 12},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 44}]}, "units": 16},
+    {"if": {"all_of": [{"decks_dealt_ge": 1.0}, {"rc": 46}]}, "units": 20}
+  ],
+  "table_limits": {"min_units": 1, "max_units": 100},
+  "notes": "9-tier 1->20 ramp. Lower tiers identical to FB4b. New 16u at RC=44 (FB4b had only ~770k rounds there at +25.7%/hand) and 20u at RC>=46 (~225k rounds at +30.9%/hand). Higher variance, predicted SCORE drop but EV/hand gain."
+}

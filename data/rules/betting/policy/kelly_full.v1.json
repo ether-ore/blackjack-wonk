@@ -1,0 +1,30 @@
+{
+  "version": "v1",
+  "mode": "kelly",
+  "name": "Full Kelly Betting",
+  "key": "kelly_full",
+  "description": "Kelly criterion betting with clamped fraction (1.0) and improved edge model.",
+  "fraction": 1.0,
+  "kelly_input_var": "true_count",
+  "bankroll_scale": 1200,
+  "edge_table": {
+    "-2": -0.005,
+    "-1": -0.002,
+    "0": 0.000,
+    "1": 0.005,
+    "2": 0.010,
+    "3": 0.015,
+    "4": 0.020,
+    "5": 0.025,
+    "6": 0.025
+  },
+  "edge_slope": 0.005,
+  "edge_cap": 0.025,
+  "variance_base": 1.3,
+  "variance_tc_multiplier": 0.02,
+  "rounding": "floor_to_units",
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Hi-Lo 1-12 Common Spread (TC cuts)",
+  "key": "hilo_1_to_12_common",
+  "description": "Common 1-12 spread for comparison testing across all counting systems. 7 tiers with equivalent spacing.",
+  "tiers": [
+    { "if": { "tc": 1 }, "units": 1 },
+    { "if": { "tc": 2 }, "units": 2 },
+    { "if": { "tc": 3 }, "units": 4 },
+    { "if": { "tc": 4 }, "units": 6 },
+    { "if": { "tc": 5 }, "units": 8 },
+    { "if": { "tc": 6 }, "units": 10 },
+    { "if": { "tc": 7 }, "units": 12 }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  },
+  "notes": "7-tier spread designed for cross-system comparison. TC thresholds match typical Hi-Lo aggressive play."
+}

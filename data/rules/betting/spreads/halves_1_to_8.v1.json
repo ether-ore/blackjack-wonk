@@ -1,0 +1,66 @@
+{
+  "$schema": "https://example.com/schemas/bet_spread.v1.json",
+  "version": "v1",
+  "name": "Halves 1-8 Spread",
+  "key": "halves_1_to_8",
+  "tiers": [
+    {
+      "if": {
+        "tc": 1
+      },
+      "units": 1
+    },
+    {
+      "if": {
+        "tc": 2
+      },
+      "units": 2
+    },
+    {
+      "if": {
+        "tc": 3
+      },
+      "units": 4
+    },
+    {
+      "if": {
+        "tc": 4
+      },
+      "units": 6
+    },
+    {
+      "if": {
+        "tc": 5
+      },
+      "units": 8
+    },
+    {
+      "if": {
+        "tc": 6
+      },
+      "units": 10
+    },
+    {
+      "if": {
+        "tc": 7
+      },
+      "units": 12
+    },
+    {
+      "if": {
+        "tc": 8
+      },
+      "units": 15
+    },
+    {
+      "if": {
+        "tc": 999
+      },
+      "units": 20
+    }
+  ],
+  "table_limits": {
+    "min_units": 1,
+    "max_units": 100
+  }
+}

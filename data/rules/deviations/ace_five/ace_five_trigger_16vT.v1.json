@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "key": "ace_five_trigger_16vT",
+  "name": "Ace-Five Trigger 16vT",
+  "bucket_kind": "TC",
+  "priority": 10,
+  "rules": [
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": 1
+      },
+      "do": "S"
+    }
+  ],
+  "applies_to": {
+    "counting_keys": [
+      "ace_five_trigger_cp2_t4"
+    ]
+  }
+}

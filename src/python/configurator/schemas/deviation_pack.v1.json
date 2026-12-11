@@ -1,0 +1,247 @@
+{
+  "$id": "https://example.com/schemas/deviation_pack.v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deviation Pack (v1)",
+  "type": "object",
+  "required": [
+    "version",
+    "key",
+    "name",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "v1"
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "index",
+        "compositional",
+        "unconditional"
+      ],
+      "description": "Pack type. 'index' (default) = count-threshold only. 'compositional' = may include hand composition fields; count optional. 'unconditional' = no count required; valid for any counting system. Omit for backward-compat (treated as 'index')."
+    },
+    "applies_to": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "counting_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "bucket_kind": {
+      "type": "string",
+      "enum": [
+        "RC",
+        "TC"
+      ],
+      "description": "Optional override of bucketing kind. If omitted, use counting.bucketing.name."
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": -1,
+      "description": "Evaluation order within a deviation_stack. Packs sorted ascending; higher value = evaluated later = can override lower-priority packs. Default 0. Must be unique within a stack (ties banned by configurator)."
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "do"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "do": {
+            "type": "string",
+            "enum": [
+              "H",
+              "S",
+              "D",
+              "DH",
+              "DS",
+              "P",
+              "SU"
+            ]
+          },
+          "when": {
+            "type": "object",
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "player_kind",
+                  "total",
+                  "dealer_up"
+                ]
+              },
+              {
+                "required": [
+                  "pair_rank",
+                  "dealer_up"
+                ]
+              },
+              {
+                "required": [
+                  "hand_contains_any"
+                ]
+              },
+              {
+                "required": [
+                  "hand_contains_all"
+                ]
+              },
+              {
+                "required": [
+                  "hand_is_exactly"
+                ]
+              }
+            ],
+            "properties": {
+              "player_kind": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "S"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 21
+              },
+              "pair_rank": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dealer_up": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tc_ge": {
+                "type": "integer"
+              },
+              "tc_le": {
+                "type": "integer"
+              },
+              "rc_ge": {
+                "type": "integer"
+              },
+              "rc_le": {
+                "type": "integer"
+              },
+              "hand_contains_any": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "T"
+                  ],
+                  "description": "Normalized rank. Use T for all ten-valued cards (10, J, Q, K)."
+                },
+                "minItems": 1,
+                "description": "Set semantics: rule fires if hand contains >=1 of these ranks. Duplicates in list are ignored."
+              },
+              "hand_contains_all": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "T"
+                  ]
+                },
+                "minItems": 1,
+                "description": "Set semantics: rule fires if hand contains at least one card of each listed rank. Duplicates in list are ignored (use hand_is_exactly for multiset)."
+              },
+              "hand_is_exactly": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "T"
+                  ]
+                },
+                "minItems": 1,
+                "description": "Multiset semantics: rule fires if hand is exactly this multiset of ranks (order-independent). Duplicates matter: ['5','5','6'] requires two 5s and one 6."
+              },
+              "hand_card_count": {
+                "type": "integer",
+                "minimum": 2,
+                "description": "Rule fires if hand has exactly this many cards."
+              },
+              "hand_card_count_ge": {
+                "type": "integer",
+                "minimum": 2,
+                "description": "Rule fires if hand has >= this many cards."
+              },
+              "hand_card_count_le": {
+                "type": "integer",
+                "minimum": 2,
+                "description": "Rule fires if hand has <= this many cards."
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance_class": {
+      "type": "string",
+      "enum": [
+        "book-published",
+        "cvcx-derived",
+        "web-published",
+        "dual-validated"
+      ],
+      "description": "The source category of this artifact's content."
+    },
+    "provenance_ref": {
+      "type": "string",
+      "description": "Short source pointer (book+page / CVCX version+sim / URL)."
+    }
+  }
+}

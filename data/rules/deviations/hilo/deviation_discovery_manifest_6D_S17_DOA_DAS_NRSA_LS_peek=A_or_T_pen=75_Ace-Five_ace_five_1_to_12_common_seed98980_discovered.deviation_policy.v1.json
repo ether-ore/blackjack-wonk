@@ -1,0 +1,162 @@
+{
+  "version": "v1",
+  "key": "deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_Ace-Five_ace_five_1_to_12_common_seed98980_discovered",
+  "name": "Discovered from deviation_discovery_manifest_6D_S17_DOA_DAS_NRSA_LS_peek=A_or_T_pen=75_Ace-Five_ace_five_1_to_12_common_seed98980",
+  "kind": "index",
+  "priority": 10,
+  "bucket_kind": "TC",
+  "rules": [
+    {
+      "when": {
+        "pair_rank": "3",
+        "dealer_up": "5",
+        "tc_ge": -10
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "5",
+        "tc_ge": 9
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "2",
+        "dealer_up": "6",
+        "tc_ge": 10
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "pair_rank": "6",
+        "dealer_up": "7",
+        "tc_ge": -11
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "pair_rank": "5",
+        "dealer_up": "7",
+        "tc_ge": 8
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "pair_rank": "7",
+        "dealer_up": "9",
+        "tc_ge": 10
+      },
+      "do": "P"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "4",
+        "tc_ge": -10
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 6,
+        "dealer_up": "6",
+        "tc_ge": -11
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "5",
+        "tc_ge": 10
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 8,
+        "dealer_up": "6",
+        "tc_ge": -11
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "H",
+        "total": 11,
+        "dealer_up": "8",
+        "tc_ge": -12
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "2",
+        "tc_ge": 11
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 14,
+        "dealer_up": "T",
+        "tc_ge": -11
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 15,
+        "dealer_up": "3",
+        "tc_ge": -10
+      },
+      "do": "S"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 16,
+        "dealer_up": "T",
+        "tc_ge": 12
+      },
+      "do": "D"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 17,
+        "dealer_up": "6",
+        "tc_ge": 11
+      },
+      "do": "H"
+    },
+    {
+      "when": {
+        "player_kind": "S",
+        "total": 18,
+        "dealer_up": "4",
+        "tc_ge": 11
+      },
+      "do": "H"
+    }
+  ],
+  "applies_to": {
+    "counting_keys": [
+      "hilo"
+    ]
+  }
+}

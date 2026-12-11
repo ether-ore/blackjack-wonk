@@ -1,0 +1,13 @@
+{
+  "key": "discovered_top18",
+  "description": "Top 18 deviations discovered from 100M shadow hands (6D S17 DOA DAS LS)",
+  "metadata": {
+    "migrated_from": "discovered_format",
+    "rules_emitted": 10,
+    "skipped": [],
+    "total_deviations": 18,
+    "min_sample_size": 5000,
+    "significance_threshold": 0.01,
+    "p_value_threshold": 0.05
+  }
+}
